@@ -96,7 +96,7 @@ $("criar").onclick = async () => {
   if (!$("entrar").reportValidity()) return;
   aviso("Criando conta...");
   const { error } = await db.auth.signUp({ email: $("email").value, password: $("senha").value, options: { data: { nome: $("nome").value.trim() }, emailRedirectTo: volta } });
-  aviso(error ? "Não foi possível criar. Use uma senha com 8 caracteres ou mais e tente de novo." : "Pronto! Confira seu e-mail para confirmar a conta.");
+  aviso(error ? "Não foi possível criar. Motivo: " + error.message + " (código: " + (error.code || error.status || "?") + ")" : "Pronto! Confira seu e-mail para confirmar a conta.");
 };
 $("esqueci").onclick = async () => {
   if (!$("email").reportValidity() || !$("email").value) return aviso("Digite seu e-mail primeiro.");
