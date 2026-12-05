@@ -94,8 +94,9 @@ $("entrar").onsubmit = async e => {
 };
 $("criar").onclick = async () => {
   if (!$("entrar").reportValidity()) return;
+  if (!$("aceite")?.checked) return aviso("Marque a caixa aceitando os Termos de Uso e a Política de Privacidade.");
   aviso("Criando conta...");
-  const { error } = await db.auth.signUp({ email: $("email").value, password: $("senha").value, options: { data: { nome: $("nome").value.trim() }, emailRedirectTo: volta } });
+  const { error } = await db.auth.signUp({ email: $("email").value, password: $("senha").value, options: { data: { nome: $("nome").value.trim(), aceitou_termos_em: new Date().toISOString() }, emailRedirectTo: volta } });
   aviso(error ? "Não foi possível criar. Motivo: " + error.message + " (código: " + (error.code || error.status || "?") + ")" : "Pronto! Confira seu e-mail para confirmar a conta.");
 };
 $("esqueci").onclick = async () => {
