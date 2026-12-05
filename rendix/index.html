@@ -1,0 +1,198 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIzMCIgZmlsbD0iIzEwMTAxMCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjIiIHI9IjQ5IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRjE0NzgiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iODAgMjMiLz48ZyBmaWxsPSIjRkZFNTAwIj48cGF0aCBkPSJNMzEgNDcgMjcgMjEgNTIgMzVaIE04OSA0NyA5MyAyMSA2OCAzNVoiLz48ZWxsaXBzZSBjeD0iNjAiIGN5PSI2NSIgcng9IjM4IiByeT0iMzMiLz48L2c+PHJlY3QgeD0iMjgiIHk9IjQ1IiB3aWR0aD0iNjQiIGhlaWdodD0iMjEiIHJ4PSI5IiBmaWxsPSIjMTAxMDEwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIvPjxnIGZpbGw9IiNGRjE0NzgiPjxjaXJjbGUgY3g9IjQ1IiBjeT0iNTUuNSIgcj0iNiIvPjxjaXJjbGUgY3g9Ijc1IiBjeT0iNTUuNSIgcj0iNiIvPjxlbGxpcHNlIGN4PSI2MCIgY3k9IjgwIiByeD0iMTciIHJ5PSIxMSIvPjwvZz48ZyBmaWxsPSIjMTAxMDEwIj48Y2lyY2xlIGN4PSI1NCIgY3k9IjgwIiByPSIzIi8+PGNpcmNsZSBjeD0iNjYiIGN5PSI4MCIgcj0iMyIvPjwvZz48L3N2Zz4="><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Rendix</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#101010;--card:#181818;--fg:#fff;--mut:#bdbdbd;--y:#FFE500;--p:#FF1478;--blue:#FF1478;--green:#FFE500;--line:#3a3a3a;--soft:rgba(255,229,0,.12);color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:15px/1.5 Inter,sans-serif}
+.w{max-width:960px;margin:auto;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+h1,h2,h3,.big,nav,.logo{font-family:"Space Grotesk",sans-serif}h2{font-size:20px;margin:0 0 12px;color:var(--y)}h3{margin:0 0 6px}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.logo{font-weight:700;margin-right:auto;font-size:18px}
+nav a,.btn{color:var(--fg);text-decoration:none;border:2px solid var(--p);border-radius:99px;padding:7px 16px;font-weight:700}
+nav a[aria-current],.btn{background:var(--p)}
+.view{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;animation:in .35s}@keyframes in{from{transform:translateY(12px)}}
+.hero{border:3px solid var(--y);border-radius:22px;padding:20px;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.hero b{min-width:0;font:700 clamp(30px,6.4vw,60px)/1 "Space Grotesk",Arial,sans-serif;color:var(--y)}.hero b:last-child{align-self:end;text-align:right}
+.hero svg{width:clamp(120px,30vw,280px)}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.yc{background:var(--y);color:#101010;border-radius:18px;padding:18px}
+section{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.banks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:700 16px "Space Grotesk",sans-serif;background:var(--y);color:#101010;border:0;border-radius:16px;padding:20px 8px;cursor:pointer;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-4px) rotate(-1deg);background:var(--p);color:#fff}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+label{display:block;font-weight:600;margin-top:14px}label.ck{display:flex;gap:8px}.ck input{width:auto;accent-color:var(--p)}
+input,select{width:100%;font:inherit;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+input[type=range]{padding:0;border:0;accent-color:var(--p)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.big{font-size:38px;color:var(--y);font-weight:700}.yc .big{color:#101010}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:12px 0 0}dt{color:var(--mut)}dd{margin:0;text-align:right;font-weight:600}
+small,.m{color:var(--mut)}
+#g{width:100%;height:auto;display:block}#g text{fill:var(--mut);font-size:11px}
+.r{display:grid;grid-template-columns:105px 1fr 105px;gap:8px;align-items:center;margin:9px 0;font-size:13px}.r b{text-align:right}.r small{grid-column:1/-1}
+.t{height:14px;background:var(--bg);border-radius:9px;overflow:hidden}.t i{display:block;height:100%;background:var(--p);transition:width .4s}.r.on .t i{background:var(--y)}
+.jarw{display:flex;justify-content:center}.jar{width:86px;height:104px;border:4px solid var(--y);border-radius:14px 14px 30px 30px;position:relative;overflow:hidden}.jar i{position:absolute;left:0;right:0;bottom:0;background:var(--p);transition:height .6s}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.hero svg{margin:auto;width:200px}}
+
+.w{max-width:1120px;gap:12px}.view{gap:12px}
+body{background:radial-gradient(circle at 10% 0,rgba(255,20,120,.18),transparent 40%),radial-gradient(circle at 95% 30%,rgba(255,229,0,.12),transparent 40%),#101010}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(16,16,16,.88);backdrop-filter:blur(10px);padding:10px 0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#101010;z-index:10}
+nav a{transition:.2s}nav a:hover{transform:translateY(-2px);background:var(--p)}
+.hero{position:relative;overflow:hidden;border-width:2px;padding:12px 24px}.hero b{animation:slide .7s both}.hero b:last-child{animation-delay:.15s;align-self:center}@keyframes slide{from{transform:translateX(-30px);opacity:.2}}
+#pig{width:clamp(200px,32vw,340px);cursor:pointer;overflow:visible;animation:float 3.5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
+.ring{transform-origin:110px 92px;animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 3.2s infinite}@keyframes blink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.coin{animation:coin 2s ease-in infinite}@keyframes coin{0%{transform:translateY(-14px);opacity:1}60%{transform:translateY(28px);opacity:1}75%,100%{transform:translateY(34px);opacity:0}}
+.fly{position:fixed;pointer-events:none;z-index:20;font:700 22px sans-serif;color:var(--y);transition:transform .9s ease-out,opacity .9s}
+.tick{overflow:hidden;white-space:nowrap;background:var(--p);border-radius:99px;padding:7px 0;font-weight:700}.tick div{display:inline-block;animation:mq 28s linear infinite}.tick span{padding:0 22px}@keyframes mq{to{transform:translateX(-50%)}}
+.yc,section{transition:transform .2s,border-color .2s}.tri .yc:hover{transform:translateY(-5px)}section:hover{border-color:#666}
+.banks button{animation:pop .4s both}@keyframes pop{from{transform:scale(.7)}}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{color:var(--y)}
+#chat{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;margin-bottom:10px}.msg{padding:10px 14px;border-radius:14px;background:#262626;max-width:85%;white-space:pre-wrap}.msg.me{align-self:flex-end;background:var(--p)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chips button,#send{padding:9px 14px;font-size:14px}#ask{display:flex;gap:8px}
+@media(max-width:560px){.hero b:last-child{text-align:left}#pig{width:230px;margin:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+nav a.logo{display:flex;align-items:center;gap:8px;border:0;padding:0;background:none;font-size:22px;margin-right:auto}.logo em{font-style:normal;color:var(--y)}
+nav{background:transparent;backdrop-filter:none;padding:10px 0;transition:.25s}nav.rolou{background:rgba(16,16,16,.95);padding:10px 14px;border-radius:22px}
+.mini{padding:9px 16px;font-size:14px}.acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--p);display:inline-grid;place-items:center;font-weight:700;font-size:24px;flex:none}.item{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.item>div{flex:1;min-width:180px}.item small{display:block;overflow-wrap:anywhere}
+</style>
+<div class="w">
+<nav><a class="logo" href="#inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><circle cx="60" cy="62" r="49" fill="none" stroke="#FF1478" stroke-width="5" stroke-dasharray="80 23"/><g fill="#FFE500"><path d="M31 47 27 21 52 35Z M89 47 93 21 68 35Z"/><ellipse cx="60" cy="65" rx="38" ry="33"/></g><rect x="28" y="45" width="64" height="21" rx="9" fill="#101010" stroke="#fff" stroke-width="2"/><g fill="#FF1478"><circle cx="45" cy="55.5" r="6"/><circle cx="75" cy="55.5" r="6"/><ellipse cx="60" cy="80" rx="17" ry="11"/></g><g fill="#101010"><circle cx="54" cy="80" r="3"/><circle cx="66" cy="80" r="3"/></g></svg><span>REND<em>IX</em></span></a><a href="#inicio">Bancos</a><a href="#melhor">Melhor banco</a><a href="#investir">Investimentos</a><a href="#ia">Rendix IA</a><a href="#conta" id="nav-conta">Entrar</a><a href="#admin" id="nav-admin" hidden>Admin</a></nav>
+<div class="tick" aria-label="Indicadores"><div><span>CDI 13,65% a.a.</span><span>SELIC 13,75% a.a.</span><span>IPCA-15 4,64% em 12 meses</span><span>POUPANÇA ~0,64% a.m.</span><span>COPOM: 8 e 9/12</span><span>Dados de 05/12/2026</span><span>CDI 13,65% a.a.</span><span>SELIC 13,75% a.a.</span><span>IPCA-15 4,64% em 12 meses</span><span>POUPANÇA ~0,64% a.m.</span><span>COPOM: 8 e 9/12</span><span>Dados de 05/12/2026</span></div></div>
+<div class="view" id="v-inicio">
+<div class="hero"><b>SEU<br>DINHEIRO</b><svg id="pig" tabindex="0" viewBox="0 0 220 180" aria-label="Porquinho com óculos de realidade virtual" role="img">
+<circle class="ring" cx="110" cy="92" r="84" fill="none" stroke="#FF1478" stroke-width="4" stroke-dasharray="150 40"/>
+<g fill="#FFE500" stroke="#101010" stroke-width="4"><path d="M58 62 52 28 88 48Z M162 62 168 28 132 48Z"/><ellipse cx="110" cy="100" rx="66" ry="56"/><rect x="72" y="146" width="20" height="22"/><rect x="128" y="146" width="20" height="22"/></g>
+<rect x="55" y="66" width="110" height="34" rx="14" fill="#101010" stroke="#fff" stroke-width="3"/><g fill="#FF1478"><rect class="eye" x="74" y="73" width="22" height="20" rx="10"/><rect class="eye" x="124" y="73" width="22" height="20" rx="10"/></g>
+<ellipse cx="110" cy="123" rx="28" ry="18" fill="#FF1478"/><circle cx="100" cy="123" r="5"/><circle cx="120" cy="123" r="5"/>
+<g class="coin"><circle cx="110" cy="17" r="14" fill="#FFE500"/><text x="110" y="22" text-anchor="middle" font-weight="700" font-size="14">$</text></g></svg><b>RENDE</b></div>
+<div class="tri"><div class="yc"><h3>CDI hoje</h3><div class="big" data-n="13.65">13,65%</div>ao ano, em 05/12/2026</div><div class="yc"><h3>Onde guardar?</h3><p>Compare todos os bancos com o seu valor.</p><a class="btn" href="#melhor">Descobrir</a></div><div class="yc"><h3>Selic hoje</h3><div class="big" data-n="13.75">13,75%</div>próxima decisão em 9/12</div></div>
+<section><h2>Escolha seu banco</h2><div class="banks" id="banks"></div></section></div>
+<div class="view" id="v-banco" hidden><div class="yc"><a class="btn" href="#inicio">← Voltar</a><div class="big" id="bn"></div></div><div class="two">
+<section><h2>Seu plano</h2>
+<label for="prod">Onde vai guardar</label><select id="prod"></select><small id="note"></small>
+<label for="pct">Rendimento (% do CDI)</label><input id="pct" type="number" min="0" max="200">
+<label for="ini">Valor inicial (R$)</label><input id="ini" type="number" min="0" value="1000">
+<label for="apo">Guardar por mês (R$)</label><input id="apo" type="number" min="0" value="200">
+<label for="mes">Por quanto tempo: <span id="mtx"></span></label><input id="mes" type="range" min="1" max="120" value="12">
+<label for="cdi">CDI ao ano (%)</label><input id="cdi" type="number" step="0.05" min="0" value="13.65">
+</section>
+<section aria-live="polite"><h2>Resultado</h2><div class="jarw"><div class="jar" aria-hidden="true"><i id="jar"></i></div></div><span class="m">Você terá, já descontado o IR</span><div class="big" id="fin"></div><dl id="dl"></dl>
+<label for="meta">Minha meta (R$)</label><input id="meta" type="number" min="0" value="10000"><p id="mr"></p><button type="button" class="mini" id="salvar">Salvar no histórico</button><p id="salvo" role="status"></p></section>
+</div>
+<section><h2>Evolução do cofrinho</h2><svg id="g" viewBox="0 0 600 240" role="img" aria-label="Gráfico do saldo ao longo do tempo"></svg><small><span style="color:var(--green)">━</span> saldo bruto &nbsp; <span style="color:var(--blue)">┅</span> dinheiro que você colocou</small><p id="hv" class="m">Passe o dedo ou o mouse no gráfico.</p></section>
+</div>
+<div class="view" id="v-melhor" hidden><section><h2>Qual banco é melhor para guardar seu dinheiro?</h2>
+<div class="two"><div><label for="q">Quanto quer guardar (R$)</label><input id="q" type="number" min="0" value="5000"></div><div><label for="qa">Guardar a mais por mês (R$)</label><input id="qa" type="number" min="0" value="0"></div></div>
+<label for="qm">Por quanto tempo: <span id="qt"></span></label><input id="qm" type="range" min="1" max="120" value="12">
+<label class="ck"><input type="checkbox" id="dep">Consigo cumprir o depósito/movimentação mensal (R$ 900 a R$ 1.000)</label>
+<label class="ck"><input type="checkbox" id="ass">Já pago Meli+ ou tenho Nubank+ / Ultravioleta</label></section>
+<div class="yc" id="win" aria-live="polite"></div><section><h2>Ranking</h2><div id="cmp"></div><small>Melhor opção de cada banco conforme suas respostas. Valores líquidos; mensalidades não descontadas.</small></section>
+</div>
+<div class="view" id="v-investir" hidden>
+<div class="yc"><div class="big">Estudo: onde investir agora</div>Retrato de dezembro de 2026. Selic 13,75%, inflação acima do teto da meta e Focus (23/11) prevendo IPCA de 5,15% em 2026 e Selic de 13% no fim de 2027.</div>
+<div class="tri"><div class="yc"><h3>Reserva de emergência</h3>Tesouro Selic, Tesouro Reserva ou CDB/caixinha de liquidez diária a 100% do CDI ou mais.</div><div class="yc"><h3>Meta de 1 a 2 anos</h3>LCI/LCA, se puder deixar o dinheiro parado. É isenta de IR, mas tem carência.</div><div class="yc"><h3>Longo prazo</h3>Tesouro IPCA+ protege da inflação. O preço oscila se vender antes do vencimento.</div></div>
+<section><h2>Quanto vira em 12 meses</h2><label for="iv">Valor (R$)</label><input id="iv" type="number" min="0" value="10000"><div id="ic" aria-live="polite"></div><small>Lucro líquido estimado com CDI constante. LCI/LCA a 90% é uma taxa de exemplo.</small></section>
+<div class="two"><section><h2>Tesouro Direto em 26/11</h2><div class="scroll"><table><tr><th>Título</th><th>Taxa ao ano</th></tr><tr><td>Selic 2031</td><td>Selic + 0,11%</td></tr><tr><td>Prefixado 2029</td><td>14,47%</td></tr><tr><td>Prefixado 2032</td><td>14,82%</td></tr><tr><td>IPCA+ 2032</td><td>IPCA + 7,69%</td></tr><tr><td>IPCA+ 2050</td><td>IPCA + 7,43%</td></tr></table></div><small>Taxas mudam todo dia.</small></section>
+<section><h2>Risco de cada um</h2><div class="scroll"><table><tr><th>Tipo</th><th>Risco e proteção</th></tr><tr><td>CDB, LCI, LCA, poupança</td><td>Baixo. FGC até R$ 250 mil por CPF e instituição.</td></tr><tr><td>Tesouro Direto</td><td>Baixo se levar ao vencimento. Garantia do governo.</td></tr><tr><td>Fundos imobiliários</td><td>Médio a alto. A cota oscila, sem FGC.</td></tr><tr><td>Ações e ETFs</td><td>Alto. Para prazos longos.</td></tr><tr><td>Cripto</td><td>Muito alto. Pode perder grande parte.</td></tr></table></div></section></div>
+<section><h2>Passo a passo para começar</h2><ol><li>Quite dívidas caras, como rotativo do cartão.</li><li>Junte de 3 a 6 meses de gastos na reserva.</li><li>Defina objetivo e prazo antes de escolher o produto.</li><li>Só então pense em renda variável.</li></ol></section></div>
+<div class="view" id="v-ia" hidden><section><h2>Rendix IA</h2><p class="m">Tire dúvidas sobre CDI, Selic e investimentos. A IA usa os dados pesquisados em 05/12/2026 e não busca notícias ao vivo.</p><div class="chips" id="chips"></div><div id="chat" aria-live="polite"></div><form id="ask"><input id="txt" aria-label="Sua pergunta" placeholder="Escreva sua pergunta" maxlength="500"><button id="send">Enviar</button></form></section></div>
+<div class="view" id="v-conta" hidden><section><h2>Sua conta</h2><p id="aviso" role="status"></p>
+<div id="deslogado"><form id="entrar"><label for="nome">Nome (só para criar conta)</label><input id="nome" maxlength="60" autocomplete="name"><label for="email">E-mail</label><input id="email" type="email" required autocomplete="email"><label for="senha">Senha</label><input id="senha" type="password" required minlength="8" autocomplete="current-password"><div class="acoes"><button class="mini">Entrar</button><button class="mini" type="button" id="criar">Criar conta</button><button class="mini" type="button" id="esqueci">Esqueci a senha</button></div></form></div>
+<form id="nova" hidden><label for="novasenha">Nova senha</label><input id="novasenha" type="password" required minlength="8" autocomplete="new-password"><div class="acoes"><button class="mini">Trocar senha</button></div></form>
+<div id="logado" hidden><div class="acoes"><span id="foto"></span><b id="ola"></b></div><label for="arquivo">Trocar foto de perfil (até 2 MB)</label><input id="arquivo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><label for="meunome">Nome</label><input id="meunome" maxlength="60"><div class="acoes"><button class="mini" type="button" id="salvarnome">Salvar nome</button><button class="mini" type="button" id="sair">Sair</button></div><h2>Meu histórico</h2><div id="lista"></div></div></section></div>
+<div class="view" id="v-admin" hidden><section><h2>Painel do administrador</h2><p id="resumo"></p><p id="aviso-admin" role="status"></p><div id="usuarios"></div></section></div>
+<small>Simulador independente, sem ligação com os bancos. Taxas pesquisadas em 05/12/2026: CDI 13,65% ao ano; poupança estimada em 0,64% ao mês. Santander, Bradesco, Caixa, C6 e PagBank usam valores de exemplo: confira a taxa no app. A simulação supõe taxas constantes, mês de 21 dias úteis, aporte no fim de cada mês e, nas opções turbinadas, que você cumpre as condições. Não considera IOF (resgates antes de 30 dias). Não é recomendação de investimento.</small>
+</div>
+<script>
+const P=["Poupança",0,0,"Isenta de IR."];
+const B={"Nubank":[["Caixinha",100],["Caixinha Turbo",115,5000,"Exige movimentar R$ 900 por ciclo; turbo até R$ 5 mil."],["Turbo Nubank+ / Ultravioleta",120,10000,"Turbo até R$ 10 mil. Mensalidades não incluídas."]],
+"Mercado Pago":[["Cofrinho",100],["Cofrinho com depósito mensal",115,5000,"Exige R$ 1.000 por mês; até R$ 5 mil."],["Cofrinho Meli+",120,10000,"Até R$ 10 mil. Assinatura não incluída."]],
+"Caixa":[P,["CDB (exemplo)",90,0,"Percentual de exemplo."]],
+"Inter":[["Porquinho por Objetivo",100,0,"Até 100% do CDI."],["Porquinho Dia a Dia",80],P],
+"Itaú":[["Cofrinhos",100],P],
+"Santander":[["CDB (exemplo)",100,0,"Percentual de exemplo, confira no app."],P],
+"Bradesco":[["CDB (exemplo)",100,0,"Percentual de exemplo, confira no app."],P],
+"PicPay":[["Cofrinho",102,0,"Taxa básica. O turbinado não é oferecido a contas novas."],P],
+"Banco do Brasil":[["Cofrinho BB (fundo)",96,0,"Fundo sem FGC. 96% é o realizado em 12 meses até out/2026, sem garantia."],P],
+"C6 Bank":[["CDB (exemplo)",100,0,"Percentual de exemplo, confira no app."],P],
+"PagBank":[["CDB (exemplo)",100,0,"Percentual de exemplo. O Cofrinho Turbinado tem regras próprias por prazo."],P]};
+const $=i=>document.getElementById(i),R=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),n=i=>Math.max(0,+$(i).value||0);
+let bank="Nubank",S;
+function sim(p,pct,ini,apo,m,cdi){
+ const d=Math.pow(1+cdi/100,1/252)-1,rm=x=>Math.pow(1+d*x/100,21)-1,poup=p===P;
+ let bal=ini,lots=[[ini,ini,0]],h=[[bal,ini]];
+ for(let k=1;k<=m;k++){
+  let r=poup?.0064:rm(pct);
+  if(!poup&&p[2]&&bal>p[2]) r=(p[2]*rm(pct)+(bal-p[2])*rm(Math.min(pct,100)))/bal;
+  lots.forEach(l=>l[1]*=1+r); bal*=1+r;
+  bal+=apo;lots.push([apo,apo,k]);h.push([bal,ini+apo*k]);
+ }
+ let ir=0;if(!poup)lots.forEach(([c,v,k])=>{const t=(m-k)*365/12;ir+=(v-c)*(t<=180?.225:t<=360?.2:t<=720?.175:.15)});
+ const inv=ini+apo*m;return{bal,inv,ir,net:bal-ir,h,first:h.length>1?h[1][0]-ini-apo:0}
+}
+function pick(){const p=B[bank][$("prod").value];$("pct").value=p[1];$("pct").disabled=p===P;$("note").textContent=p[3]||"";draw()}
+function sel(b){bank=b;$("prod").innerHTML=B[b].map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");pick()}
+const tm=m=>m<12?m+(m>1?" meses":" mês"):m+" meses ("+(m/12).toFixed(1).replace(".",",")+" anos)";
+function draw(){
+ const p=B[bank][$("prod").value],a=[n("ini"),n("apo")],m=+$("mes").value,c=n("cdi");S=sim(p,n("pct"),...a,m,c);
+ $("mtx").textContent=tm(m);$("fin").textContent=R(S.net);
+ $("dl").innerHTML=[["Rende no 1º mês (bruto)",R(S.first)],["Ganho médio líquido por mês",R((S.net-S.inv)/m)],["Você colocou",R(S.inv)],["Rendimento bruto",R(S.bal-S.inv)],["Imposto de Renda","− "+R(S.ir)],["Lucro líquido",R(S.net-S.inv)]].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("");
+ const g=n("meta");let q=null;if(g>0)for(let k=0;k<=600;k++){if(sim(p,n("pct"),...a,k,c).net>=g){q=k;break}}
+ $("mr").textContent=!g?"Digite uma meta.":q===null?"Com esses valores a meta não é alcançada em 50 anos.":q===0?"Você já alcançou a meta.":"Você chega na meta em "+tm(q)+".";
+ $("jar").style.height=(g?Math.min(100,S.net/g*100):0)+"%";
+ const max=S.bal||1,X=i=>70+i/m*520,Y=v=>210-v/max*195,L=j=>S.h.map((e,i)=>X(i)+","+Y(e[j])).join(" ");
+ $("g").innerHTML=[0,.5,1].map(f=>`<line x1="70" x2="590" y1="${Y(max*f)}" y2="${Y(max*f)}" stroke="var(--line)"/><text x="64" y="${Y(max*f)+4}" text-anchor="end">${Math.round(S.bal*f).toLocaleString("pt-BR")}</text>`).join("")+`<polygon points="70,210 ${L(0)} 590,210" fill="var(--soft)"/><polyline points="${L(0)}" fill="none" stroke="var(--green)" stroke-width="3"/><polyline points="${L(1)}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4"/><text x="70" y="232">hoje</text><text x="590" y="232" text-anchor="end">mês ${m}</text>`;
+best();
+}
+function best(){
+ const q=n("q"),qa=n("qa"),m=+$("qm").value,c=n("cdi"),dep=$("dep").checked,ass=$("ass").checked;$("qt").textContent=tm(m);
+ const l=Object.keys(B).map(b=>{const o=B[b].filter(p=>!p[2]||(/Meli|Ultravioleta/.test(p[0])?ass:dep)).map(p=>({b,p,v:sim(p,p[1],q,qa,m,c).net})).sort((x,y)=>y.v-x.v);return o[0]}).sort((x,y)=>y.v-x.v);
+ const top=l[0],w=l.filter(x=>top.v-x.v<.005),inv=q+qa*m,ex=x=>/exemplo/.test(x.p[0]);
+ const real=w.filter(x=>!ex(x));
+ $("win").innerHTML=`<h3>★ ${real.length>1?"Empate entre":"Melhor escolha:"}</h3><div class="big">${real.map(x=>x.b).join(", ")}</div><p>${real.length>1?"":top.p[0]+". "}Você terminaria com <b>${R(top.v)}</b>, lucro líquido de <b>${R(top.v-inv)}</b>.</p>`;
+ $("cmp").innerHTML=l.map(x=>`<div class="r ${top.v-x.v<.005?"on":""}"><span>${x.b}</span><div class="t"><i style="width:${x.v/(top.v||1)*100}%"></i></div><b>${R(x.v)}</b><small>${x.p[0]}${ex(x)?" (taxa não confirmada)":""}</small></div>`).join("");
+}
+function route(){
+ const h=location.hash.slice(1),b=Object.keys(B).find(x=>slug(x)===h),v=b?"banco":["melhor","investir","ia","conta","admin"].includes(h)?h:"inicio";
+ ["inicio","banco","melhor","investir","ia","conta","admin"].forEach(x=>$("v-"+x).hidden=x!==v);
+ document.querySelectorAll("nav a:not(.logo)").forEach(a=>a.getAttribute("href")==="#"+(v==="banco"?"inicio":v)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ if(b){$("bn").textContent=b;sel(b)}scrollTo(0,0)
+}
+const slug=b=>b.toLowerCase().normalize("NFD").replace(/[^a-z ]/g,"").replace(/ /g,"-");
+Object.keys(B).forEach(b=>{const e=document.createElement("button");e.textContent=b;e.onclick=()=>location.hash=slug(b);$("banks").append(e)});
+$("prod").onchange=pick;["pct","ini","apo","mes","cdi","meta"].forEach(i=>$(i).oninput=draw);
+$("g").onpointermove=$("g").onpointerdown=e=>{const r=$("g").getBoundingClientRect(),m=S.h.length-1,i=Math.max(0,Math.min(m,Math.round(((e.clientX-r.left)/r.width*600-70)/520*m)));$("hv").textContent=`Mês ${i}: saldo bruto ${R(S.h[i][0])}, você colocou ${R(S.h[i][1])}`};
+["q","qa","qm","dep","ass"].forEach(i=>$(i).oninput=best);
+sel(bank);addEventListener("hashchange",route);route();
+
+function study(){const v=n("iv"),c=n("cdi")||13.65,d=Math.pow(1+c/100,1/252)-1;
+ const l=[["LCI/LCA 90% do CDI",v*(Math.pow(1+d*.9,252)-1)],["CDB 100% do CDI",sim(["CDB"],100,v,0,12,c).net-v],["Poupança",sim(P,0,v,0,12,c).net-v]],t=l[0][1]||1;
+ $("ic").innerHTML=l.map((x,i)=>`<div class="r ${i?"":"on"}"><span>${x[0]}</span><div class="t"><i style="width:${x[1]/t*100}%"></i></div><b>+ ${R(x[1])}</b></div>`).join("")}
+$("iv").oninput=study;study();
+function burst(){const r=$("pig").getBoundingClientRect();for(let i=0;i<14;i++){const e=document.createElement("span");e.className="fly";e.textContent="$";e.style.left=r.left+r.width/2+"px";e.style.top=r.top+r.height/2+"px";document.body.append(e);requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.transform=`translate(${Math.random()*300-150}px,${Math.random()*220-170}px) rotate(${Math.random()*360}deg)`;e.style.opacity=0}));setTimeout(()=>e.remove(),1000)}}
+$("pig").onclick=burst;$("pig").onkeydown=e=>{if(e.key==="Enter")burst()};
+document.querySelectorAll("[data-n]").forEach(e=>{const t=+e.dataset.n;let i=0;const f=()=>{i++;e.textContent=(t*i/40).toFixed(2).replace(".",",")+"%";if(i<40)requestAnimationFrame(f)};f()});
+const AI_URL="/api/chat";
+const turns=[];let busy=false;
+function msg(t,me){const e=document.createElement("div");e.className="msg"+(me?" me":"");e.textContent=t;$("chat").append(e);$("chat").scrollTop=1e6;return e}
+async function ask(q){if(busy||!q.trim())return;msg(q,1);$("txt").value="";const o=msg("Pensando...");
+ busy=true;
+ try{
+  const history=[...turns,{role:"user",content:q}].slice(-9);
+  const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});
+  const d=await r.json();if(!r.ok||!d.text)throw new Error(d.error);
+  o.textContent=d.text;turns.push({role:"user",content:q},{role:"assistant",content:d.text});
+ }catch(e){o.textContent=r429(e)}
+ busy=false;$("chat").scrollTop=1e6}
+const r429=e=>e.message==="limite"?"Muitas perguntas agora. Tente daqui a pouco.":"A IA ainda não está conectada ou falhou. Tente de novo.";
+$("ask").onsubmit=e=>{e.preventDefault();ask($("txt").value)};
+["Como está a Selic e o CDI?","O que é CDI?","Tenho R$ 100 por mês, onde começo?"].forEach(q=>{const e=document.createElement("button");e.type="button";e.textContent=q;e.onclick=()=>ask(q);$("chips").append(e)});
+msg("Oi! Eu sou a Rendix IA. O que você quer saber?");
+addEventListener("scroll",()=>document.querySelector("nav").classList.toggle("rolou",scrollY>8),{passive:true});
+</script>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="conta.js"></script>
+</body></html>

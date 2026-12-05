@@ -1,0 +1,39 @@
+RENDIX - COMO LIGAR A IA
+
+1. Crie uma chave de API em https://console.anthropic.com (o uso da API e pago).
+2. Defina um limite de gastos na conta.
+3. Envie o conteudo desta pasta para um repositorio no GitHub.
+4. Em https://vercel.com, importe o repositorio.
+5. Em Settings > Environment Variables, crie ANTHROPIC_API_KEY com a sua chave.
+   (Opcional: AI_MODEL para trocar o modelo.)
+6. Faca o deploy (ou redeploy) e teste a aba Rendix IA.
+
+SEGURANCA
+- Nunca coloque a chave no index.html nem no GitHub.
+- O endereco /api/chat fica publico. Antes de divulgar o site, ative um limite
+  de requisicoes (por exemplo, no firewall da Vercel).
+
+TAXAS
+- Os dados sao de 05/12/2026. Atualize no index.html e no texto REGRAS em api/chat.js.
+
+Abrindo o index.html direto no computador, o site funciona, mas a IA nao.
+
+
+LOGIN, HISTORICO, FOTO E ADMIN (Supabase)
+1. Crie um projeto em https://supabase.com
+2. SQL Editor: cole e rode supabase/banco.sql (uma vez).
+3. Settings > API: copie a URL e a chave PUBLICA para config.js.
+   Nunca use a chave service_role/secret no site.
+4. Envie os arquivos para o GitHub e publique na Vercel.
+5. Supabase > Authentication > URL Configuration: coloque o endereco do site
+   em "Site URL" e em "Redirect URLs".
+6. Authentication: deixe a confirmacao de e-mail ligada e a senha minima em 8.
+7. Crie sua conta no site, confirme o e-mail e rode supabase/virar-admin.sql
+   com o seu e-mail. Saia e entre de novo: o botao Admin aparece.
+8. Para muitos usuarios, configure um SMTP proprio (o e-mail padrao do
+   Supabase e bem limitado).
+
+TESTE ANTES DE DIVULGAR
+- Crie uma segunda conta comum: ela nao pode ver o Admin nem o historico alheio.
+- Voce guarda dados pessoais: publique uma politica de privacidade (LGPD)
+  e atenda pedidos de exclusao (Authentication > Users).

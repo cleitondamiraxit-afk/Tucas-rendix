@@ -1,0 +1,142 @@
+(() => {
+const $ = i => document.getElementById(i);
+const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
+const cfg = window.RENDIX || {};
+const pronto = /^https:\/\//.test(cfg.url || "") && !!window.supabase;
+const db = pronto ? window.supabase.createClient(cfg.url, cfg.key, { auth: { flowType: "pkce" } }) : null;
+let eu = null, recuperando = false;
+const aviso = (t, id = "aviso") => $(id).textContent = t;
+const botao = (t, f) => el("button", { type: "button", className: "mini", textContent: t, onclick: f });
+
+function foto(p) {
+  if (p && p.foto) return el("img", { className: "avatar", alt: "Foto de perfil", src: db.storage.from("fotos").getPublicUrl(p.foto).data.publicUrl + "?v=" + p.foto_v });
+  return el("span", { className: "avatar", textContent: ((p && (p.nome || p.email)) || "?")[0].toUpperCase() });
+}
+
+function pintar() {
+  $("deslogado").hidden = !!eu || recuperando;
+  $("logado").hidden = !eu || recuperando;
+  $("nova").hidden = !recuperando;
+  $("nav-admin").hidden = !(eu && eu.admin && !eu.bloqueado);
+  $("nav-conta").textContent = eu ? "Minha conta" : "Entrar";
+  if (!eu) { $("lista").replaceChildren(); $("usuarios").replaceChildren(); return; }
+  $("foto").replaceChildren(foto(eu));
+  $("ola").textContent = eu.nome || eu.email;
+  $("meunome").value = eu.nome;
+  if (eu.bloqueado) aviso("Sua conta está bloqueada. Fale com o administrador.");
+}
+
+async function carregar(sessao) {
+  eu = null;
+  if (sessao) {
+    const { data, error } = await db.from("perfis").select("*").eq("id", sessao.user.id).single();
+    if (error) aviso("Não consegui carregar seu perfil."); else eu = data;
+  }
+  pintar();
+  if (eu) { await historico(); if (eu.admin) await painel(); }
+}
+
+async function historico() {
+  const { data, error } = await db.from("historico").select("*").eq("usuario", eu.id).order("criado_em", { ascending: false }).limit(100);
+  if (error) return aviso("Não consegui carregar o histórico.");
+  $("lista").replaceChildren(...(data.length ? data.map(h => el("div", { className: "item" },
+    el("div", {}, el("b", { textContent: h.banco + " · " + h.produto }),
+      el("small", { textContent: `${new Date(h.criado_em).toLocaleDateString("pt-BR")} · ${R(+h.inicial)} + ${R(+h.mensal)}/mês · ${h.meses} meses · total ${R(+h.total)}` })),
+    botao("Abrir", () => abrir(h)),
+    botao("Apagar", async () => { const r = await db.from("historico").delete().eq("id", h.id); if (r.error) aviso("Não consegui apagar."); else historico(); })
+  )) : [el("p", { textContent: "Nada salvo ainda. Abra um banco e toque em Salvar no histórico." })]));
+}
+
+function abrir(h) {
+  if (!B[h.banco]) return;
+  const mostrar = () => {
+    const i = B[h.banco].findIndex(p => p[0] === h.produto);
+    sel(h.banco); $("prod").value = Math.max(0, i); pick();
+    $("pct").value = h.pct; $("ini").value = h.inicial; $("apo").value = h.mensal; $("mes").value = h.meses; $("cdi").value = h.cdi; draw();
+  };
+  addEventListener("hashchange", mostrar, { once: true });
+  location.hash = slug(h.banco);
+}
+
+async function painel() {
+  const [u, h] = await Promise.all([
+    db.from("perfis").select("*").order("criado_em", { ascending: false }).limit(500),
+    db.from("historico").select("*").order("criado_em", { ascending: false }).limit(1000)]);
+  if (u.error || h.error) return aviso("Não consegui carregar o painel.", "aviso-admin");
+  $("resumo").textContent = `${u.data.length} usuários · ${h.data.length} simulações recentes`;
+  $("usuarios").replaceChildren(...u.data.map(p => {
+    const dele = h.data.filter(x => x.usuario === p.id);
+    const linha = el("div", { className: "item" }, foto(p), el("div", {},
+      el("b", { textContent: (p.nome || "Sem nome") + (p.admin ? " (admin)" : p.bloqueado ? " (bloqueado)" : "") }),
+      el("small", { textContent: `${p.email} · ${dele.length} salvas` }),
+      el("details", {}, el("summary", { textContent: "Ver histórico" }),
+        ...dele.map(x => el("small", { textContent: `${x.banco} · ${x.meses} meses · ${R(+x.total)}` })))));
+    if (!p.admin) linha.append(botao(p.bloqueado ? "Desbloquear" : "Bloquear", async () => {
+      const r = await db.rpc("bloquear", { alvo: p.id, valor: !p.bloqueado });
+      if (r.error) aviso("Não consegui alterar.", "aviso-admin"); else painel();
+    }));
+    return linha;
+  }));
+}
+
+if (!db) {
+  aviso("Login ainda não configurado. Siga o arquivo LEIA-ME.txt.");
+  $("deslogado").querySelectorAll("input,button").forEach(e => e.disabled = true);
+  $("salvar").onclick = () => aviso("O login ainda não foi configurado.", "salvo");
+  return;
+}
+const volta = location.origin + location.pathname;
+$("entrar").onsubmit = async e => {
+  e.preventDefault(); aviso("Entrando...");
+  const { error } = await db.auth.signInWithPassword({ email: $("email").value, password: $("senha").value });
+  aviso(error ? "Não entrou. Confira e-mail, senha e se você confirmou o e-mail." : "");
+  if (!error) $("senha").value = "";
+};
+$("criar").onclick = async () => {
+  if (!$("entrar").reportValidity()) return;
+  aviso("Criando conta...");
+  const { error } = await db.auth.signUp({ email: $("email").value, password: $("senha").value, options: { data: { nome: $("nome").value.trim() }, emailRedirectTo: volta } });
+  aviso(error ? "Não foi possível criar. Use uma senha com 8 caracteres ou mais e tente de novo." : "Pronto! Confira seu e-mail para confirmar a conta.");
+};
+$("esqueci").onclick = async () => {
+  if (!$("email").reportValidity() || !$("email").value) return aviso("Digite seu e-mail primeiro.");
+  const { error } = await db.auth.resetPasswordForEmail($("email").value, { redirectTo: volta });
+  aviso(error ? "Não consegui enviar agora." : "Se a conta existir, você receberá um e-mail.");
+};
+$("nova").onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await db.auth.updateUser({ password: $("novasenha").value });
+  if (error) return aviso("Não consegui trocar a senha.");
+  recuperando = false; aviso("Senha trocada."); pintar();
+};
+$("sair").onclick = async () => { await db.auth.signOut(); aviso(""); };
+$("salvarnome").onclick = async () => {
+  const { error } = await db.from("perfis").update({ nome: $("meunome").value.trim() }).eq("id", eu.id);
+  if (error) return aviso("Não consegui salvar o nome.");
+  eu.nome = $("meunome").value.trim(); pintar(); aviso("Nome salvo.");
+};
+$("arquivo").onchange = async () => {
+  const f = $("arquivo").files[0]; if (!f || !eu) return;
+  if (f.size > 2097152 || !/^image\/(jpeg|png|webp|gif)$/.test(f.type)) return aviso("Use JPG, PNG, WEBP ou GIF de até 2 MB.");
+  aviso("Enviando foto...");
+  const caminho = eu.id + "/foto", v = Date.now();
+  let r = await db.storage.from("fotos").upload(caminho, f, { upsert: true, contentType: f.type });
+  if (!r.error) r = await db.from("perfis").update({ foto: caminho, foto_v: v }).eq("id", eu.id);
+  if (r.error) return aviso("Não consegui enviar a foto.");
+  Object.assign(eu, { foto: caminho, foto_v: v }); pintar(); aviso("Foto atualizada.");
+};
+$("salvar").onclick = async () => {
+  if (!eu) { location.hash = "conta"; return aviso("Entre na sua conta para salvar."); }
+  $("salvar").disabled = true;
+  const { error } = await db.from("historico").insert({ banco: bank, produto: B[bank][$("prod").value][0], pct: n("pct"), inicial: n("ini"), mensal: n("apo"), meses: +$("mes").value, cdi: n("cdi"), total: Math.round(S.net * 100) / 100 });
+  $("salvar").disabled = false;
+  aviso(error ? "Não consegui salvar." : "Salvo no seu histórico.", "salvo");
+  if (!error) { historico(); if (eu.admin) painel(); }
+};
+addEventListener("hashchange", () => { aviso("", "salvo"); if (eu && location.hash === "#admin" && eu.admin) painel(); });
+// setTimeout evita chamar o Supabase de dentro do proprio aviso de login
+db.auth.onAuthStateChange((evento, sessao) => {
+  if (evento === "PASSWORD_RECOVERY") { recuperando = true; location.hash = "conta"; }
+  if (evento !== "TOKEN_REFRESHED") setTimeout(() => carregar(sessao), 0);
+});
+})();
