@@ -146,7 +146,7 @@ section{border-width:1px;border-color:#2b2b2b;background:#161616}
 <div class="acoes"><button class="mini principal">Enviar link</button><a class="link" href="#conta">Voltar para entrar</a></div></form>
 </div>
 <form id="nova" hidden><label for="novasenha">Nova senha</label><input id="novasenha" type="password" required minlength="8" autocomplete="new-password"><div class="acoes"><button class="mini">Trocar senha</button></div></form>
-<div id="logado" hidden><div class="acoes"><span id="foto"></span><b id="ola"></b></div><label for="arquivo">Trocar foto de perfil (até 2 MB)</label><input id="arquivo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><label for="meunome">Nome</label><input id="meunome" maxlength="60"><div class="acoes"><button class="mini" type="button" id="salvarnome">Salvar nome</button><button class="mini" type="button" id="sair">Sair</button></div><h2>Meu histórico</h2><div class="acoes"><button class="mini" type="button" id="csv">Baixar histórico (CSV)</button></div><div id="lista"></div></div></section></div>
+<div id="logado" hidden><div class="acoes"><span id="foto"></span><b id="ola"></b></div><p class="m" id="plano"></p><label for="arquivo">Trocar foto de perfil (até 2 MB)</label><input id="arquivo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><label for="meunome">Nome</label><input id="meunome" maxlength="60"><div class="acoes"><button class="mini" type="button" id="salvarnome">Salvar nome</button><button class="mini" type="button" id="sair">Sair</button></div><h2>Meu histórico</h2><div class="acoes"><button class="mini" type="button" id="csv">Baixar histórico (CSV)</button></div><div id="lista"></div></div></section></div>
 <div class="view" id="v-admin" hidden><section><h2>Painel do administrador</h2><p id="resumo"></p><p id="aviso-admin" role="status"></p><div id="usuarios"></div></section></div>
 <small>Simulador independente, sem ligação com os bancos. Nomes e logos pertencem aos respectivos donos e servem apenas para identificar cada instituição. Taxas pesquisadas em 05/12/2026: CDI 13,65% ao ano; poupança estimada em 0,64% ao mês. Santander, Bradesco, Caixa, C6 e PagBank usam valores de exemplo: confira a taxa no app. A simulação supõe taxas constantes, mês de 21 dias úteis, aporte no fim de cada mês e, nas opções turbinadas, que você cumpre as condições. Não considera IOF (resgates antes de 30 dias). Não é recomendação de investimento.</small>
 </div>
@@ -356,6 +356,7 @@ for (const [id, texto] of [["mes", "mtx"], ["qm", "qt"]]) {
 </script>
 <script src="ferramentas.js"></script>
 <script src="duvidas.js"></script>
+<script src="pagamento.js"></script>
 <script src="legal.js"></script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>

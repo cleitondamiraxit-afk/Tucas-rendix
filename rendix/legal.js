@@ -7,20 +7,21 @@ const DATA = "05/12/2026";
 const PAGINAS = {
 privacidade: ["Política de Privacidade", [
 ["Quem é o responsável", `O Rendix é operado por ${RESPONSAVEL}, controlador dos dados. Contato: ${CONTATO}.`],
-["Dados que coletamos", "Cadastro: nome, e-mail e senha (a autenticação é feita pelo Supabase, e o Rendix não vê sua senha). Perfil: foto, se você enviar. Uso: simulações que você salvar. IA: as perguntas que você escrever no chat. Técnicos: endereço IP, data, hora e informações do navegador, registrados pelos serviços de hospedagem."],
+["Dados que coletamos", "Cadastro: nome, e-mail e senha (a autenticação é feita pelo Supabase, e o Rendix não vê sua senha). Perfil: foto, se você enviar. Uso: simulações que você salvar. Chat de dúvidas: as respostas são prontas e as perguntas que você digita não são enviadas nem salvas. Técnicos: endereço IP, data, hora e informações do navegador, registrados pelos serviços de hospedagem."],
 ["Para que usamos e com qual base legal", "Criar e manter sua conta, salvar o histórico e responder no chat: execução do serviço que você pediu (LGPD, art. 7º, V). Segurança e prevenção de abuso: legítimo interesse (art. 7º, IX). Guarda de registros e ordens de autoridades: obrigação legal (art. 7º, II)."],
 ["Quem pode ver", "O administrador do Rendix pode ver nome, e-mail, foto e simulações salvas, e pode bloquear contas. A foto de perfil fica acessível a qualquer pessoa que tenha o link dela. Não vendemos seus dados."],
-["Com quem compartilhamos", "Supabase (contas, banco de dados e fotos), Vercel (hospedagem), o provedor do modelo de IA, como o OpenRouter e empresas que executam o modelo Llama (perguntas do chat), Google Fonts e jsDelivr (arquivos do site, recebem seu IP). Alguns ficam fora do Brasil, o que envolve transferência internacional de dados."],
-["Não escreva dados sensíveis no chat", "Não informe CPF, senhas, dados bancários ou de saúde na Rendix IA."],
+["Com quem compartilhamos", "Supabase (contas, banco de dados e fotos), Vercel (hospedagem), Google Fonts e jsDelivr (arquivos do site, recebem seu IP). Alguns ficam fora do Brasil, o que envolve transferência internacional de dados."],
+["Pagamentos", "O Rendix não recebe nem guarda dados de cartão. O pagamento é por Pix e você nos envia o comprovante (que contém nome e dados da transação) por e-mail ou WhatsApp. Guardamos o comprovante e a data da liberação pelo tempo necessário para comprovar o pagamento e cumprir obrigações legais."],
 ["Por quanto tempo", "Enquanto sua conta existir. Depois do pedido de exclusão, apagamos os dados, salvo o que a lei obrigar a guardar, como registros de acesso por 6 meses (Marco Civil, art. 15, quando aplicável)."],
 ["Seus direitos (LGPD, art. 18)", `Você pode pedir confirmação, acesso, correção, anonimização, bloqueio, eliminação, portabilidade, informação sobre compartilhamento e revogar consentimentos. Escreva para ${CONTATO}. Você também pode reclamar à ANPD.`],
 ["Crianças e adolescentes", "O cadastro é destinado a maiores de 18 anos. Se soubermos de uma conta de menor, ela poderá ser excluída."],
 ["Segurança e mudanças", "Usamos conexão protegida e regras de acesso no banco de dados, mas nenhum sistema é totalmente seguro. Mudanças nesta política serão publicadas nesta página."]]],
 termos: ["Termos de Uso", [
 ["O que é o Rendix", `Simulador educativo de rendimentos, operado por ${RESPONSAVEL}. Não é banco, corretora nem consultoria, e não tem ligação com as instituições citadas.`],
-["Não é recomendação", "Os resultados são estimativas. Taxas podem estar desatualizadas ou ser apenas exemplos. A IA pode errar. Confirme as condições na instituição antes de decidir."],
+["Não é recomendação", "Os resultados são estimativas. Taxas podem estar desatualizadas ou ser apenas exemplos. As respostas do chat de dúvidas são prontas, gerais e educativas. Confirme as condições na instituição antes de decidir."],
+["Assinatura Rendix Full", "O Rendix tem uma parte grátis e o plano Rendix Full, de R$ 2,99 por mês, que libera os recursos marcados como Full. O pagamento é feito por Pix e a liberação é manual: depois que você envia o comprovante e o e-mail da conta, o acesso vale por 30 dias. Não há renovação nem cobrança automática. Como a compra é feita à distância, você pode desistir em até 7 dias e pedir o dinheiro de volta (CDC, art. 49), pelo contato abaixo. O preço e o que cada plano inclui podem mudar, sem afetar o período já pago."],
 ["Sua conta", "Você precisa ter 18 anos ou mais, informar dados verdadeiros e proteger sua senha."],
-["O que não é permitido", "Invadir ou sobrecarregar o site, usar robôs para abusar da IA, acessar contas alheias ou enviar foto ilegal, ofensiva ou sem direito de uso. Contas que descumprirem podem ser bloqueadas."],
+["O que não é permitido", "Invadir ou sobrecarregar o site, usar robôs para sobrecarregar o site, acessar contas alheias ou enviar foto ilegal, ofensiva ou sem direito de uso. Contas que descumprirem podem ser bloqueadas."],
 ["Disponibilidade e responsabilidade", "O serviço pode mudar ou ficar fora do ar. Nada nestes termos retira direitos garantidos pelo Código de Defesa do Consumidor ou por outras leis."],
 ["Encerramento, lei e foro", `Você pode pedir a exclusão da conta em ${CONTATO}. Aplica-se a lei brasileira, e o consumidor pode usar o foro do seu domicílio.`]]],
 cookies: ["Política de Cookies", [

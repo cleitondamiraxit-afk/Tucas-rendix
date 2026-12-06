@@ -1,7 +1,7 @@
 (() => {
 // ===== AJUSTE AQUI =====
-const MOSTRAR_SELO_VIP = true;   // false esconde os selos VIP e o aviso
-const VIP = ["independencia", "lci", "parcelado", "reserva"];   // ferramentas sugeridas para o plano pago
+const MOSTRAR_SELO_VIP = true;   // false esconde os selos FULL e o aviso
+const VIP = ["independencia", "lci", "parcelado", "reserva"];   // ferramentas exclusivas do plano pago (Rendix Full)
 // =======================
 const el = (t, p = {}, ...f) => { const e = Object.assign(document.createElement(t), p); e.append(...f); return e; };
 const BRL = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -94,7 +94,7 @@ const FERRAMENTAS = [
     const f = Math.pow(1 + v.inflacao / 100, v.anos), inv = v.valor * Math.pow(1 + v.rend / 100, v.anos);
     return { destaque: BRL(v.valor / f), sub: "é o poder de compra de " + BRL(v.valor) + " daqui a " + v.anos + (v.anos === 1 ? " ano" : " anos"),
       linhas: [["Para manter o poder de compra", BRL(v.valor * f)], ["Se render " + NUM(v.rend, 1) + "% ao ano", BRL(inv)], ["Em dinheiro de hoje", BRL(inv / f)], ["Ganho real por ano", NUM(((1 + v.rend / 100) / (1 + v.inflacao / 100) - 1) * 100) + "%"]],
-      nota: "A inflação é uma suposição constante. Veja o IPCA atual na aba Mercado." };
+      nota: "A inflação é uma suposição constante. Confira o IPCA atual no site do IBGE." };
   } },
 { id: "orcamento", titulo: "Orçamento 50/30/20", desc: "Divida sua renda entre necessidades, desejos e o que guardar.",
   campos: [["renda", "Renda líquida mensal (R$)", 3000], ["necess", "Gasto com necessidades, opcional (R$)", 0], ["desejos", "Gasto com desejos, opcional (R$)", 0]],
@@ -117,6 +117,11 @@ document.querySelector('nav a[href="#investir"]').before(link);
 
 function abrirHub() { hub.hidden = false; painel.hidden = true; }
 function abrir(t) {
+  if (VIP.includes(t.id) && window.rendixTravado && window.rendixTravado()) {
+    hub.hidden = true; painel.hidden = false;
+    painel.replaceChildren(el("button", { type: "button", className: "fvoltar", textContent: "← Todas as ferramentas", onclick: abrirHub }), window.rendixTrava(t.titulo));
+    scrollTo(0, 0); return;
+  }
   const saida = el("div"), entradas = {};
   saida.setAttribute("aria-live", "polite");
   const calcular = () => {
@@ -143,9 +148,9 @@ function abrir(t) {
   calcular(); scrollTo(0, 0);
 }
 hub.append(el("h2", { textContent: "Ferramentas" }), el("p", { className: "m", textContent: "Calculadoras para planejar suas finanças. Escolha uma." }),
-  ...(MOSTRAR_SELO_VIP ? [el("p", {}, el("small", { textContent: "Prévia: o selo VIP mostra o que pode entrar em um plano pago. Por enquanto tudo está liberado." }))] : []),
+  ...(MOSTRAR_SELO_VIP ? [el("p", {}, el("small", { textContent: "Ferramentas com o selo FULL são para assinantes do Rendix Full (R$ 2,99 por mês)." }))] : []),
   el("div", { className: "fcards" }, ...FERRAMENTAS.map(t => el("button", { type: "button", className: "fcard", onclick: () => abrir(t) },
-    ...(MOSTRAR_SELO_VIP && VIP.includes(t.id) ? [el("span", { className: "vip", textContent: "VIP" })] : []), el("b", { textContent: t.titulo }), el("span", { textContent: t.desc })))));
+    ...(MOSTRAR_SELO_VIP && VIP.includes(t.id) ? [el("span", { className: "vip", textContent: "FULL" })] : []), el("b", { textContent: t.titulo }), el("span", { textContent: t.desc })))));
 
 link.onclick = abrirHub;
 function rota() {
@@ -155,5 +160,5 @@ function rota() {
     link.setAttribute("aria-current", "page");
   } else { view.hidden = true; link.removeAttribute("aria-current"); }
 }
-addEventListener("hashchange", rota); rota();
+addEventListener("hashchange", rota); addEventListener("rendix-acesso", () => { if (!painel.hidden) abrirHub(); }); rota();
 })();

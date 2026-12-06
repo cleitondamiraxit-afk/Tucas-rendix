@@ -25,6 +25,8 @@ function pintar() {
   $("foto").replaceChildren(foto(eu));
   $("ola").textContent = eu.nome || eu.email;
   $("meunome").value = eu.nome;
+  const ate = eu.pago_ate && new Date(eu.pago_ate) > new Date() ? new Date(eu.pago_ate).toLocaleDateString("pt-BR") : "";
+  $("plano").textContent = eu.admin ? "Plano: admin (acesso total)" : eu.gratis ? "Plano: Full (cortesia)" : ate ? "Plano: Full até " + ate : "Plano: grátis. Veja o Rendix Full na aba Assinar.";
   if (eu.bloqueado) aviso("Sua conta está bloqueada. Fale com o administrador.");
 }
 
@@ -34,6 +36,8 @@ async function carregar(sessao) {
     const { data, error } = await db.from("perfis").select("*").eq("id", sessao.user.id).single();
     if (error) aviso("Não consegui carregar seu perfil."); else eu = data;
   }
+  window.rendixEstado = { eu, db };
+  dispatchEvent(new CustomEvent("rendix-conta", { detail: { eu, db } }));
   pintar();
   if (eu) { await historico(); if (eu.admin) await painel(); }
 }
@@ -72,8 +76,17 @@ async function painel() {
     const linha = el("div", { className: "item" }, foto(p), el("div", {},
       el("b", { textContent: (p.nome || "Sem nome") + (p.admin ? " (admin)" : p.bloqueado ? " (bloqueado)" : "") }),
       el("small", { textContent: `${p.email} · ${dele.length} salvas` }),
+      el("small", { textContent: p.admin ? "Acesso de admin" : p.gratis ? "Acesso grátis (cortesia)" : new Date(p.pago_ate || 0) > new Date() ? "Pago até " + new Date(p.pago_ate).toLocaleDateString("pt-BR") : "Sem assinatura" }),
       el("details", {}, el("summary", { textContent: "Ver histórico" }),
         ...dele.map(x => el("small", { textContent: `${x.banco} · ${x.meses} meses · ${R(+x.total)}` })))));
+    const chamar = async (fn, dados, pergunta, b) => {
+      if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = pergunta; return; }
+      const r = await db.rpc(fn, { alvo: p.id, ...dados });
+      if (r.error) aviso("Não consegui alterar. Você rodou o assinatura.sql?", "aviso-admin"); else painel();
+    };
+    const acao = (texto, fn, dados) => { const b = botao(texto, () => chamar(fn, dados, "Confirmar: " + texto, b)); return b; };
+    if (!p.admin) linha.append(acao("Liberar 30 dias", "liberar", { dias: 30 }), acao("Tirar assinatura", "liberar", { dias: 0 }),
+      acao(p.gratis ? "Tirar cortesia" : "Dar cortesia", "cortesia", { valor: !p.gratis }));
     if (!p.admin) linha.append(botao(p.bloqueado ? "Desbloquear" : "Bloquear", async () => {
       const r = await db.rpc("bloquear", { alvo: p.id, valor: !p.bloqueado });
       if (r.error) aviso("Não consegui alterar.", "aviso-admin"); else painel();
@@ -141,6 +154,7 @@ $("nova").onsubmit = async e => {
 };
 $("sair").onclick = async () => { await db.auth.signOut(); aviso(""); };
 $("csv").onclick = () => {
+  if (window.rendixTravado && window.rendixTravado()) { location.hash = "assinar"; return; }
   if (!ultimoHist.length) return aviso("Ainda não há simulações para baixar.");
   const t = v => { let x = String(v ?? ""); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
   const n = v => String(+v).replace(".", ",");
@@ -166,10 +180,11 @@ $("arquivo").onchange = async () => {
 };
 $("salvar").onclick = async () => {
   if (!eu) { location.hash = "conta"; return aviso("Entre na sua conta para salvar."); }
+  if (window.rendixTravado && window.rendixTravado()) { location.hash = "assinar"; return; }
   $("salvar").disabled = true;
   const { error } = await db.from("historico").insert({ banco: bank, produto: B[bank][$("prod").value][0], pct: n("pct"), inicial: n("ini"), mensal: n("apo"), meses: +$("mes").value, cdi: n("cdi"), total: Math.round(S.net * 100) / 100 });
   $("salvar").disabled = false;
-  aviso(error ? "Não consegui salvar." : "Salvo no seu histórico.", "salvo");
+  aviso(error ? "Não consegui salvar. Salvar o histórico é do plano Full." : "Salvo no seu histórico.", "salvo");
   if (!error) { historico(); if (eu.admin) painel(); }
 };
 addEventListener("hashchange", () => { aviso("", "salvo"); if (eu && location.hash === "#admin" && eu.admin) painel(); });
