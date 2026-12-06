@@ -152,37 +152,50 @@ function pontuar(texto) {
 const chat = $("chat"), chips = $("chips"), lista = $("duv-lista"), txt = $("txt");
 let cat = 0;
 
+const PIG = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14l-2-8 9 4zM32 14l2-8-9 4z" fill="#FF1478"/><circle cx="20" cy="22" r="14" fill="#FF1478"/><ellipse cx="20" cy="26" rx="7" ry="5" fill="#ff7ab4"/><circle cx="17.5" cy="26" r="1.2" fill="#101010"/><circle cx="22.5" cy="26" r="1.2" fill="#101010"/><circle cx="14" cy="18" r="2" fill="#101010"/><circle cx="26" cy="18" r="2" fill="#101010"/></svg>';
+const mobile = () => matchMedia("(max-width:860px)").matches, calmo = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 function bolha(t, eu) {
-  const e = document.createElement("div"); e.className = "msg" + (eu ? " me" : ""); e.textContent = t;
-  chat.append(e); chat.scrollTop = chat.scrollHeight; return e;
+  const w = document.createElement("div"); w.className = "dm " + (eu ? "me" : "bot");
+  if (!eu) { const a = document.createElement("span"); a.className = "dm-av"; a.innerHTML = PIG; w.append(a); }
+  const e = document.createElement("div"); e.className = "msg"; e.textContent = t; w.append(e);
+  chat.append(w); chat.scrollTop = chat.scrollHeight; return w;
+}
+function digitando() {
+  const w = document.createElement("div"); w.className = "dm bot"; const a = document.createElement("span"); a.className = "dm-av"; a.innerHTML = PIG;
+  const e = document.createElement("div"); e.className = "msg dm-dig"; e.innerHTML = "<i></i><i></i><i></i>"; e.setAttribute("aria-label", "Digitando");
+  w.append(a, e); chat.append(w); chat.scrollTop = chat.scrollHeight; return w;
 }
 function botao(t, fn, cls) {
   const b = document.createElement("button"); b.type = "button"; b.textContent = t; if (cls) b.className = cls; b.onclick = fn; return b;
 }
+function sugestoes(lista, titulo) {
+  const extra = document.createElement("div"); extra.className = "duv-extra";
+  if (titulo) { const t = document.createElement("small"); t.textContent = titulo; extra.append(t); }
+  lista.forEach(r => extra.append(botao(r.q, () => perguntar(r.q, r)))); return extra;
+}
 function responder(it, relacionadas) {
-  const e = bolha(it.a, false);
+  bolha(it.a, false);
   const extra = document.createElement("div"); extra.className = "duv-extra";
   if (it.l) { const a = document.createElement("a"); a.href = it.l[0]; a.className = "duv-go"; a.textContent = it.l[1] + " →"; extra.append(a); }
-  if (relacionadas && relacionadas.length) {
-    const t = document.createElement("small"); t.textContent = "Veja também:"; extra.append(t);
-    relacionadas.forEach(r => extra.append(botao(r.q, () => perguntar(r.q, r))));
-  }
+  if (relacionadas && relacionadas.length) extra.append(...sugestoes(relacionadas, "Veja também").childNodes);
   if (extra.childNodes.length) chat.append(extra);
   chat.scrollTop = chat.scrollHeight;
 }
+function depois(fn) { const d = digitando(); const f = () => { d.remove(); fn(); }; calmo() ? f() : setTimeout(f, 550); }
 function perguntar(texto, item) {
   texto = texto.trim(); if (!texto) return;
   bolha(texto, true); txt.value = "";
+  if (mobile()) $("dv-chat").scrollIntoView({ behavior: "smooth", block: "start" });
   if (item) {
     const rel = itens.filter(x => x.c === item.c && x !== item).sort(() => .5 - Math.random()).slice(0, 3);
-    return responder(item, rel);
+    return depois(() => responder(item, rel));
   }
   const r = pontuar(texto);
-  if (r.length) return responder(r[0].it, r.slice(1, 4).map(x => x.it));
-  bolha("Não achei uma resposta pronta para isso. Escolha um dos temas abaixo ou tente outras palavras, como CDI, imposto, FGC, reserva ou Nubank.", false);
-  const extra = document.createElement("div"); extra.className = "duv-extra";
-  itens.filter(x => x.c === cat).slice(0, 3).forEach(x => extra.append(botao(x.q, () => perguntar(x.q, x))));
-  chat.append(extra); chat.scrollTop = chat.scrollHeight;
+  if (r.length) return depois(() => responder(r[0].it, r.slice(1, 4).map(x => x.it)));
+  depois(() => {
+    bolha("Não achei uma resposta pronta para isso. Escolha um dos temas ao lado ou tente outras palavras, como CDI, imposto, FGC, reserva ou Nubank.", false);
+    chat.append(sugestoes(itens.filter(x => x.c === cat).slice(0, 3))); chat.scrollTop = chat.scrollHeight;
+  });
 }
 function pintarLista() {
   chips.replaceChildren(...C.map((n, i) => { const b = botao(n, () => { cat = i; pintarLista(); }, i === cat ? "on" : ""); b.setAttribute("aria-pressed", i === cat); return b; }));
@@ -194,6 +207,6 @@ $("duv-limpar").onclick = () => { chat.replaceChildren(); bolha("Chat limpo. O q
 bolha("Oi! Eu sou o Rendix Dúvidas. Escolha um tema, toque numa pergunta ou escreva a sua. As respostas são prontas e educativas, não são recomendação de investimento.", false);
 
 // atalhos antigos (#ia) levam para a nova aba
-if (location.hash === "#ia" || location.hash === "#mercado") location.hash = "#duvidas";
-addEventListener("hashchange", () => { if (location.hash === "#ia" || location.hash === "#mercado") location.hash = "#duvidas"; });
+if (location.hash === "#ia") location.hash = "#duvidas";
+addEventListener("hashchange", () => { if (location.hash === "#ia") location.hash = "#duvidas"; });
 })();

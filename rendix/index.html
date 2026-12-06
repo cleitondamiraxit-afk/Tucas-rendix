@@ -130,14 +130,42 @@ section{border-width:1px;border-color:#2b2b2b;background:#161616}
 <label class="ck"><input type="checkbox" id="ass">Já pago Meli+ ou tenho Nubank+ / Ultravioleta</label></section>
 <div class="yc" id="win" aria-live="polite"></div><section><h2>Ranking</h2><div id="cmp"></div><small>Melhor opção de cada banco conforme suas respostas. A barra mostra o lucro líquido; toque numa linha para ver os detalhes. Mensalidades não descontadas.</small></section>
 </div>
-<div class="view" id="v-investir" hidden>
-<div class="yc"><div class="big">Estudo: onde investir agora</div>Retrato de dezembro de 2026. Selic 13,75%, inflação acima do teto da meta e Focus (23/11) prevendo IPCA de 5,15% em 2026 e Selic de 13% no fim de 2027.</div>
-<div class="tri"><div class="yc"><h3>Reserva de emergência</h3>Tesouro Selic, Tesouro Reserva ou CDB/caixinha de liquidez diária a 100% do CDI ou mais.</div><div class="yc"><h3>Meta de 1 a 2 anos</h3>LCI/LCA, se puder deixar o dinheiro parado. É isenta de IR, mas tem carência.</div><div class="yc"><h3>Longo prazo</h3>Tesouro IPCA+ protege da inflação. O preço oscila se vender antes do vencimento.</div></div>
-<section><h2>Quanto vira em 12 meses</h2><label for="iv">Valor (R$)</label><input id="iv" type="number" min="0" value="10000"><div id="ic" aria-live="polite"></div><small>Lucro líquido estimado com CDI constante. LCI/LCA a 90% é uma taxa de exemplo.</small></section>
-<div class="two"><section><h2>Tesouro Direto em 26/11</h2><div class="scroll"><table><tr><th>Título</th><th>Taxa ao ano</th></tr><tr><td>Selic 2031</td><td>Selic + 0,11%</td></tr><tr><td>Prefixado 2029</td><td>14,47%</td></tr><tr><td>Prefixado 2032</td><td>14,82%</td></tr><tr><td>IPCA+ 2032</td><td>IPCA + 7,69%</td></tr><tr><td>IPCA+ 2050</td><td>IPCA + 7,43%</td></tr></table></div><small>Taxas mudam todo dia.</small></section>
-<section><h2>Risco de cada um</h2><div class="scroll"><table><tr><th>Tipo</th><th>Risco e proteção</th></tr><tr><td>CDB, LCI, LCA, poupança</td><td>Baixo. FGC até R$ 250 mil por CPF e instituição.</td></tr><tr><td>Tesouro Direto</td><td>Baixo se levar ao vencimento. Garantia do governo.</td></tr><tr><td>Fundos imobiliários</td><td>Médio a alto. A cota oscila, sem FGC.</td></tr><tr><td>Ações e ETFs</td><td>Alto. Para prazos longos.</td></tr><tr><td>Cripto</td><td>Muito alto. Pode perder grande parte.</td></tr></table></div></section></div>
-<section><h2>Passo a passo para começar</h2><ol><li>Quite dívidas caras, como rotativo do cartão.</li><li>Junte de 3 a 6 meses de gastos na reserva.</li><li>Defina objetivo e prazo antes de escolher o produto.</li><li>Só então pense em renda variável.</li></ol></section></div>
-<div class="view" id="v-duvidas" hidden><section><h2>Dúvidas</h2><p class="m">Escolha um tema e toque numa pergunta, ou escreva a sua. As respostas são prontas e educativas.</p><div class="chips" id="chips"></div><div class="duv-lista" id="duv-lista"></div><div id="chat" aria-live="polite"></div><form id="ask"><input id="txt" aria-label="Sua pergunta" placeholder="Escreva sua dúvida, por exemplo: o que é CDI?" maxlength="200"><button id="send">Enviar</button><button type="button" class="mini" id="duv-limpar">Limpar</button></form></section></div>
+<div class="view" id="v-investir" hidden><div class="iv">
+<div class="iv-hero"><h2>Onde investir <b>agora</b></h2><p>Um retrato do mercado e um comparativo simples para você decidir com calma. Os números abaixo se atualizam sozinhos.</p>
+<div class="iv-ks"><div class="iv-k l"><span>Selic</span><b><i data-live="selic">13,75%</i></b><small>ao ano</small></div><div class="iv-k"><span>CDI</span><b><i data-live="cdi">13,65%</i></b><small>ao ano</small></div><div class="iv-k"><span>IPCA 12 meses</span><b><i data-live="ipca">4,64%</i></b><small>inflação</small></div><div class="iv-k"><span>Poupança</span><b><i data-live="poup">0,64%</i></b><small>ao mês</small></div></div>
+<small class="m" data-live="quando">Dados de 05/12/2026. Próximo Copom: 8 e 9/12.</small></div>
+<div class="iv-sec"><h3>Por objetivo</h3></div>
+<div class="iv-obj">
+<div class="iv-o"><span class="iv-ic" style="--c:#3ddc84"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><h3>Reserva de emergência</h3><p>Tesouro Selic, Tesouro Reserva ou CDB/caixinha de liquidez diária a 100% do CDI ou mais.</p><div class="iv-t"><span class="g">Liquidez diária</span><span>Baixo risco</span></div></div>
+<div class="iv-o"><span class="iv-ic" style="--c:#FFE500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Meta de 1 a 2 anos</h3><p>LCI/LCA, se puder deixar o dinheiro parado. É isenta de IR, mas tem carência.</p><div class="iv-t"><span class="y">Isenta de IR</span><span>Tem carência</span></div></div>
+<div class="iv-o"><span class="iv-ic" style="--c:#FF1478"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Longo prazo</h3><p>Tesouro IPCA+ protege da inflação. O preço oscila se vender antes do vencimento.</p><div class="iv-t"><span class="p">Protege da inflação</span><span>Oscila antes do prazo</span></div></div></div>
+<section class="iv-cmp"><h2>Quanto <b>seu dinheiro vira</b></h2>
+<div class="iv-ctl"><div><label for="iv">Valor (R$)</label><input id="iv" type="number" min="0" value="10000"></div><div><label>Prazo</label><div class="iv-per" id="iv-per"><button type="button" data-m="3" aria-pressed="false">3 meses</button><button type="button" data-m="6" aria-pressed="false">6 meses</button><button type="button" data-m="12" aria-pressed="true">12 meses</button><button type="button" data-m="24" aria-pressed="false">2 anos</button></div></div></div>
+<div id="ic" aria-live="polite"></div><p class="iv-dif" id="iv-dif" hidden></p>
+<small>Lucro líquido estimado com CDI constante. LCI/LCA a 90% e CDB a 110% são taxas de exemplo.</small></section>
+<div class="iv-two"><section class="iv-box"><h2>Tesouro Direto</h2><small>Taxas de 26/11. Mudam todo dia.</small>
+<div class="iv-tt"><b>Selic 2031 <span class="iv-tag b">pós</span></b><em>Selic + 0,11%</em><small>Boa para reserva</small></div>
+<div class="iv-tt"><b>Prefixado 2029 <span class="iv-tag">pré</span></b><em>14,47%</em><small>Taxa travada</small></div>
+<div class="iv-tt"><b>Prefixado 2032 <span class="iv-tag">pré</span></b><em>14,82%</em><small>Taxa travada</small></div>
+<div class="iv-tt"><b>IPCA+ 2032 <span class="iv-tag p">infl.</span></b><em>IPCA + 7,69%</em><small>Ganho acima da inflação</small></div>
+<div class="iv-tt"><b>IPCA+ 2050 <span class="iv-tag p">infl.</span></b><em>IPCA + 7,43%</em><small>Longo prazo</small></div></section>
+<section class="iv-box"><h2>Risco de cada um</h2>
+<div class="iv-rk"><b>CDB, LCI, LCA, poupança</b><span class="iv-pt" style="--c:#3ddc84"><i class="f"></i><i></i><i></i><i></i><i></i></span><small>Baixo. FGC até R$ 250 mil por CPF e instituição.</small></div>
+<div class="iv-rk"><b>Tesouro Direto</b><span class="iv-pt" style="--c:#3ddc84"><i class="f"></i><i></i><i></i><i></i><i></i></span><small>Baixo se levar ao vencimento. Garantia do governo.</small></div>
+<div class="iv-rk"><b>Fundos imobiliários</b><span class="iv-pt" style="--c:#FFE500"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><small>Médio a alto. A cota oscila, sem FGC.</small></div>
+<div class="iv-rk"><b>Ações e ETFs</b><span class="iv-pt" style="--c:#ff8a3d"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><small>Alto. Para prazos longos.</small></div>
+<div class="iv-rk"><b>Cripto</b><span class="iv-pt" style="--c:#FF1478"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><small>Muito alto. Pode perder grande parte.</small></div></section></div>
+<section class="iv-box"><h2>Passo a passo para começar</h2><ol class="iv-st"><li><b>Quite dívidas caras</b>Como rotativo do cartão: os juros ganham de qualquer investimento.</li><li><b>Monte a reserva</b>De 3 a 6 meses de gastos, em algo com liquidez diária.</li><li><b>Defina objetivo e prazo</b>Antes de escolher o produto.</li><li><b>Só então pense em renda variável</b>Com o dinheiro que você pode deixar parado por anos.</li></ol></section>
+<small class="m">Conteúdo educativo. Não é recomendação de investimento.</small></div></div>
+<div class="view" id="v-mercado" hidden><div class="mk">
+<div class="iv-hero"><h2>Mercado <b>hoje</b></h2><p>Taxas oficiais do Banco Central e as manchetes de economia, atualizadas todo dia.</p>
+<div class="iv-ks"><div class="iv-k l"><span>Selic meta</span><b><i data-live="selic">13,75%</i></b><small>ao ano</small></div><div class="iv-k"><span>CDI</span><b><i data-live="cdi">13,65%</i></b><small>ao ano</small></div><div class="iv-k"><span>IPCA 12 meses</span><b><i data-live="ipca">4,64%</i></b><small>inflação</small></div></div>
+<small class="m"><span data-live="quando">Dados de 05/12/2026.</span> Fonte: Banco Central do Brasil.</small></div>
+<div class="iv-sec"><h3>Notícias de economia</h3></div><div class="mk-news" id="mk-news"><p class="m">Carregando notícias...</p></div>
+<small class="m">Manchetes de Agência Brasil e InfoMoney. Os links abrem no site de origem. Conteúdo informativo, não é recomendação de investimento.</small></div></div>
+<div class="view" id="v-duvidas" hidden><section><div class="dv"><div class="dv-hero"><span class="dv-big"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14l-2-8 9 4zM32 14l2-8-9 4z" fill="#FF1478"/><circle cx="20" cy="22" r="14" fill="#FF1478"/><ellipse cx="20" cy="26" rx="7" ry="5" fill="#ff7ab4"/><circle cx="17" cy="26" r="1.2" fill="#101010"/><circle cx="23" cy="26" r="1.2" fill="#101010"/><circle cx="14.5" cy="19" r="1.6" fill="#101010"/><circle cx="25.5" cy="19" r="1.6" fill="#101010"/></svg></span><div><h2>Dúvidas</h2><p class="m">Toque numa pergunta ou escreva a sua. Respostas prontas e educativas.</p></div></div>
+<div class="dv-grid"><div><div class="chips" id="chips"></div><div class="duv-lista" id="duv-lista"></div></div>
+<div class="dv-chat" id="dv-chat"><div class="dv-ch"><span class="dv-on"></span><div><b>Porquinho Rendix</b><br><small>Responde na hora</small></div><button type="button" class="mini" id="duv-limpar">Limpar</button></div><div id="chat" aria-live="polite"></div><form id="ask"><input id="txt" aria-label="Sua pergunta" placeholder="Ex.: o que é CDI?" maxlength="200" autocomplete="off"><button id="send" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div></div></div></section></div>
 <div class="view" id="v-conta" hidden><section><h2>Sua conta</h2><p id="aviso" role="status"></p>
 <div id="deslogado">
 <div class="abas" role="tablist" aria-label="Acesso à conta"><button type="button" role="tab" id="aba-entrar" aria-selected="true">Entrar</button><button type="button" role="tab" id="aba-criar" aria-selected="false">Criar conta</button></div>
@@ -158,7 +186,12 @@ section{border-width:1px;border-color:#2b2b2b;background:#161616}
 <div class="acoes"><button class="mini principal">Enviar link</button><a class="link" href="#conta">Voltar para entrar</a></div></form>
 </div>
 <form id="nova" hidden><label for="novasenha">Nova senha</label><input id="novasenha" type="password" required minlength="8" autocomplete="new-password"><div class="acoes"><button class="mini">Trocar senha</button></div></form>
-<div id="logado" hidden><div class="acoes"><span id="foto"></span><b id="ola"></b></div><p class="m" id="plano"></p><label for="arquivo">Trocar foto de perfil (até 2 MB)</label><input id="arquivo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><label for="meunome">Nome</label><input id="meunome" maxlength="60"><div class="acoes"><button class="mini" type="button" id="salvarnome">Salvar nome</button><button class="mini" type="button" id="sair">Sair</button></div><h2>Meu histórico</h2><div class="acoes"><button class="mini" type="button" id="csv">Baixar histórico (CSV)</button></div><div id="lista"></div></div></section></div>
+<div id="logado" hidden><div class="mc">
+<div class="mc-top"><label class="mc-av" for="arquivo" title="Trocar foto"><span id="foto"></span><span class="mc-cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></label><input class="mc-file" id="arquivo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Trocar foto de perfil (até 2 MB)">
+<div class="mc-id"><h2 id="ola"></h2><span class="m" id="email-mc"></span><span class="m" id="plano" hidden></span></div><button class="mini" type="button" id="sair">Sair</button></div>
+<div class="mc-grid"><div class="mc-card pl"><h3>Seu plano</h3><div class="mc-pl"><b id="pl-t"></b><span id="pl-s"></span><div class="mc-bar" id="pl-bar" hidden><i></i></div></div><a class="btn" id="pl-cta" href="#assinar">Ver o Rendix Full</a></div>
+<div class="mc-card"><h3>Seus dados</h3><label for="meunome">Nome</label><input id="meunome" maxlength="60"><button class="mini principal" type="button" id="salvarnome">Salvar nome</button><small class="m">A foto troca ao tocar no círculo. Até 2 MB.</small></div></div>
+<div class="mc-card"><div class="mc-hh"><h3>Meu histórico</h3><button class="mini" type="button" id="csv">Baixar CSV</button></div><div class="mc-stats" id="mc-stats"></div><div id="lista"></div></div></div></div></div></section></div>
 <div class="view" id="v-admin" hidden><section><div class="adm-top"><h2>Painel do administrador</h2><button type="button" class="mini" id="adm-csv">Baixar lista (CSV)</button></div><div class="kpis" id="kpis"></div><p id="aviso-admin" role="status"></p><div class="adm-bar"><input id="adm-q" type="search" placeholder="Buscar por nome ou e-mail" aria-label="Buscar usuário" autocomplete="off"><div class="adm-f" id="adm-f"></div></div><div id="usuarios"></div><p id="resumo" class="m"></p></section></div>
 <small>Simulador independente, sem ligação com os bancos. Nomes e logos pertencem aos respectivos donos e servem apenas para identificar cada instituição. Taxas pesquisadas em 05/12/2026: CDI 13,65% ao ano; poupança estimada em 0,64% ao mês. Santander, Bradesco, Caixa, C6 e PagBank usam valores de exemplo: confira a taxa no app. A simulação supõe taxas constantes, mês de 21 dias úteis, aporte no fim de cada mês e, nas opções turbinadas, que você cumpre as condições. Não considera IOF (resgates antes de 30 dias). Não é recomendação de investimento.</small>
 </div>
@@ -276,9 +309,14 @@ $("g").onkeydown=e=>{const m=S.h.length-1,k={ArrowLeft:-1,ArrowRight:1}[e.key];i
 ["q","qa","qm","dep","ass"].forEach(i=>$(i).oninput=best);
 sel(bank);addEventListener("hashchange",route);route();
 
-function study(){const v=n("iv"),c=n("cdi")||13.65,d=Math.pow(1+c/100,1/252)-1;
- const l=[["LCI/LCA 90% do CDI",v*(Math.pow(1+d*.9,252)-1)],["CDB 100% do CDI",sim(["CDB"],100,v,0,12,c).net-v],["Poupança",sim(P,0,v,0,12,c).net-v]],t=l[0][1]||1;
- $("ic").innerHTML=l.map((x,i)=>`<div class="r ${i?"":"on"}"><span>${x[0]}</span><div class="t"><i style="width:${x[1]/t*100}%"></i></div><b>+ ${R(x[1])}</b></div>`).join("")}
+let ivM=12;
+function study(){const v=n("iv"),c=n("cdi")||13.65,m=ivM,d=Math.pow(1+c/100,1/252)-1;
+ const l=[["LCI/LCA 90% do CDI","isento de IR",v*(Math.pow(1+d*.9,21*m)-1)],["CDB 110% do CDI","com IR regressivo",sim(["CDB"],110,v,0,m,c).net-v],["CDB 100% do CDI","com IR regressivo",sim(["CDB"],100,v,0,m,c).net-v],["Poupança","isenta de IR",sim(P,0,v,0,m,c).net-v]],t=Math.max(...l.map(x=>x[2]),1);
+ const bs=l.reduce((a,x)=>x[2]>a[2]?x:a,l[0]),po=l[3][2];
+ $("ic").replaceChildren(...l.map(x=>{const r=document.createElement("div");r.className="iv-r"+(x===bs?" on":"");r.innerHTML=`<div class="iv-n"><b></b><small></small></div><div class="iv-b"><i></i></div><div class="iv-v"><b></b><small></small></div>`;r.querySelector(".iv-n b").textContent=x[0];r.querySelector(".iv-n small").textContent=x[1];r.querySelector(".iv-b i").style.width=Math.max(2,x[2]/t*100)+"%";r.querySelector(".iv-v b").textContent="+ "+R(x[2]);r.querySelector(".iv-v small").textContent="total "+R(v+x[2]);return r}));
+ const dif=$("iv-dif");dif.hidden=!(v>0);dif.textContent="Em "+(m===24?"2 anos":m+" meses")+", a melhor opção rende "+R(bs[2]-po)+" a mais que a poupança.";}
+document.querySelectorAll("#iv-per button").forEach(b=>b.onclick=()=>{ivM=+b.dataset.m;document.querySelectorAll("#iv-per button").forEach(x=>x.setAttribute("aria-pressed",x===b));study()});
+window.rendixStudy=study;
 $("iv").oninput=study;study();
 function burst(){const r=$("pig").getBoundingClientRect();for(let i=0;i<14;i++){const e=document.createElement("span");e.className="fly";e.textContent="$";e.style.left=r.left+r.width/2+"px";e.style.top=r.top+r.height/2+"px";document.body.append(e);requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.transform=`translate(${Math.random()*300-150}px,${Math.random()*220-170}px) rotate(${Math.random()*360}deg)`;e.style.opacity=0}));setTimeout(()=>e.remove(),1000)}}
 $("pig").onclick=burst;$("pig").onkeydown=e=>{if(e.key==="Enter")burst()};
@@ -422,6 +460,7 @@ for (const [id, texto] of [["mes", "mtx"], ["qm", "qt"]]) {
 <script src="ferramentas.js"></script>
 <script src="duvidas.js"></script>
 <script src="pagamento.js"></script>
+<script src="mercado.js"></script>
 <script src="legal.js"></script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>

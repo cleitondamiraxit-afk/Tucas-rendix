@@ -21,12 +21,21 @@ function pintar() {
   $("nav-conta").textContent = eu ? "Minha conta" : "Entrar";
   $("nav-criar").hidden = !!eu;
   if (eu && ["#criar-conta", "#recuperar"].includes(location.hash)) location.hash = "conta";
-  if (!eu) { $("lista").replaceChildren(); $("usuarios").replaceChildren(); return; }
+  if (!eu) { $("lista").replaceChildren(); $("mc-stats").replaceChildren(); $("usuarios").replaceChildren(); return; }
   $("foto").replaceChildren(foto(eu));
   $("ola").textContent = eu.nome || eu.email;
   $("meunome").value = eu.nome;
   const ate = eu.pago_ate && new Date(eu.pago_ate) > new Date() ? new Date(eu.pago_ate).toLocaleDateString("pt-BR") : "";
-  $("plano").textContent = eu.admin ? "Plano: admin (acesso total)" : eu.gratis ? "Plano: Full (cortesia)" : ate ? "Plano: Full até " + ate : "Plano: grátis. Veja o Rendix Full na aba Assinar.";
+  $("email-mc").textContent = eu.email || "";
+  const dias = ate ? Math.max(0, Math.ceil((new Date(eu.pago_ate) - new Date()) / 864e5)) : 0;
+  const full = eu.admin || eu.gratis || !!ate;
+  $("plano").textContent = eu.admin ? "Plano: admin (acesso total)" : eu.gratis ? "Plano: Full (cortesia)" : ate ? "Plano: Full até " + ate : "Plano: grátis";
+  $("pl-t").textContent = eu.admin ? "Admin" : full ? "Rendix Full" : "Grátis";
+  $("pl-s").textContent = eu.admin ? "Acesso total ao site." : eu.gratis ? "Acesso Full por cortesia." : ate ? "Ativo até " + ate + " (" + dias + " dias restantes)" : "Simulador completo. Desbloqueie ferramentas e o melhor banco no Full.";
+  $("pl-bar").hidden = !(ate && !eu.admin && !eu.gratis);
+  if (ate) $("pl-bar").firstChild.style.width = Math.min(100, dias / 30 * 100) + "%";
+  $("pl-cta").hidden = eu.admin || eu.gratis;
+  $("pl-cta").textContent = ate ? "Renovar o Full" : "Ver o Rendix Full";
   if (eu.bloqueado) aviso("Sua conta está bloqueada. Fale com o administrador.");
 }
 
@@ -46,12 +55,20 @@ async function historico() {
   const { data, error } = await db.from("historico").select("*").eq("usuario", eu.id).order("criado_em", { ascending: false }).limit(100);
   if (error) return aviso("Não consegui carregar o histórico.");
   ultimoHist = data;
-  $("lista").replaceChildren(...(data.length ? data.map(h => el("div", { className: "item" },
+  const tot = data.reduce((a, h) => a + (+h.total || 0), 0), max = data.reduce((a, h) => Math.max(a, +h.total || 0), 0);
+  const cont = {}; data.forEach(h => cont[h.banco] = (cont[h.banco] || 0) + 1);
+  const top = Object.entries(cont).sort((a, b) => b[1] - a[1])[0];
+  const st = (v, l) => el("div", {}, el("b", { textContent: v }), el("span", { textContent: l }));
+  $("mc-stats").replaceChildren(...(data.length ? [st(String(data.length), "simulações salvas"), st(R(max), "maior resultado"), st(top ? top[0] : "-", "banco mais usado")] : []));
+  const logo = b => { const u = typeof LOGOS !== "undefined" && LOGOS[b]; return u ? el("img", { src: u, alt: "", loading: "lazy" }) : el("span", { className: "h-l", textContent: (b || "?")[0] }); };
+  $("lista").replaceChildren(...(data.length ? data.map(h => el("div", { className: "h-i" },
+    logo(h.banco),
     el("div", {}, el("b", { textContent: h.banco + " · " + h.produto }),
-      el("small", { textContent: `${new Date(h.criado_em).toLocaleDateString("pt-BR")} · ${R(+h.inicial)} + ${R(+h.mensal)}/mês · ${h.meses} meses · total ${R(+h.total)}` })),
-    botao("Abrir", () => abrir(h)),
-    botao("Apagar", async () => { const r = await db.from("historico").delete().eq("id", h.id); if (r.error) aviso("Não consegui apagar."); else historico(); })
-  )) : [el("p", { textContent: "Nada salvo ainda. Abra um banco e toque em Salvar no histórico." })]));
+      el("small", { textContent: `${new Date(h.criado_em).toLocaleDateString("pt-BR")} · ${R(+h.inicial)} + ${R(+h.mensal)}/mês · ${h.meses} meses` })),
+    el("span", { className: "h-t", textContent: R(+h.total) }),
+    el("div", { className: "h-a" }, botao("Abrir", () => abrir(h)),
+      botao("Apagar", async () => { const r = await db.from("historico").delete().eq("id", h.id); if (r.error) aviso("Não consegui apagar."); else historico(); }))
+  )) : [el("p", { className: "m", textContent: "Nada salvo ainda. Abra um banco e toque em Salvar no histórico." })]));
 }
 
 function abrir(h) {
