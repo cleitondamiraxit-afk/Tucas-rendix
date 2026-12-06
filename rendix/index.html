@@ -83,7 +83,7 @@ section{border-width:1px;border-color:#2b2b2b;background:#161616}
 </style>
 
 <div class="w">
-<nav><a class="logo" href="#inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><circle cx="60" cy="62" r="49" fill="none" stroke="#FF1478" stroke-width="5" stroke-dasharray="80 23"/><g fill="#FFE500"><path d="M31 47 27 21 52 35Z M89 47 93 21 68 35Z"/><ellipse cx="60" cy="65" rx="38" ry="33"/></g><rect x="28" y="45" width="64" height="21" rx="9" fill="#101010" stroke="#fff" stroke-width="2"/><g fill="#FF1478"><circle cx="45" cy="55.5" r="6"/><circle cx="75" cy="55.5" r="6"/><ellipse cx="60" cy="80" rx="17" ry="11"/></g><g fill="#101010"><circle cx="54" cy="80" r="3"/><circle cx="66" cy="80" r="3"/></g></svg><span>REND<em>IX</em></span></a><a href="#inicio">Bancos</a><a href="#melhor">Melhor banco</a><a href="#investir">Investimentos</a><a href="#ia">Rendix IA</a><a href="#conta" id="nav-conta">Entrar</a><a href="#admin" id="nav-admin" hidden>Admin</a></nav>
+<nav><a class="logo" href="#inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><circle cx="60" cy="62" r="49" fill="none" stroke="#FF1478" stroke-width="5" stroke-dasharray="80 23"/><g fill="#FFE500"><path d="M31 47 27 21 52 35Z M89 47 93 21 68 35Z"/><ellipse cx="60" cy="65" rx="38" ry="33"/></g><rect x="28" y="45" width="64" height="21" rx="9" fill="#101010" stroke="#fff" stroke-width="2"/><g fill="#FF1478"><circle cx="45" cy="55.5" r="6"/><circle cx="75" cy="55.5" r="6"/><ellipse cx="60" cy="80" rx="17" ry="11"/></g><g fill="#101010"><circle cx="54" cy="80" r="3"/><circle cx="66" cy="80" r="3"/></g></svg><span>REND<em>IX</em></span></a><a href="#inicio">Bancos</a><a href="#melhor">Melhor banco</a><a href="#investir">Investimentos</a><a href="#mercado">Mercado</a><a href="#ia">Rendix IA</a><a href="#conta" id="nav-conta">Entrar</a><a href="#admin" id="nav-admin" hidden>Admin</a></nav>
 <div class="tick" aria-label="Indicadores"><div><span>CDI 13,65% a.a.</span><span>SELIC 13,75% a.a.</span><span>IPCA-15 4,64% em 12 meses</span><span>POUPANÇA ~0,64% a.m.</span><span>COPOM: 8 e 9/12</span><span>Dados de 05/12/2026</span><span>CDI 13,65% a.a.</span><span>SELIC 13,75% a.a.</span><span>IPCA-15 4,64% em 12 meses</span><span>POUPANÇA ~0,64% a.m.</span><span>COPOM: 8 e 9/12</span><span>Dados de 05/12/2026</span></div></div>
 <div class="view" id="v-inicio">
 <div class="hero"><div class="copy"><h1>Seu dinheiro<em>rende mais</em></h1><p>Simule caixinhas e cofrinhos, compare os bancos em um só lugar e descubra onde guardar.</p>
@@ -125,6 +125,9 @@ section{border-width:1px;border-color:#2b2b2b;background:#161616}
 <div class="two"><section><h2>Tesouro Direto em 26/11</h2><div class="scroll"><table><tr><th>Título</th><th>Taxa ao ano</th></tr><tr><td>Selic 2031</td><td>Selic + 0,11%</td></tr><tr><td>Prefixado 2029</td><td>14,47%</td></tr><tr><td>Prefixado 2032</td><td>14,82%</td></tr><tr><td>IPCA+ 2032</td><td>IPCA + 7,69%</td></tr><tr><td>IPCA+ 2050</td><td>IPCA + 7,43%</td></tr></table></div><small>Taxas mudam todo dia.</small></section>
 <section><h2>Risco de cada um</h2><div class="scroll"><table><tr><th>Tipo</th><th>Risco e proteção</th></tr><tr><td>CDB, LCI, LCA, poupança</td><td>Baixo. FGC até R$ 250 mil por CPF e instituição.</td></tr><tr><td>Tesouro Direto</td><td>Baixo se levar ao vencimento. Garantia do governo.</td></tr><tr><td>Fundos imobiliários</td><td>Médio a alto. A cota oscila, sem FGC.</td></tr><tr><td>Ações e ETFs</td><td>Alto. Para prazos longos.</td></tr><tr><td>Cripto</td><td>Muito alto. Pode perder grande parte.</td></tr></table></div></section></div>
 <section><h2>Passo a passo para começar</h2><ol><li>Quite dívidas caras, como rotativo do cartão.</li><li>Junte de 3 a 6 meses de gastos na reserva.</li><li>Defina objetivo e prazo antes de escolher o produto.</li><li>Só então pense em renda variável.</li></ol></section></div>
+<div class="view" id="v-mercado" hidden><section><h2>Mercado agora</h2><p id="mstatus" role="status">Carregando...</p><button type="button" class="mini" id="mbtn">Atualizar</button></section>
+<div class="tri" id="mtaxas"></div>
+<section><h2>Notícias de finanças</h2><div id="mnews"><p>As notícias aparecem aqui.</p></div><small>Taxas: Banco Central do Brasil. Manchetes: Agência Brasil e InfoMoney. A página confere novidades a cada 5 minutos.</small></section></div>
 <div class="view" id="v-ia" hidden><section><h2>Rendix IA</h2><p class="m">Tire dúvidas sobre CDI, Selic e investimentos. A IA usa os dados pesquisados em 05/12/2026 e não busca notícias ao vivo.</p><div class="chips" id="chips"></div><div id="chat" aria-live="polite"></div><form id="ask"><input id="txt" aria-label="Sua pergunta" placeholder="Escreva sua pergunta" maxlength="500"><button id="send">Enviar</button></form></section></div>
 <div class="view" id="v-conta" hidden><section><h2>Sua conta</h2><p id="aviso" role="status"></p>
 <div id="deslogado"><form id="entrar"><label for="nome">Nome (só para criar conta)</label><input id="nome" maxlength="60" autocomplete="name"><label for="email">E-mail</label><input id="email" type="email" required autocomplete="email"><label for="senha">Senha</label><input id="senha" type="password" required minlength="8" autocomplete="current-password"><div class="acoes"><button class="mini">Entrar</button><button class="mini" type="button" id="criar">Criar conta</button><button class="mini" type="button" id="esqueci">Esqueci a senha</button></div></form></div>
@@ -183,8 +186,8 @@ function best(){
  $("cmp").innerHTML=l.map(x=>`<div class="r ${top.v-x.v<.005?"on":""}"><span>${x.b}</span><div class="t"><i style="width:${x.v/(top.v||1)*100}%"></i></div><b>${R(x.v)}</b><small>${x.p[0]}${ex(x)?" (taxa não confirmada)":""}</small></div>`).join("");
 }
 function route(){
- const h=location.hash.slice(1),b=Object.keys(B).find(x=>slug(x)===h),v=b?"banco":["melhor","investir","ia","conta","admin"].includes(h)?h:"inicio";
- ["inicio","banco","melhor","investir","ia","conta","admin"].forEach(x=>$("v-"+x).hidden=x!==v);
+ const h=location.hash.slice(1),b=Object.keys(B).find(x=>slug(x)===h),v=b?"banco":["melhor","investir","mercado","ia","conta","admin"].includes(h)?h:"inicio";
+ ["inicio","banco","melhor","investir","mercado","ia","conta","admin"].forEach(x=>$("v-"+x).hidden=x!==v);
  document.querySelectorAll("nav a:not(.logo)").forEach(a=>a.getAttribute("href")==="#"+(v==="banco"?"inicio":v)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  if(b){$("bn").textContent=b;sel(b)}scrollTo(0,0)
 }
@@ -308,6 +311,70 @@ function quadro(t) {
   requestAnimationFrame(quadro);
 }
 requestAnimationFrame(quadro);
+})();
+</script>
+<style>.nota{display:block;padding:12px 0;border-bottom:1px solid #2b2b2b;color:#fff;text-decoration:none}.nota:hover b{color:var(--y)}.nota small{display:block}</style>
+<script>
+(() => {
+const el=(t,p={},...f)=>{const e=Object.assign(document.createElement(t),p);e.append(...f);return e};
+const pct=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
+const nomes={selic:"Selic (meta) ao ano",cdi:"CDI ao ano",ipca:"IPCA em 12 meses"};
+let ultimo=0,cdiAuto=$("cdi").value;
+async function atualizar(){
+ const st=$("mstatus");st.textContent="Atualizando...";
+ try{
+  const r=await fetch("/api/mercado");if(!r.ok)throw 0;const d=await r.json();
+  const chaves=Object.keys(nomes).filter(k=>d.taxas[k]);
+  if(chaves.length)$("mtaxas").replaceChildren(...chaves.map(k=>el("div",{className:"yc"},el("h3",{textContent:nomes[k]}),el("div",{className:"big",textContent:pct(d.taxas[k].valor)}),el("small",{textContent:"Referência: "+d.taxas[k].data}))));
+  if(d.noticias.length)$("mnews").replaceChildren(...d.noticias.map(n=>el("a",{className:"nota",href:n.link,target:"_blank",rel:"noopener noreferrer"},el("b",{textContent:n.titulo}),el("small",{textContent:n.fonte+(n.data?" · "+new Date(n.data).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"")}))));
+  aplicar(d.taxas);
+  const ok=chaves.length===3&&d.noticias.length;
+  st.textContent=(ok?"Atualizado em ":"Atualização parcial em ")+new Date(d.atualizado).toLocaleString("pt-BR")+".";
+  ultimo=Date.now();
+ }catch{st.textContent="Não consegui atualizar agora. Tente de novo em alguns minutos."}
+}
+// leva as taxas novas para o resto do site
+function aplicar(t){
+ const topo=document.querySelectorAll(".stats b[data-n]");
+ [["cdi",0,"CDI",/CDI [\d,]+% a\.a\./],["selic",1,"SELIC",/SELIC [\d,]+% a\.a\./]].forEach(([k,i,rotulo,re])=>{if(!t[k])return;
+  if(topo[i])topo[i].textContent=pct(t[k].valor);
+  document.querySelectorAll(".tick span").forEach(s=>{if(re.test(s.textContent))s.textContent=rotulo+" "+pct(t[k].valor)+" a.a."})});
+ if(t.cdi){["cdi"].forEach(i=>{if($(i).value===cdiAuto){cdiAuto=String(t.cdi.valor);$(i).value=cdiAuto}});draw();study()}
+}
+$("mbtn").onclick=atualizar;
+setTimeout(atualizar,1200);
+setInterval(()=>{if(!document.hidden)atualizar()},300000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-ultimo>300000)atualizar()});
+})();
+</script>
+<style>
+#v-banco>.yc .btn{display:inline-block;margin-bottom:18px}
+#bn{display:flex;align-items:center;gap:12px;line-height:1.15}#bn .lt{margin:0;flex:none}
+input[type=range].tempo{-webkit-appearance:none;appearance:none;display:block;width:100%;height:34px;padding:0;margin:6px 0 0;background:transparent;border:0;cursor:pointer;--f:0%}
+.tempo::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(90deg,#FF1478,#FFE500) 0/var(--f) 100% no-repeat,#2c2c2c;box-shadow:inset 0 1px 3px #0008}
+.tempo::-moz-range-track{height:12px;border-radius:99px;background:#2c2c2c}.tempo::-moz-range-progress{height:12px;border-radius:99px;background:linear-gradient(90deg,#FF1478,#FFE500)}
+.tempo::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;border:4px solid #FF1478;background:#FFE500 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ctext x='11' y='16' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='14'%3E$%3C/text%3E%3C/svg%3E") center/cover;box-shadow:0 0 0 4px #ff147833,0 3px 10px #0009;transition:transform .15s,box-shadow .15s}
+.tempo::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:4px solid #FF1478;background:#FFE500;box-shadow:0 0 0 4px #ff147833}
+.tempo:hover::-webkit-slider-thumb,.tempo:active::-webkit-slider-thumb{transform:scale(1.15);box-shadow:0 0 0 8px #ff147833,0 3px 14px #000a}
+.prazos{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.prazos button{padding:6px 13px;font-size:13px;border-radius:99px;background:#1d1d1d;color:#ddd;border:1px solid #3a3a3a}.prazos button[aria-pressed=true]{background:#FFE500;color:#101010;border-color:#FFE500}
+#mtx,#qt{display:inline-block;background:#ff147826;color:#FFE500;border-radius:99px;padding:2px 12px;margin-left:4px}
+</style>
+<script>
+(() => {
+for (const [id, texto] of [["mes", "mtx"], ["qm", "qt"]]) {
+  const r = document.getElementById(id), grupo = document.createElement("div");
+  r.classList.add("tempo"); grupo.className = "prazos";
+  const botoes = [[6, "6 meses"], [12, "1 ano"], [24, "2 anos"], [60, "5 anos"], [120, "10 anos"]].map(([m, t]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+    b.onclick = () => { r.value = m; r.dispatchEvent(new Event("input", { bubbles: true })); };
+    b.meses = m; grupo.append(b); return b;
+  });
+  r.after(grupo);
+  const pintar = () => { r.style.setProperty("--f", (r.value - r.min) / (r.max - r.min) * 100 + "%"); botoes.forEach(b => b.setAttribute("aria-pressed", b.meses === +r.value)); };
+  r.addEventListener("input", pintar);
+  new MutationObserver(pintar).observe(document.getElementById(texto), { childList: true });
+  pintar();
+}
 })();
 </script>
 <script src="legal.js"></script>
