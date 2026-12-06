@@ -106,10 +106,22 @@ section{border-width:1px;border-color:#2b2b2b;background:#161616}
 <label for="mes">Por quanto tempo: <span id="mtx"></span></label><input id="mes" type="range" min="1" max="120" value="12">
 <label for="cdi">CDI ao ano (%)</label><input id="cdi" type="number" step="0.05" min="0" value="13.65">
 </section>
-<section aria-live="polite"><h2>Resultado</h2><div class="jarw"><div class="jar" aria-hidden="true"><i id="jar"></i></div></div><span class="m">Você terá, já descontado o IR</span><div class="big" id="fin"></div><dl id="dl"></dl>
+<section aria-live="polite"><h2>Resultado</h2><div class="pigw" id="pigw"><svg id="pigjar" viewBox="0 0 220 175" role="img" aria-label="Cofrinho que enche conforme você chega na meta"><defs><clipPath id="pjc"><ellipse cx="110" cy="96" rx="70" ry="52"/></clipPath><linearGradient id="pjg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE500"/><stop offset="1" stop-color="#FFB800"/></linearGradient></defs>
+<g class="zzz"><path d="M178 92c14-4 22 6 14 14s-14 0-8-6" fill="none" stroke="#FF1478" stroke-width="5" stroke-linecap="round"/>
+<path d="M62 52l-6-24 26 12z" fill="#2a0f1c" stroke="#FF1478" stroke-width="5" stroke-linejoin="round"/><path d="M142 46l10-22 18 18z" fill="#2a0f1c" stroke="#FF1478" stroke-width="5" stroke-linejoin="round"/>
+<rect x="68" y="136" width="24" height="26" rx="9" fill="#2a0f1c" stroke="#FF1478" stroke-width="5"/><rect x="128" y="136" width="24" height="26" rx="9" fill="#2a0f1c" stroke="#FF1478" stroke-width="5"/>
+<ellipse cx="110" cy="96" rx="70" ry="52" fill="#161616"/>
+<g clip-path="url(#pjc)"><g id="pjl" style="transform:translateY(148px)"><path class="onda" id="pjw" fill="url(#pjg)"/><rect x="-20" y="0" width="260" height="200" fill="url(#pjg)"/></g></g>
+<ellipse cx="110" cy="96" rx="70" ry="52" fill="none" stroke="#FF1478" stroke-width="5"/>
+<rect x="92" y="40" width="36" height="8" rx="4" fill="#101010" stroke="#FF1478" stroke-width="3"/>
+<ellipse cx="38" cy="102" rx="15" ry="13" fill="#FF1478"/><circle cx="33" cy="102" r="3" fill="#101010"/><circle cx="43" cy="102" r="3" fill="#101010"/>
+<circle cx="66" cy="80" r="6" fill="#fff"/><circle cx="67" cy="81" r="3" fill="#101010"/><ellipse cx="82" cy="108" rx="8" ry="5" fill="#FF1478" opacity=".45"/></g>
+<g class="moeda" id="pjm"><g transform="translate(110 22)"><circle r="12" fill="#FFE500" stroke="#b89400" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#101010" font-family="Space Grotesk,sans-serif">$</text></g></g>
+<g class="fag" style="transform-box:fill-box"><circle cx="70" cy="30" r="5" fill="#FFE500"/></g><g class="fag"><circle cx="150" cy="22" r="4" fill="#FF1478"/></g><g class="fag"><circle cx="110" cy="14" r="5" fill="#FFE500"/></g></svg>
+<div class="pjp"><b id="pjn">0%</b><span>da meta</span></div></div><span class="m">Você terá, já descontado o IR</span><div class="big" id="fin"></div><dl id="dl"></dl>
 <label for="meta">Minha meta (R$)</label><input id="meta" type="number" min="0" value="10000"><p id="mr"></p><button type="button" class="mini" id="salvar">Salvar no histórico</button><p id="salvo" role="status"></p></section>
 </div>
-<section><h2>Evolução do cofrinho</h2><svg id="g" viewBox="0 0 600 240" role="img" aria-label="Gráfico do saldo ao longo do tempo"></svg><small><span style="color:var(--green)">━</span> saldo bruto &nbsp; <span style="color:var(--blue)">┅</span> dinheiro que você colocou</small><p id="hv" class="m">Passe o dedo ou o mouse no gráfico.</p></section>
+<section><h2>Evolução do cofrinho</h2><div class="gwrap"><svg id="g" viewBox="0 0 600 250" tabindex="0" role="img" aria-label="Gráfico do saldo ao longo do tempo. Use as setas do teclado ou passe o dedo para ver cada mês."></svg><div class="gt" id="gt" hidden></div></div><div class="leg"><button type="button" id="ls" aria-pressed="true"><i style="background:#FFE500"></i>Saldo bruto</button><button type="button" id="li" aria-pressed="true"><i style="background:#FF1478"></i>Dinheiro que você colocou</button><span class="fx"><i style="background:rgba(255,229,0,.45)"></i>Rendimento</span></div><p id="hv" class="m">Passe o dedo ou o mouse no gráfico para ver cada mês.</p></section>
 </div>
 <div class="view" id="v-melhor" hidden><section><h2>Qual banco é melhor para guardar seu dinheiro?</h2>
 <div class="two"><div><label for="q">Quanto quer guardar (R$)</label><input id="q" type="number" min="0" value="5000"></div><div><label for="qa">Guardar a mais por mês (R$)</label><input id="qa" type="number" min="0" value="0"></div></div>
@@ -180,15 +192,50 @@ function sim(p,pct,ini,apo,m,cdi){
 function pick(){const p=B[bank][$("prod").value];$("pct").value=p[1];$("pct").disabled=p===P;$("note").textContent=p[3]||"";draw()}
 function sel(b){bank=b;$("prod").innerHTML=B[b].map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");pick()}
 const tm=m=>m<12?m+(m>1?" meses":" mês"):m+" meses ("+(m/12).toFixed(1).replace(".",",")+" anos)";
+let gx=null,sh={s:1,i:1},Qm=null;
+const fk=v=>v>=1e6?(v/1e6).toFixed(1).replace(".",",")+" mi":v>=1e4?Math.round(v/1e3)+" mil":Math.round(v).toLocaleString("pt-BR");
+function cofre(pct,hit){
+ const w=$("pigw"),y=148-Math.max(0,Math.min(1,pct))*104;$("pjl").style.transform="translateY("+y+"px)";
+ $("pjn").textContent=Math.min(999,Math.round(pct*100))+"%";w.classList.toggle("ok",pct>=1);
+ if(hit){const m=$("pjm");m.classList.remove("cai");void m.getBoundingClientRect();m.classList.add("cai")}
+}
+(()=>{let d="M-110 0";for(let i=0;i<16;i++)d+=(i?" t27.5 0":" q13.75 -7 27.5 0");$("pjw").setAttribute("d",d+" V200 H-110Z")})();
+let ultPct=-1;
+let G={W:600,H:250,L:70,R:590,T:24,B:214};
+function geo(){const W=Math.round($("g").getBoundingClientRect().width)||600,p=W<520;G={W,H:p?270:300,L:p?46:70,R:W-(p?10:12),T:24,B:(p?270:300)-36};$("g").setAttribute("viewBox",`0 0 ${G.W} ${G.H}`)}
+const gX=i=>{const m=Math.max(S.h.length-1,1);return G.L+i/m*(G.R-G.L)},gY=v=>G.B-v/(S.bal||1)*(G.B-G.T);
+function grafico(){
+ geo();const m=S.h.length-1,max=S.bal||1,g=n("meta"),X=gX,Y=gY;
+ const P=j=>S.h.map((e,i)=>X(i).toFixed(1)+","+Y(e[j]).toFixed(1)).join(" "),PR=j=>S.h.map((e,i)=>X(i).toFixed(1)+","+Y(e[j]).toFixed(1)).reverse().join(" ");
+ let h=[0,.25,.5,.75,1].map(f=>`<line x1="${G.L}" x2="${G.R}" y1="${Y(max*f)}" y2="${Y(max*f)}" class="gl"/><text x="${G.L-8}" y="${Y(max*f)+4}" text-anchor="end">${fk(max*f)}</text>`).join("");
+ const nt=G.W<520?3:5,xs=[...new Set(Array.from({length:nt},(_,i)=>Math.round(m*i/(nt-1))))];
+ h+=xs.map((i,k)=>`<text x="${X(i)}" y="${G.H-12}" text-anchor="${k===0?"start":i===m?"end":"middle"}">${i===0?"hoje":m>=24?(i/12).toLocaleString("pt-BR",{maximumFractionDigits:1})+" anos":"mês "+i}</text>`).join("");
+ if(sh.i)h+=`<polygon points="${G.L},${G.B} ${P(1)} ${X(m)},${G.B}" fill="#FF1478" fill-opacity=".13"/>`;
+ if(sh.s&&sh.i)h+=`<polygon points="${P(0)} ${PR(1)}" fill="#FFE500" fill-opacity=".3"/>`;else if(sh.s)h+=`<polygon points="${G.L},${G.B} ${P(0)} ${X(m)},${G.B}" fill="#FFE500" fill-opacity=".18"/>`;
+ if(sh.i)h+=`<polyline points="${P(1)}" fill="none" stroke="#FF1478" stroke-width="2.5" stroke-dasharray="6 4" stroke-linejoin="round"/>`;
+ if(sh.s)h+=`<polyline points="${P(0)}" fill="none" stroke="#FFE500" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+ if(g>0&&g<=max){h+=`<line x1="${G.L}" x2="${G.R}" y1="${Y(g)}" y2="${Y(g)}" class="meta"/><text x="${G.R-2}" y="${Y(g)-6}" text-anchor="end" class="metat">meta</text>`;
+  if(Qm!==null&&Qm<=m)h+=`<circle cx="${X(Qm)}" cy="${Y(g)}" r="7" fill="#101010" stroke="#FFE500" stroke-width="3"/>`}
+ h+=`<g id="gc" hidden><line id="gcl" y1="${G.T}" y2="${G.B}" class="gx"/><circle id="gcs" r="6" fill="#FFE500" stroke="#101010" stroke-width="2.5"/><circle id="gci" r="5" fill="#FF1478" stroke="#101010" stroke-width="2.5"/></g>`;
+ $("g").innerHTML=h;if(gx!==null)foco(Math.min(gx,m),true);else{$("gt").hidden=true}
+}
+function foco(i,fix){
+ const m=S.h.length-1;i=Math.max(0,Math.min(m,i));gx=i;const e=S.h[i],x=gX(i);
+ const c=$("gc");if(!c)return;c.hidden=false;$("gcl").setAttribute("x1",x);$("gcl").setAttribute("x2",x);$("gcs").setAttribute("cx",x);$("gcs").setAttribute("cy",gY(e[0]));$("gci").setAttribute("cx",x);$("gci").setAttribute("cy",gY(e[1]));
+ $("gcs").style.display=sh.s?"":"none";$("gci").style.display=sh.i?"":"none";
+ const t=$("gt");t.hidden=false;
+ t.innerHTML=`<b>${i===0?"Hoje":"Mês "+i+(i>=12?" ("+(i/12).toLocaleString("pt-BR",{maximumFractionDigits:1})+" anos)":"")}</b><div><span><i style="background:#FFE500"></i>Saldo bruto</span><strong>${R(e[0])}</strong></div><div><span><i style="background:#FF1478"></i>Você colocou</span><strong>${R(e[1])}</strong></div><div><span><i style="background:rgba(255,229,0,.5)"></i>Rendimento</span><strong>${R(e[0]-e[1])}</strong></div>`;
+ const w=G.W,tw=t.offsetWidth;t.style.left=Math.max(4,Math.min(w-tw-4,x>w*.55?x-tw-14:x+14))+"px";
+ $("hv").textContent=`Mês ${i}: saldo bruto ${R(e[0])}, você colocou ${R(e[1])}, rendimento ${R(e[0]-e[1])}.`;
+}
+const gidx=e=>{const r=$("g").getBoundingClientRect(),m=S.h.length-1;return Math.round(((e.clientX-r.left)/r.width*G.W-G.L)/(G.R-G.L)*m)};addEventListener("resize",()=>{if(S&&S.h&&!$("v-banco").hidden)grafico()});
 function draw(){
  const p=B[bank][$("prod").value],a=[n("ini"),n("apo")],m=+$("mes").value,c=n("cdi");S=sim(p,n("pct"),...a,m,c);
  $("mtx").textContent=tm(m);$("fin").textContent=R(S.net);
  $("dl").innerHTML=[["Rende no 1º mês (bruto)",R(S.first)],["Ganho médio líquido por mês",R((S.net-S.inv)/m)],["Você colocou",R(S.inv)],["Rendimento bruto",R(S.bal-S.inv)],["Imposto de Renda","− "+R(S.ir)],["Lucro líquido",R(S.net-S.inv)]].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("");
  const g=n("meta");let q=null;if(g>0)for(let k=0;k<=600;k++){if(sim(p,n("pct"),...a,k,c).net>=g){q=k;break}}
  $("mr").textContent=!g?"Digite uma meta.":q===null?"Com esses valores a meta não é alcançada em 50 anos.":q===0?"Você já alcançou a meta.":"Você chega na meta em "+tm(q)+".";
- $("jar").style.height=(g?Math.min(100,S.net/g*100):0)+"%";
- const max=S.bal||1,X=i=>70+i/m*520,Y=v=>210-v/max*195,L=j=>S.h.map((e,i)=>X(i)+","+Y(e[j])).join(" ");
- $("g").innerHTML=[0,.5,1].map(f=>`<line x1="70" x2="590" y1="${Y(max*f)}" y2="${Y(max*f)}" stroke="var(--line)"/><text x="64" y="${Y(max*f)+4}" text-anchor="end">${Math.round(S.bal*f).toLocaleString("pt-BR")}</text>`).join("")+`<polygon points="70,210 ${L(0)} 590,210" fill="var(--soft)"/><polyline points="${L(0)}" fill="none" stroke="var(--green)" stroke-width="3"/><polyline points="${L(1)}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4"/><text x="70" y="232">hoje</text><text x="590" y="232" text-anchor="end">mês ${m}</text>`;
+ const pct=g?S.net/g:0,hit=Math.floor(pct*100)!==ultPct&&ultPct>=0&&pct>0;ultPct=Math.floor(pct*100);cofre(pct,hit);Qm=q;grafico();
 best();
 }
 function best(){
@@ -208,7 +255,9 @@ function route(){
 const slug=b=>b.toLowerCase().normalize("NFD").replace(/[^a-z ]/g,"").replace(/ /g,"-");
 Object.keys(B).forEach(b=>{const e=document.createElement("button");e.textContent=b;e.onclick=()=>location.hash=slug(b);$("banks").append(e)});
 $("prod").onchange=pick;["pct","ini","apo","mes","cdi","meta"].forEach(i=>$(i).oninput=draw);
-$("g").onpointermove=$("g").onpointerdown=e=>{const r=$("g").getBoundingClientRect(),m=S.h.length-1,i=Math.max(0,Math.min(m,Math.round(((e.clientX-r.left)/r.width*600-70)/520*m)));$("hv").textContent=`Mês ${i}: saldo bruto ${R(S.h[i][0])}, você colocou ${R(S.h[i][1])}`};
+$("g").onpointermove=$("g").onpointerdown=e=>foco(gidx(e));$("g").onpointerleave=e=>{if(e.pointerType==="mouse"){gx=null;$("gc").hidden=true;$("gt").hidden=true}};
+$("g").onkeydown=e=>{const m=S.h.length-1,k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();foco((gx===null?0:gx)+k)}else if(e.key==="Home"){e.preventDefault();foco(0)}else if(e.key==="End"){e.preventDefault();foco(m)}else if(e.key==="Escape"){gx=null;$("gc").hidden=true;$("gt").hidden=true}};
+[["ls","s"],["li","i"]].forEach(([id,k])=>$(id).onclick=()=>{sh[k]=sh[k]?0:1;if(!sh.s&&!sh.i)sh[k=k==="s"?"i":"s"]=1;$("ls").setAttribute("aria-pressed",!!sh.s);$("li").setAttribute("aria-pressed",!!sh.i);grafico()});
 ["q","qa","qm","dep","ass"].forEach(i=>$(i).oninput=best);
 sel(bank);addEventListener("hashchange",route);route();
 
@@ -354,6 +403,7 @@ for (const [id, texto] of [["mes", "mtx"], ["qm", "qt"]]) {
 }
 })();
 </script>
+<script src="ui.js"></script>
 <script src="ferramentas.js"></script>
 <script src="duvidas.js"></script>
 <script src="pagamento.js"></script>
