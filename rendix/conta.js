@@ -65,35 +65,83 @@ function abrir(h) {
   location.hash = slug(h.banco);
 }
 
+let admDados = null, admFiltro = "todos", admBusca = "";
+const DIA = 864e5, dtbr = d => new Date(d).toLocaleDateString("pt-BR");
+const estado = p => {
+  if (p.admin) return "admin"; if (p.bloqueado) return "bloqueado"; if (p.gratis) return "cortesia";
+  const ate = p.pago_ate ? new Date(p.pago_ate) : null;
+  if (ate && ate > new Date()) return (ate - Date.now()) / DIA <= 7 ? "vencendo" : "full";
+  return ate ? "vencido" : "gratis";
+};
+const FILTROS = [["todos", "Todos"], ["full", "Assinantes"], ["vencendo", "Vencendo em 7 dias"], ["vencido", "Vencidos"], ["gratis", "Grátis"], ["bloqueado", "Bloqueados"]];
+const noFiltro = (p, f) => f === "todos" || (f === "full" ? ["full", "vencendo", "cortesia"].includes(estado(p)) : estado(p) === f);
+function confirmar(b, texto, fn) {
+  const orig = b.textContent;
+  b.onclick = () => {
+    if (b.classList.contains("conf")) { fn(); return; }
+    b.classList.add("conf"); b.textContent = "Confirmar: " + texto;
+    setTimeout(() => { b.classList.remove("conf"); b.textContent = orig; }, 4000);
+  };
+  return b;
+}
+const cel = v => { v = String(v ?? ""); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+function baixarUsuarios() {
+  if (!admDados) return;
+  const nomes = { admin: "Admin", bloqueado: "Bloqueado", cortesia: "Cortesia", full: "Full", vencendo: "Full (vencendo)", vencido: "Vencido", gratis: "Grátis" };
+  const linhas = [["Nome", "E-mail", "Plano", "Pago até", "Cadastro", "Simulações salvas"]].concat(admDados.u.map(p =>
+    [p.nome || "", p.email, nomes[estado(p)], p.pago_ate ? dtbr(p.pago_ate) : "", p.criado_em ? dtbr(p.criado_em) : "", admDados.h.filter(x => x.usuario === p.id).length]));
+  const blob = new Blob(["﻿" + linhas.map(l => l.map(cel).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: "usuarios-rendix.csv" }); document.body.append(a); a.click(); a.remove();
+}
+function pintarAdmin() {
+  const { u, h } = admDados, agora = Date.now();
+  const ativos = u.filter(p => ["full", "vencendo"].includes(estado(p))).length;
+  const kpi = (n, t, d) => el("div", { className: "kpi" + (d ? " d" : "") }, el("b", { textContent: n }), el("span", { textContent: t }));
+  $("kpis").replaceChildren(kpi(u.length, "usuários"), kpi(ativos, "assinantes pagos"),
+    kpi(R(ativos * 2.99), "receita mensal estimada", true), kpi(u.filter(p => p.gratis).length, "cortesias"),
+    kpi(u.filter(p => p.criado_em && agora - new Date(p.criado_em) < 7 * DIA).length, "novos em 7 dias"), kpi(h.length, "simulações salvas"));
+  $("adm-f").replaceChildren(...FILTROS.map(([k, t]) => {
+    const b = el("button", { type: "button", textContent: `${t} (${u.filter(p => noFiltro(p, k)).length})`, className: k === admFiltro ? "on" : "" });
+    b.setAttribute("aria-pressed", k === admFiltro); b.onclick = () => { admFiltro = k; pintarAdmin(); }; return b;
+  }));
+  const q = admBusca.trim().toLowerCase();
+  const lista = u.filter(p => noFiltro(p, admFiltro) && (!q || (p.nome || "").toLowerCase().includes(q) || (p.email || "").toLowerCase().includes(q)));
+  $("resumo").textContent = `Mostrando ${lista.length} de ${u.length} usuários`;
+  const rotulos = { admin: ["adm", "Admin"], bloqueado: ["bloq", "Bloqueado"], cortesia: ["cort", "Cortesia"], gratis: ["", "Grátis"] };
+  $("usuarios").replaceChildren(...(lista.length ? lista.map(p => {
+    const dele = h.filter(x => x.usuario === p.id), st = estado(p), ate = p.pago_ate ? new Date(p.pago_ate) : null;
+    const [cls, txt] = rotulos[st] || (st === "full" ? ["full", "Full até " + dtbr(ate)] : st === "vencendo" ? ["venc", "Vence em " + Math.max(0, Math.ceil((ate - agora) / DIA)) + " d"] : ["", "Venceu em " + dtbr(ate)]);
+    const card = el("div", { className: "u" }, foto(p), el("div", { className: "u-i" },
+      el("div", { className: "u-n" }, el("b", { textContent: p.nome || "Sem nome" }), el("span", { className: "pill " + cls, textContent: txt })),
+      el("span", { className: "u-e", textContent: p.email }),
+      el("span", { className: "u-m", textContent: `Entrou em ${p.criado_em ? dtbr(p.criado_em) : "—"} · ${dele.length} ${dele.length === 1 ? "simulação" : "simulações"}` })));
+    const acoes = el("div", { className: "u-a" });
+    const rpc = async (fn, dados) => { const r = await db.rpc(fn, { alvo: p.id, ...dados }); if (r.error) aviso("Não consegui alterar. Você rodou o assinatura.sql?", "aviso-admin"); else { aviso("", "aviso-admin"); painel(); } };
+    if (!p.admin) {
+      acoes.append(confirmar(el("button", { type: "button", className: "pri", textContent: "+30 dias" }), "liberar 30 dias", () => rpc("liberar", { dias: 30 })));
+      if (ate && ate > agora) acoes.append(confirmar(el("button", { type: "button", className: "sec", textContent: "Tirar assinatura" }), "tirar assinatura", () => rpc("liberar", { dias: 0 })));
+      acoes.append(confirmar(el("button", { type: "button", className: "sec", textContent: p.gratis ? "Tirar cortesia" : "Dar cortesia" }), p.gratis ? "tirar cortesia" : "dar cortesia", () => rpc("cortesia", { valor: !p.gratis })));
+    }
+    const cp = el("button", { type: "button", className: "sec", textContent: "Copiar e-mail" });
+    cp.onclick = async () => { try { await navigator.clipboard.writeText(p.email); cp.textContent = "Copiado"; } catch { cp.textContent = p.email; } setTimeout(() => cp.textContent = "Copiar e-mail", 2000); };
+    acoes.append(cp);
+    if (!p.admin) acoes.append(confirmar(el("button", { type: "button", className: "perigo", textContent: p.bloqueado ? "Desbloquear" : "Bloquear" }), p.bloqueado ? "desbloquear" : "bloquear", async () => {
+      const r = await db.rpc("bloquear", { alvo: p.id, valor: !p.bloqueado }); if (r.error) aviso("Não consegui alterar.", "aviso-admin"); else painel(); }));
+    card.append(acoes);
+    if (dele.length) card.append(el("details", { className: "u-h" }, el("summary", { textContent: `Ver histórico (${dele.length})` }),
+      el("div", {}, ...dele.slice(0, 30).map(x => el("span", { textContent: `${x.banco} · ${x.meses} meses · ${R(+x.total)}` })))));
+    return card;
+  }) : [el("div", { className: "adm-vazio", textContent: "Nenhum usuário encontrado." })]));
+}
 async function painel() {
   const [u, h] = await Promise.all([
     db.from("perfis").select("*").order("criado_em", { ascending: false }).limit(500),
     db.from("historico").select("*").order("criado_em", { ascending: false }).limit(1000)]);
   if (u.error || h.error) return aviso("Não consegui carregar o painel.", "aviso-admin");
-  $("resumo").textContent = `${u.data.length} usuários · ${h.data.length} simulações recentes`;
-  $("usuarios").replaceChildren(...u.data.map(p => {
-    const dele = h.data.filter(x => x.usuario === p.id);
-    const linha = el("div", { className: "item" }, foto(p), el("div", {},
-      el("b", { textContent: (p.nome || "Sem nome") + (p.admin ? " (admin)" : p.bloqueado ? " (bloqueado)" : "") }),
-      el("small", { textContent: `${p.email} · ${dele.length} salvas` }),
-      el("small", { textContent: p.admin ? "Acesso de admin" : p.gratis ? "Acesso grátis (cortesia)" : new Date(p.pago_ate || 0) > new Date() ? "Pago até " + new Date(p.pago_ate).toLocaleDateString("pt-BR") : "Sem assinatura" }),
-      el("details", {}, el("summary", { textContent: "Ver histórico" }),
-        ...dele.map(x => el("small", { textContent: `${x.banco} · ${x.meses} meses · ${R(+x.total)}` })))));
-    const chamar = async (fn, dados, pergunta, b) => {
-      if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = pergunta; return; }
-      const r = await db.rpc(fn, { alvo: p.id, ...dados });
-      if (r.error) aviso("Não consegui alterar. Você rodou o assinatura.sql?", "aviso-admin"); else painel();
-    };
-    const acao = (texto, fn, dados) => { const b = botao(texto, () => chamar(fn, dados, "Confirmar: " + texto, b)); return b; };
-    if (!p.admin) linha.append(acao("Liberar 30 dias", "liberar", { dias: 30 }), acao("Tirar assinatura", "liberar", { dias: 0 }),
-      acao(p.gratis ? "Tirar cortesia" : "Dar cortesia", "cortesia", { valor: !p.gratis }));
-    if (!p.admin) linha.append(botao(p.bloqueado ? "Desbloquear" : "Bloquear", async () => {
-      const r = await db.rpc("bloquear", { alvo: p.id, valor: !p.bloqueado });
-      if (r.error) aviso("Não consegui alterar.", "aviso-admin"); else painel();
-    }));
-    return linha;
-  }));
+  admDados = { u: u.data, h: h.data }; pintarAdmin();
 }
+$("adm-q").oninput = e => { admBusca = e.target.value; if (admDados) pintarAdmin(); };
+$("adm-csv").onclick = baixarUsuarios;
 
 // ---- abas: Entrar / Criar conta / Recuperar senha (funcionam mesmo sem Supabase) ----
 const FORMS = { "conta": "entrar", "criar-conta": "criarform", "recuperar": "recuperar" };

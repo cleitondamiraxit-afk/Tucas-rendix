@@ -107,6 +107,43 @@ const FERRAMENTAS = [
 ];
 
 document.head.append(el("style", { textContent: ".fcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}.fcard{display:grid;gap:6px;text-align:left;background:#1b1b1b;color:#fff;border:1px solid #383838;border-radius:16px;padding:18px;font-weight:600}.fcard:hover{background:#222;color:#fff;border-color:var(--y);transform:translateY(-3px)}.fcard b{font:700 18px 'Space Grotesk',sans-serif;color:var(--y)}.fcard span{font:400 14px Inter,sans-serif;color:#bdbdbd}.vip{justify-self:start;background:var(--p);color:#fff;border-radius:99px;padding:2px 10px;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.06em}.fvoltar{padding:8px 16px;font-size:14px;margin-bottom:12px}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}.fres{margin-top:20px;padding:18px;border-radius:16px;background:#101010;border:1px solid #333}.fres .big{font-size:clamp(26px,5vw,38px)}.fres dl{margin-top:14px}@media(max-width:760px){nav,nav.rolou{position:static}}" }));
+const IC = {
+  metas: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+  reserva: '<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  independencia: '<circle cx="12" cy="14" r="4"/><path d="M12 4v3M4.6 8.6l2 2M19.4 8.6l-2 2M2 19h20"/>',
+  lci: '<path d="M7 4v16M17 4v16M3 8l4-4 4 4M13 16l4 4 4-4"/>',
+  parcelado: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15h4"/>',
+  inflacao: '<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
+  orcamento: '<path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.5"/>'
+};
+const icone = id => { const e = el("span", { className: "fic" }); e.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[id] || IC.metas) + "</svg>"; return e; };
+const cadeado = () => { const e = el("span", { className: "fcad" }); e.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>'; return e; };
+document.head.append(el("style", { textContent: `
+.fcards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;gap:14px!important}
+.fcard{position:relative;overflow:hidden;gap:10px!important;padding:20px!important;background:linear-gradient(160deg,#1f1f1f,#161616)!important;border-radius:20px!important;transition:transform .18s,border-color .18s,box-shadow .18s!important}
+.fcard:hover{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px var(--y)}
+.fcard::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,229,0,.16),transparent 70%);transition:transform .3s}
+.fcard.full::after{background:radial-gradient(circle,rgba(255,20,120,.22),transparent 70%)}.fcard:hover::after{transform:scale(1.4)}
+.ftop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgba(255,229,0,.12);color:var(--y);border:1px solid rgba(255,229,0,.3)}
+.fcard.full .fic{background:rgba(255,20,120,.14);color:#ff6aa8;border-color:rgba(255,20,120,.4)}
+.fic svg{width:24px;height:24px}
+.fbadge{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 10px;font:700 11px "Space Grotesk",sans-serif;letter-spacing:.06em;background:#2a2a2a;color:#cfcfcf}
+.fbadge.f{background:var(--p);color:#fff}.fcad svg{width:12px;height:12px;display:block}
+.fcard .fgo{margin-top:4px;font:700 13px "Space Grotesk",sans-serif!important;color:var(--y)!important}
+.fcard .fgo i{display:inline-block;font-style:normal;transition:transform .18s}.fcard:hover .fgo i{transform:translateX(4px)}
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.fchips button{padding:8px 16px;border-radius:99px;font:600 13px Inter,system-ui,sans-serif;background:#1d1d1d;color:#ddd;border:1.5px solid #3a3a3a}
+.fchips button:hover{transform:none;background:#262626;color:#fff;border-color:#666}.fchips button.on{background:var(--y);color:#101010;border-color:var(--y)}
+.fhead{display:flex;align-items:center;gap:14px;margin:6px 0 14px}.fhead .fic{width:54px;height:54px;border-radius:16px;flex:none}.fhead h2{margin:0}.fhead p{margin:2px 0 0}
+.fres{margin-top:22px!important;padding:22px!important;border-radius:20px!important;background:linear-gradient(150deg,rgba(255,229,0,.1),#121212 55%)!important;border:1.5px solid rgba(255,229,0,.35)!important}
+.fres .big{color:var(--y)}
+.fres dl{display:grid;grid-template-columns:1fr auto;gap:0 18px}.fres dt,.fres dd{margin:0;padding:10px 0;border-top:1px solid #2a2a2a}.fres dt{color:#bdbdbd}.fres dd{text-align:right;font-weight:700}
+.fcopia{margin-top:12px;padding:9px 16px;border-radius:12px;font:700 13px Inter,system-ui,sans-serif;background:#222;color:#eee;border:1px solid #3a3a3a}.fcopia:hover{transform:none;background:var(--y);color:#101010;border-color:var(--y)}
+.fvoltar{background:#1d1d1d!important;color:#ddd!important;border:1px solid #3a3a3a!important;border-radius:12px!important}.fvoltar:hover{transform:none!important;background:#262626!important;color:#fff!important}
+.ftrava{display:grid;gap:12px;justify-items:start;padding:24px;border-radius:20px;border:1.5px dashed rgba(255,20,120,.5);background:rgba(255,20,120,.06)}
+` }));
+
 
 const hub = el("section"), painel = el("section", { hidden: true });
 const view = el("div", { className: "view", id: "v-ferramentas", hidden: true }, hub, painel);
@@ -115,11 +152,20 @@ w.insertBefore(view, w.querySelector(":scope > small"));
 const link = el("a", { href: "#ferramentas", textContent: "Ferramentas" });
 document.querySelector('nav a[href="#investir"]').before(link);
 
+function copiar(t, r) {
+  const b = el("button", { type: "button", className: "fcopia", textContent: "Copiar resumo" });
+  b.onclick = async () => {
+    const txt = t.titulo + " (Rendix)\n" + r.destaque + (r.sub ? " - " + r.sub : "") + "\n" + r.linhas.map(([k, x]) => k + ": " + x).join("\n");
+    try { await navigator.clipboard.writeText(txt); b.textContent = "Copiado"; } catch { b.textContent = "Não consegui copiar"; }
+    setTimeout(() => b.textContent = "Copiar resumo", 2000);
+  };
+  return b;
+}
 function abrirHub() { hub.hidden = false; painel.hidden = true; }
 function abrir(t) {
   if (VIP.includes(t.id) && window.rendixTravado && window.rendixTravado()) {
     hub.hidden = true; painel.hidden = false;
-    painel.replaceChildren(el("button", { type: "button", className: "fvoltar", textContent: "← Todas as ferramentas", onclick: abrirHub }), window.rendixTrava(t.titulo));
+    painel.replaceChildren(el("button", { type: "button", className: "fvoltar", textContent: "← Todas as ferramentas", onclick: abrirHub }), el("div", { className: "ftrava" }, window.rendixTrava(t.titulo)));
     scrollTo(0, 0); return;
   }
   const saida = el("div"), entradas = {};
@@ -133,7 +179,8 @@ function abrir(t) {
     const r = t.calc(v);
     saida.replaceChildren(el("div", { className: "fres" }, el("div", { className: "big", textContent: r.destaque }), el("div", { className: "m", textContent: r.sub || "" }),
       ...(r.linhas.length ? [el("dl", {}, ...r.linhas.flatMap(([k, x]) => [el("dt", { textContent: k }), el("dd", { textContent: x })]))] : []),
-      ...(r.nota ? [el("p", {}, el("small", { textContent: r.nota }))] : [])));
+      ...(r.nota ? [el("p", {}, el("small", { textContent: r.nota }))] : []),
+      copiar(t, r)));
   };
   const campos = t.campos.map(([id, rotulo, valor, a, b]) => {
     const dom = "f-" + t.id + "-" + id;
@@ -144,13 +191,30 @@ function abrir(t) {
   });
   hub.hidden = true; painel.hidden = false;
   painel.replaceChildren(el("button", { type: "button", className: "fvoltar", textContent: "← Todas as ferramentas", onclick: abrirHub }),
-    el("h2", { textContent: t.titulo }), el("p", { className: "m", textContent: t.desc }), el("div", { className: "fgrid" }, ...campos), saida);
+    el("div", { className: "fhead" }, icone(t.id), el("div", {}, el("h2", { textContent: t.titulo }), el("p", { className: "m", textContent: t.desc }))), el("div", { className: "fgrid" }, ...campos), saida);
   calcular(); scrollTo(0, 0);
 }
+let filtroF = "todas";
+const grade = el("div", { className: "fcards" }), chipsF = el("div", { className: "fchips" });
+const ehFull = t => MOSTRAR_SELO_VIP && VIP.includes(t.id);
+function pintarHub() {
+  const travado = !!(window.rendixTravado && window.rendixTravado());
+  chipsF.replaceChildren(...[["todas", "Todas"], ["gratis", "Grátis"], ["full", "Full"]].map(([k, tx]) => {
+    const b = el("button", { type: "button", textContent: tx, className: k === filtroF ? "on" : "" }); b.setAttribute("aria-pressed", k === filtroF);
+    b.onclick = () => { filtroF = k; pintarHub(); }; return b;
+  }));
+  grade.replaceChildren(...FERRAMENTAS.filter(t => filtroF === "todas" || (filtroF === "full") === ehFull(t)).map(t => {
+    const f = ehFull(t), card = el("button", { type: "button", className: "fcard" + (f ? " full" : ""), onclick: () => abrir(t) });
+    const sel = el("span", { className: "fbadge" + (f ? " f" : ""), textContent: f ? "FULL" : "GRÁTIS" });
+    if (f && travado) sel.prepend(cadeado());
+    card.append(el("div", { className: "ftop" }, icone(t.id), sel), el("b", { textContent: t.titulo }), el("span", { textContent: t.desc }),
+      el("span", { className: "fgo" }, "Abrir ", el("i", { textContent: "→" })));
+    return card;
+  }));
+}
 hub.append(el("h2", { textContent: "Ferramentas" }), el("p", { className: "m", textContent: "Calculadoras para planejar suas finanças. Escolha uma." }),
-  ...(MOSTRAR_SELO_VIP ? [el("p", {}, el("small", { textContent: "Ferramentas com o selo FULL são para assinantes do Rendix Full (R$ 2,99 por mês)." }))] : []),
-  el("div", { className: "fcards" }, ...FERRAMENTAS.map(t => el("button", { type: "button", className: "fcard", onclick: () => abrir(t) },
-    ...(MOSTRAR_SELO_VIP && VIP.includes(t.id) ? [el("span", { className: "vip", textContent: "FULL" })] : []), el("b", { textContent: t.titulo }), el("span", { textContent: t.desc })))));
+  ...(MOSTRAR_SELO_VIP ? [el("p", {}, el("small", { textContent: "Ferramentas com o selo FULL são para assinantes do Rendix Full (R$ 2,99 por mês)." }))] : []), chipsF, grade);
+pintarHub(); addEventListener("rendix-acesso", pintarHub);
 
 link.onclick = abrirHub;
 function rota() {

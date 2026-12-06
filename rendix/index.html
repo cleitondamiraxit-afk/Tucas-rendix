@@ -128,7 +128,7 @@ section{border-width:1px;border-color:#2b2b2b;background:#161616}
 <label for="qm">Por quanto tempo: <span id="qt"></span></label><input id="qm" type="range" min="1" max="120" value="12">
 <label class="ck"><input type="checkbox" id="dep">Consigo cumprir o depósito/movimentação mensal (R$ 900 a R$ 1.000)</label>
 <label class="ck"><input type="checkbox" id="ass">Já pago Meli+ ou tenho Nubank+ / Ultravioleta</label></section>
-<div class="yc" id="win" aria-live="polite"></div><section><h2>Ranking</h2><div id="cmp"></div><small>Melhor opção de cada banco conforme suas respostas. Valores líquidos; mensalidades não descontadas.</small></section>
+<div class="yc" id="win" aria-live="polite"></div><section><h2>Ranking</h2><div id="cmp"></div><small>Melhor opção de cada banco conforme suas respostas. A barra mostra o lucro líquido; toque numa linha para ver os detalhes. Mensalidades não descontadas.</small></section>
 </div>
 <div class="view" id="v-investir" hidden>
 <div class="yc"><div class="big">Estudo: onde investir agora</div>Retrato de dezembro de 2026. Selic 13,75%, inflação acima do teto da meta e Focus (23/11) prevendo IPCA de 5,15% em 2026 e Selic de 13% no fim de 2027.</div>
@@ -159,7 +159,7 @@ section{border-width:1px;border-color:#2b2b2b;background:#161616}
 </div>
 <form id="nova" hidden><label for="novasenha">Nova senha</label><input id="novasenha" type="password" required minlength="8" autocomplete="new-password"><div class="acoes"><button class="mini">Trocar senha</button></div></form>
 <div id="logado" hidden><div class="acoes"><span id="foto"></span><b id="ola"></b></div><p class="m" id="plano"></p><label for="arquivo">Trocar foto de perfil (até 2 MB)</label><input id="arquivo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><label for="meunome">Nome</label><input id="meunome" maxlength="60"><div class="acoes"><button class="mini" type="button" id="salvarnome">Salvar nome</button><button class="mini" type="button" id="sair">Sair</button></div><h2>Meu histórico</h2><div class="acoes"><button class="mini" type="button" id="csv">Baixar histórico (CSV)</button></div><div id="lista"></div></div></section></div>
-<div class="view" id="v-admin" hidden><section><h2>Painel do administrador</h2><p id="resumo"></p><p id="aviso-admin" role="status"></p><div id="usuarios"></div></section></div>
+<div class="view" id="v-admin" hidden><section><div class="adm-top"><h2>Painel do administrador</h2><button type="button" class="mini" id="adm-csv">Baixar lista (CSV)</button></div><div class="kpis" id="kpis"></div><p id="aviso-admin" role="status"></p><div class="adm-bar"><input id="adm-q" type="search" placeholder="Buscar por nome ou e-mail" aria-label="Buscar usuário" autocomplete="off"><div class="adm-f" id="adm-f"></div></div><div id="usuarios"></div><p id="resumo" class="m"></p></section></div>
 <small>Simulador independente, sem ligação com os bancos. Nomes e logos pertencem aos respectivos donos e servem apenas para identificar cada instituição. Taxas pesquisadas em 05/12/2026: CDI 13,65% ao ano; poupança estimada em 0,64% ao mês. Santander, Bradesco, Caixa, C6 e PagBank usam valores de exemplo: confira a taxa no app. A simulação supõe taxas constantes, mês de 21 dias úteis, aporte no fim de cada mês e, nas opções turbinadas, que você cumpre as condições. Não considera IOF (resgates antes de 30 dias). Não é recomendação de investimento.</small>
 </div>
 <script>
@@ -240,11 +240,26 @@ best();
 }
 function best(){
  const q=n("q"),qa=n("qa"),m=+$("qm").value,c=n("cdi"),dep=$("dep").checked,ass=$("ass").checked;$("qt").textContent=tm(m);
- const l=Object.keys(B).map(b=>{const o=B[b].filter(p=>!p[2]||(/Meli|Ultravioleta/.test(p[0])?ass:dep)).map(p=>({b,p,v:sim(p,p[1],q,qa,m,c).net})).sort((x,y)=>y.v-x.v);return o[0]}).sort((x,y)=>y.v-x.v);
+ const l=Object.keys(B).map(b=>{const o=B[b].filter(p=>!p[2]||(/Meli|Ultravioleta/.test(p[0])?ass:dep)).map(p=>{const s=sim(p,p[1],q,qa,m,c);return{b,p,s,v:s.net}}).sort((x,y)=>y.v-x.v);return o[0]}).sort((x,y)=>y.v-x.v);
  const top=l[0],w=l.filter(x=>top.v-x.v<.005),inv=q+qa*m,ex=x=>/exemplo/.test(x.p[0]);
- const real=w.filter(x=>!ex(x));
- $("win").innerHTML=`<h3>★ ${real.length>1?"Empate entre":"Melhor escolha:"}</h3><div class="big">${real.map(x=>x.b).join(", ")}</div><p>${real.length>1?"":top.p[0]+". "}Você terminaria com <b>${R(top.v)}</b>, lucro líquido de <b>${R(top.v-inv)}</b>.</p>`;
- $("cmp").innerHTML=l.map(x=>`<div class="r ${top.v-x.v<.005?"on":""}"><span>${x.b}</span><div class="t"><i style="width:${x.v/(top.v||1)*100}%"></i></div><b>${R(x.v)}</b><small>${x.p[0]}${ex(x)?" (taxa não confirmada)":""}</small></div>`).join("");
+ const real=w.filter(x=>!ex(x)),LG=b=>typeof LOGOS!=="undefined"&&LOGOS[b];
+ const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ $("win").innerHTML=`<h3>★ ${real.length>1?"Empate entre":"Melhor escolha:"}</h3><div class="wb"><div class="wl"></div><div class="big">${real.map(x=>x.b).join(", ")}</div></div><p>${real.length>1?"":top.p[0]+". "}Você terminaria com <b>${R(top.v)}</b>, lucro líquido de <b>${R(top.v-inv)}</b>.</p>`;
+ real.slice(0,3).forEach(x=>{if(LG(x.b)){const i=mk("img");i.src=LOGOS[x.b];i.alt=x.b;$("win").querySelector(".wl").append(i)}});
+ const topL=top.v-inv;
+ $("cmp").replaceChildren(...l.map((x,i)=>{
+  const lucro=x.v-inv,pct=topL>0?Math.max(4,lucro/topL*100):x.v/(top.v||1)*100,on=top.v-x.v<.005;
+  const row=mk("div","rk"+(on?" on":"")),h=mk("button","rkh");h.type="button";h.setAttribute("aria-expanded","false");
+  let lg;if(LG(x.b)){lg=mk("img","rk-l");lg.src=LOGOS[x.b];lg.alt=""}else lg=mk("span","rk-l",x.b[0]);
+  const nm=mk("div","rk-n"),b=mk("b",null,x.b);if(ex(x))b.append(mk("span","rk-ex","exemplo"));nm.append(b,mk("small",null,x.p[0]));
+  const bar=mk("div","rk-b"),fill=mk("i");fill.style.width=pct+"%";bar.append(fill);
+  const val=mk("div","rk-v");val.append(mk("b",null,R(x.v)),mk("small",null,"+"+R(lucro)));
+  h.append(mk("span","rk-pos",i+1),lg,nm,bar,val);
+  const d=mk("div","rk-d");d.hidden=true;
+  const dl=mk("dl");[["Rendimento bruto",R(x.s.bal-x.s.inv)],["Imposto de Renda","− "+R(x.s.ir)],["Lucro líquido",R(lucro)],["Diferença para o 1º",on?"Melhor resultado":"− "+R(top.v-x.v)],["Rende (% do CDI)",x.p[1]+"%"]].forEach(([k,t])=>dl.append(mk("dt",null,k),mk("dd",null,t)));
+  const a=mk("a",null,"Simular no "+x.b+" →");a.href="#"+slug(x.b);d.append(dl,a);if(ex(x))d.append(mk("p","rk-dica","Taxa de exemplo, não confirmada. Confira no app do banco."));
+  h.onclick=()=>{const o=d.hidden;d.hidden=!o;h.setAttribute("aria-expanded",o)};
+  row.append(h,d);return row}));
 }
 function route(){
  const h=location.hash.slice(1),b=Object.keys(B).find(x=>slug(x)===h),v=b?"banco":["melhor","investir","duvidas","conta","admin"].includes(h)?h:["criar-conta","recuperar"].includes(h)?"conta":"inicio";
@@ -309,7 +324,7 @@ const img=(n,c)=>Object.assign(document.createElement("img"),{src:LOGOS[n],alt:"
 document.querySelectorAll(".no").forEach(a=>a.replaceChildren(img(a.title,"lg")));
 document.querySelectorAll("#banks button").forEach(b=>b.prepend(img(b.textContent,"lb")));
 const bn=document.getElementById("bn"),por=()=>{const n=bn.textContent;if(LOGOS[n]&&!bn.querySelector("img"))bn.prepend(img(n,"lt"))};
-new MutationObserver(por).observe(bn,{childList:true});por();
+new MutationObserver(por).observe(bn,{childList:true});por();if(typeof best==="function")best();
 })();
 </script>
 <script>
