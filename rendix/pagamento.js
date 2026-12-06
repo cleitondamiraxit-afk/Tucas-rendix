@@ -3,7 +3,7 @@
 // ===== ALTERE AQUI =====
 const PRECO = "R$ 2,99";
 const PIX_COPIA_E_COLA = "00020126580014BR.GOV.BCB.PIX0136ed32dd8e-7068-47ef-8d14-650222f2b4bf52040000530398654042.995802BR5925Arthur de Oliveira Trinda6009SAO PAULO621405105YdVlD3DbN6304F792";      // cole aqui o seu código Pix verdadeiro (Pix copia e cola)
-const IMAGEM_QR = "";             // ex.: "qrcode.png" (envie a imagem junto no GitHub)
+const IMAGEM_QR = "qrcode.jpeg";             // ex.: "qrcode.png" (envie a imagem junto no GitHub)
 const COMO_CONFIRMAR = "(31) 996305365";   // seu WhatsApp ou e-mail (apareca no texto "envie o comprovante para ...")
 const PAGAS = ["melhor", "investir"];   // abas inteiras que exigem assinatura
 // As ferramentas pagas ficam na lista VIP do ferramentas.js. Salvar histórico e baixar CSV também são pagos.
