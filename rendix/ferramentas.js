@@ -145,6 +145,7 @@ document.head.append(el("style", { textContent: `
 ` }));
 
 
+window.rendixFerr = FERRAMENTAS.map(t => ({ id: t.id, titulo: t.titulo, full: VIP.includes(t.id) }));
 const hub = el("section"), painel = el("section", { hidden: true });
 const view = el("div", { className: "view", id: "v-ferramentas", hidden: true }, hub, painel);
 const w = document.querySelector(".w");
