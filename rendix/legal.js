@@ -1,7 +1,7 @@
 (() => {
 // PREENCHA antes de divulgar o site:
-const RESPONSAVEL = "[Arthur de Oliveira Trindade empressa Rendix]";
-const CONTATO = "[Tucasxit@gmail.com]";
+const RESPONSAVEL = "[SEU NOME COMPLETO OU EMPRESA]";
+const CONTATO = "[SEU E-MAIL DE CONTATO]";
 const DATA = "05/12/2026";
 
 const PAGINAS = {
@@ -63,7 +63,7 @@ if (!visto) {
   document.body.append(caixa);
 }
 
-const form = document.getElementById("entrar");
-if (form) form.append(el("label", { className: "aceite" }, el("input", { type: "checkbox", id: "aceite" }),
-  el("span", {}, "Para criar conta: tenho 18 anos ou mais, aceito os ", link("termos"), " e li a ", link("privacidade"), ".")));
+const form = document.getElementById("criarform");
+if (form) form.insertBefore(el("label", { className: "aceite" }, el("input", { type: "checkbox", id: "aceite" }),
+  el("span", {}, "Tenho 18 anos ou mais, aceito os ", link("termos"), " e li a ", link("privacidade"), ".")), form.querySelector(".acoes"));
 })();

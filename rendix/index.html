@@ -63,7 +63,7 @@ nav{border-bottom:1px solid #2b2b2b;border-radius:0;gap:4px}
 nav a:not(.logo){border:1px solid transparent;color:#c4c4c4;font-weight:600;border-radius:10px;padding:7px 13px}
 nav a:not(.logo):hover{background:#222;color:#fff}
 nav a[aria-current]:not(.logo){background:#222;color:var(--y);border-color:#3a3a3a}
-nav #nav-conta,nav #nav-conta:hover,nav #nav-conta[aria-current]{background:var(--y);color:#101010;border-color:var(--y)}
+nav #nav-conta,nav #nav-conta:hover,nav #nav-conta[aria-current]{background:transparent;color:var(--y);border-color:var(--y)}nav #nav-criar,nav #nav-criar:hover,nav #nav-criar[aria-current]{background:var(--y);color:#101010;border-color:var(--y)}
 .tick{background:transparent;border-block:1px solid #2b2b2b;border-radius:0;color:#c4c4c4;font-size:13px}.tick span::before{content:"● ";color:var(--p)}
 .hero{border:0;border-radius:0;padding:36px 0;min-height:540px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center;isolation:isolate}
 .copy{position:relative;z-index:2;min-width:0}
@@ -83,7 +83,7 @@ section{border-width:1px;border-color:#2b2b2b;background:#161616}
 </style>
 
 <div class="w">
-<nav><a class="logo" href="#inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><circle cx="60" cy="62" r="49" fill="none" stroke="#FF1478" stroke-width="5" stroke-dasharray="80 23"/><g fill="#FFE500"><path d="M31 47 27 21 52 35Z M89 47 93 21 68 35Z"/><ellipse cx="60" cy="65" rx="38" ry="33"/></g><rect x="28" y="45" width="64" height="21" rx="9" fill="#101010" stroke="#fff" stroke-width="2"/><g fill="#FF1478"><circle cx="45" cy="55.5" r="6"/><circle cx="75" cy="55.5" r="6"/><ellipse cx="60" cy="80" rx="17" ry="11"/></g><g fill="#101010"><circle cx="54" cy="80" r="3"/><circle cx="66" cy="80" r="3"/></g></svg><span>REND<em>IX</em></span></a><a href="#inicio">Bancos</a><a href="#melhor">Melhor banco</a><a href="#investir">Investimentos</a><a href="#mercado">Mercado</a><a href="#ia">Rendix IA</a><a href="#conta" id="nav-conta">Entrar</a><a href="#admin" id="nav-admin" hidden>Admin</a></nav>
+<nav><a class="logo" href="#inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><circle cx="60" cy="62" r="49" fill="none" stroke="#FF1478" stroke-width="5" stroke-dasharray="80 23"/><g fill="#FFE500"><path d="M31 47 27 21 52 35Z M89 47 93 21 68 35Z"/><ellipse cx="60" cy="65" rx="38" ry="33"/></g><rect x="28" y="45" width="64" height="21" rx="9" fill="#101010" stroke="#fff" stroke-width="2"/><g fill="#FF1478"><circle cx="45" cy="55.5" r="6"/><circle cx="75" cy="55.5" r="6"/><ellipse cx="60" cy="80" rx="17" ry="11"/></g><g fill="#101010"><circle cx="54" cy="80" r="3"/><circle cx="66" cy="80" r="3"/></g></svg><span>REND<em>IX</em></span></a><a href="#inicio">Bancos</a><a href="#melhor">Melhor banco</a><a href="#investir">Investimentos</a><a href="#mercado">Mercado</a><a href="#ia">Rendix IA</a><a href="#conta" id="nav-conta">Entrar</a><a href="#criar-conta" id="nav-criar">Criar conta</a><a href="#admin" id="nav-admin" hidden>Admin</a></nav>
 <div class="tick" aria-label="Indicadores"><div><span>CDI 13,65% a.a.</span><span>SELIC 13,75% a.a.</span><span>IPCA-15 4,64% em 12 meses</span><span>POUPANÇA ~0,64% a.m.</span><span>COPOM: 8 e 9/12</span><span>Dados de 05/12/2026</span><span>CDI 13,65% a.a.</span><span>SELIC 13,75% a.a.</span><span>IPCA-15 4,64% em 12 meses</span><span>POUPANÇA ~0,64% a.m.</span><span>COPOM: 8 e 9/12</span><span>Dados de 05/12/2026</span></div></div>
 <div class="view" id="v-inicio">
 <div class="hero"><div class="copy"><h1>Seu dinheiro<em>rende mais</em></h1><p>Simule caixinhas e cofrinhos, compare os bancos em um só lugar e descubra onde guardar.</p>
@@ -130,9 +130,26 @@ section{border-width:1px;border-color:#2b2b2b;background:#161616}
 <section><h2>Notícias de finanças</h2><div id="mnews"><p>As notícias aparecem aqui.</p></div><small>Taxas: Banco Central do Brasil. Manchetes: Agência Brasil e InfoMoney. A página confere novidades a cada 5 minutos.</small></section></div>
 <div class="view" id="v-ia" hidden><section><h2>Rendix IA</h2><p class="m">Tire dúvidas sobre CDI, Selic e investimentos. A IA usa os dados pesquisados em 05/12/2026 e não busca notícias ao vivo.</p><div class="chips" id="chips"></div><div id="chat" aria-live="polite"></div><form id="ask"><input id="txt" aria-label="Sua pergunta" placeholder="Escreva sua pergunta" maxlength="500"><button id="send">Enviar</button></form></section></div>
 <div class="view" id="v-conta" hidden><section><h2>Sua conta</h2><p id="aviso" role="status"></p>
-<div id="deslogado"><form id="entrar"><label for="nome">Nome (só para criar conta)</label><input id="nome" maxlength="60" autocomplete="name"><label for="email">E-mail</label><input id="email" type="email" required autocomplete="email"><label for="senha">Senha</label><input id="senha" type="password" required minlength="8" autocomplete="current-password"><div class="acoes"><button class="mini">Entrar</button><button class="mini" type="button" id="criar">Criar conta</button><button class="mini" type="button" id="esqueci">Esqueci a senha</button></div></form></div>
+<div id="deslogado">
+<div class="abas" role="tablist" aria-label="Acesso à conta"><button type="button" role="tab" id="aba-entrar" aria-selected="true">Entrar</button><button type="button" role="tab" id="aba-criar" aria-selected="false">Criar conta</button></div>
+<form id="entrar" class="fconta"><h3>Que bom te ver de novo</h3><p class="m">Entre para ver seu histórico salvo.</p>
+<label for="lemail">E-mail</label><input id="lemail" type="email" required autocomplete="email">
+<label for="lsenha">Senha</label><div class="cs"><input id="lsenha" type="password" required autocomplete="current-password"><button type="button" class="ver" data-alvo="lsenha">Mostrar</button></div>
+<div class="acoes"><button class="mini principal">Entrar</button><a class="link" href="#recuperar">Esqueci minha senha</a></div>
+<p class="troca">Ainda não tem conta? <a href="#criar-conta">Criar conta</a></p></form>
+<form id="criarform" class="fconta" hidden><h3>Crie sua conta grátis</h3><p class="m">Salve suas simulações e acesse de qualquer aparelho.</p>
+<label for="cnome">Nome</label><input id="cnome" required maxlength="60" autocomplete="name">
+<label for="cemail">E-mail</label><input id="cemail" type="email" required autocomplete="email">
+<label for="csenha">Senha</label><div class="cs"><input id="csenha" type="password" required minlength="8" autocomplete="new-password"><button type="button" class="ver" data-alvo="csenha csenha2">Mostrar</button></div><small id="forca">Mínimo de 8 caracteres.</small>
+<label for="csenha2">Repita a senha</label><input id="csenha2" type="password" required minlength="8" autocomplete="new-password">
+<div class="acoes"><button class="mini principal">Criar conta</button></div>
+<p class="troca">Já tem conta? <a href="#conta">Entrar</a></p></form>
+<form id="recuperar" class="fconta" hidden><h3>Recuperar senha</h3><p class="m">Digite o e-mail da sua conta. Se ela existir, enviamos um link para criar uma senha nova.</p>
+<label for="remail">E-mail</label><input id="remail" type="email" required autocomplete="email">
+<div class="acoes"><button class="mini principal">Enviar link</button><a class="link" href="#conta">Voltar para entrar</a></div></form>
+</div>
 <form id="nova" hidden><label for="novasenha">Nova senha</label><input id="novasenha" type="password" required minlength="8" autocomplete="new-password"><div class="acoes"><button class="mini">Trocar senha</button></div></form>
-<div id="logado" hidden><div class="acoes"><span id="foto"></span><b id="ola"></b></div><label for="arquivo">Trocar foto de perfil (até 2 MB)</label><input id="arquivo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><label for="meunome">Nome</label><input id="meunome" maxlength="60"><div class="acoes"><button class="mini" type="button" id="salvarnome">Salvar nome</button><button class="mini" type="button" id="sair">Sair</button></div><h2>Meu histórico</h2><div id="lista"></div></div></section></div>
+<div id="logado" hidden><div class="acoes"><span id="foto"></span><b id="ola"></b></div><label for="arquivo">Trocar foto de perfil (até 2 MB)</label><input id="arquivo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><label for="meunome">Nome</label><input id="meunome" maxlength="60"><div class="acoes"><button class="mini" type="button" id="salvarnome">Salvar nome</button><button class="mini" type="button" id="sair">Sair</button></div><h2>Meu histórico</h2><div class="acoes"><button class="mini" type="button" id="csv">Baixar histórico (CSV)</button></div><div id="lista"></div></div></section></div>
 <div class="view" id="v-admin" hidden><section><h2>Painel do administrador</h2><p id="resumo"></p><p id="aviso-admin" role="status"></p><div id="usuarios"></div></section></div>
 <small>Simulador independente, sem ligação com os bancos. Nomes e logos pertencem aos respectivos donos e servem apenas para identificar cada instituição. Taxas pesquisadas em 05/12/2026: CDI 13,65% ao ano; poupança estimada em 0,64% ao mês. Santander, Bradesco, Caixa, C6 e PagBank usam valores de exemplo: confira a taxa no app. A simulação supõe taxas constantes, mês de 21 dias úteis, aporte no fim de cada mês e, nas opções turbinadas, que você cumpre as condições. Não considera IOF (resgates antes de 30 dias). Não é recomendação de investimento.</small>
 </div>
@@ -186,9 +203,9 @@ function best(){
  $("cmp").innerHTML=l.map(x=>`<div class="r ${top.v-x.v<.005?"on":""}"><span>${x.b}</span><div class="t"><i style="width:${x.v/(top.v||1)*100}%"></i></div><b>${R(x.v)}</b><small>${x.p[0]}${ex(x)?" (taxa não confirmada)":""}</small></div>`).join("");
 }
 function route(){
- const h=location.hash.slice(1),b=Object.keys(B).find(x=>slug(x)===h),v=b?"banco":["melhor","investir","mercado","ia","conta","admin"].includes(h)?h:"inicio";
+ const h=location.hash.slice(1),b=Object.keys(B).find(x=>slug(x)===h),v=b?"banco":["melhor","investir","mercado","ia","conta","admin"].includes(h)?h:["criar-conta","recuperar"].includes(h)?"conta":"inicio";
  ["inicio","banco","melhor","investir","mercado","ia","conta","admin"].forEach(x=>$("v-"+x).hidden=x!==v);
- document.querySelectorAll("nav a:not(.logo)").forEach(a=>a.getAttribute("href")==="#"+(v==="banco"?"inicio":v)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ document.querySelectorAll("nav a:not(.logo)").forEach(a=>a.getAttribute("href")==="#"+(v==="banco"?"inicio":v==="conta"?(h==="criar-conta"?h:"conta"):v)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  if(b){$("bn").textContent=b;sel(b)}scrollTo(0,0)
 }
 const slug=b=>b.toLowerCase().normalize("NFD").replace(/[^a-z ]/g,"").replace(/ /g,"-");
@@ -359,6 +376,18 @@ input[type=range].tempo{-webkit-appearance:none;appearance:none;display:block;wi
 .prazos{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.prazos button{padding:6px 13px;font-size:13px;border-radius:99px;background:#1d1d1d;color:#ddd;border:1px solid #3a3a3a}.prazos button[aria-pressed=true]{background:#FFE500;color:#101010;border-color:#FFE500}
 #mtx,#qt{display:inline-block;background:#ff147826;color:#FFE500;border-radius:99px;padding:2px 12px;margin-left:4px}
 </style>
+<style>
+#v-conta>section{width:100%;max-width:640px;justify-self:center}
+.abas{display:flex;gap:6px;background:#101010;border:1px solid #333;border-radius:14px;padding:5px;margin:4px 0 18px}
+.abas button{flex:1;padding:11px;font-size:15px;background:transparent;color:#ccc;border-radius:10px}
+.abas button:hover{transform:none;background:#222;color:#fff}.abas button[aria-selected=true],.abas button[aria-selected=true]:hover{background:var(--y);color:#101010}
+.fconta h3{font-size:22px;margin:0 0 4px;color:#fff}.fconta .m{margin:0 0 6px}
+.cs{position:relative}.cs input{padding-right:92px}
+.ver{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:6px 11px;font-size:12px;border-radius:8px;background:#2a2a2a;color:#fff}.ver:hover{transform:translateY(-50%);background:#3a3a3a;color:#fff}
+.mini.principal{padding:12px 28px;font-size:15px}.link,.troca a{color:var(--y)}.troca{margin:6px 0 0;color:var(--mut)}
+#forca.ok{color:var(--y)}#forca{display:block;margin-top:4px}
+</style>
+
 <script>
 (() => {
 for (const [id, texto] of [["mes", "mtx"], ["qm", "qt"]]) {
@@ -377,6 +406,7 @@ for (const [id, texto] of [["mes", "mtx"], ["qm", "qt"]]) {
 }
 })();
 </script>
+<script src="ferramentas.js"></script>
 <script src="legal.js"></script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>

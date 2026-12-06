@@ -4,7 +4,7 @@ const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.cr
 const cfg = window.RENDIX || {};
 const pronto = /^https:\/\//.test(cfg.url || "") && !!window.supabase;
 const db = pronto ? window.supabase.createClient(cfg.url, cfg.key, { auth: { flowType: "pkce" } }) : null;
-let eu = null, recuperando = false;
+let eu = null, recuperando = false, ultimoHist = [];
 const aviso = (t, id = "aviso") => $(id).textContent = t;
 const botao = (t, f) => el("button", { type: "button", className: "mini", textContent: t, onclick: f });
 
@@ -19,6 +19,8 @@ function pintar() {
   $("nova").hidden = !recuperando;
   $("nav-admin").hidden = !(eu && eu.admin && !eu.bloqueado);
   $("nav-conta").textContent = eu ? "Minha conta" : "Entrar";
+  $("nav-criar").hidden = !!eu;
+  if (eu && ["#criar-conta", "#recuperar"].includes(location.hash)) location.hash = "conta";
   if (!eu) { $("lista").replaceChildren(); $("usuarios").replaceChildren(); return; }
   $("foto").replaceChildren(foto(eu));
   $("ola").textContent = eu.nome || eu.email;
@@ -39,6 +41,7 @@ async function carregar(sessao) {
 async function historico() {
   const { data, error } = await db.from("historico").select("*").eq("usuario", eu.id).order("criado_em", { ascending: false }).limit(100);
   if (error) return aviso("Não consegui carregar o histórico.");
+  ultimoHist = data;
   $("lista").replaceChildren(...(data.length ? data.map(h => el("div", { className: "item" },
     el("div", {}, el("b", { textContent: h.banco + " · " + h.produto }),
       el("small", { textContent: `${new Date(h.criado_em).toLocaleDateString("pt-BR")} · ${R(+h.inicial)} + ${R(+h.mensal)}/mês · ${h.meses} meses · total ${R(+h.total)}` })),
@@ -79,30 +82,56 @@ async function painel() {
   }));
 }
 
+// ---- abas: Entrar / Criar conta / Recuperar senha (funcionam mesmo sem Supabase) ----
+const FORMS = { "conta": "entrar", "criar-conta": "criarform", "recuperar": "recuperar" };
+function abaAtual() {
+  const id = FORMS[location.hash.slice(1)] || "entrar";
+  Object.values(FORMS).forEach(f => $(f).hidden = f !== id);
+  $("aba-entrar").setAttribute("aria-selected", id === "entrar");
+  $("aba-criar").setAttribute("aria-selected", id === "criarform");
+}
+$("aba-entrar").onclick = () => { location.hash = "conta"; };
+$("aba-criar").onclick = () => { location.hash = "criar-conta"; };
+addEventListener("hashchange", () => { aviso(""); abaAtual(); });
+abaAtual();
+document.querySelectorAll(".ver").forEach(b => b.onclick = () => {
+  const campos = b.dataset.alvo.split(" ").map($), mostrar = campos[0].type === "password";
+  campos.forEach(c => c.type = mostrar ? "text" : "password"); b.textContent = mostrar ? "Ocultar" : "Mostrar";
+});
+$("csenha").oninput = () => {
+  const falta = 8 - $("csenha").value.length;
+  $("forca").textContent = falta > 0 ? "Faltam " + falta + " caracteres." : "Senha com tamanho bom.";
+  $("forca").className = falta > 0 ? "" : "ok";
+};
+const erro = e => ({ over_email_send_rate_limit: "Muitos e-mails enviados agora. Tente de novo mais tarde.", user_already_exists: "Esse e-mail já tem conta. Use a aba Entrar.", weak_password: "Senha fraca. Use 8 caracteres ou mais.", email_address_invalid: "E-mail inválido." }[e.code] || "Não foi possível concluir (" + (e.code || e.status || "erro") + ").");
+
 if (!db) {
   aviso("Login ainda não configurado. Siga o arquivo LEIA-ME.txt.");
-  $("deslogado").querySelectorAll("input,button").forEach(e => e.disabled = true);
+  $("deslogado").querySelectorAll("input,form button").forEach(e => e.disabled = true);
   $("salvar").onclick = () => aviso("O login ainda não foi configurado.", "salvo");
   return;
 }
 const volta = location.origin + location.pathname;
 $("entrar").onsubmit = async e => {
   e.preventDefault(); aviso("Entrando...");
-  const { error } = await db.auth.signInWithPassword({ email: $("email").value, password: $("senha").value });
-  aviso(error ? "Não entrou. Confira e-mail, senha e se você confirmou o e-mail." : "");
-  if (!error) $("senha").value = "";
+  const { error } = await db.auth.signInWithPassword({ email: $("lemail").value.trim(), password: $("lsenha").value });
+  aviso(error ? "Não entrou. Confira e-mail e senha. Se criou a conta agora, confirme o e-mail primeiro." : "");
+  if (!error) $("lsenha").value = "";
 };
-$("criar").onclick = async () => {
-  if (!$("entrar").reportValidity()) return;
+$("criarform").onsubmit = async e => {
+  e.preventDefault();
+  if ($("csenha").value !== $("csenha2").value) return aviso("As senhas não são iguais.");
   if (!$("aceite")?.checked) return aviso("Marque a caixa aceitando os Termos de Uso e a Política de Privacidade.");
   aviso("Criando conta...");
-  const { error } = await db.auth.signUp({ email: $("email").value, password: $("senha").value, options: { data: { nome: $("nome").value.trim(), aceitou_termos_em: new Date().toISOString() }, emailRedirectTo: volta } });
-  aviso(error ? "Não foi possível criar. Motivo: " + error.message + " (código: " + (error.code || error.status || "?") + ")" : "Pronto! Confira seu e-mail para confirmar a conta.");
+  const { data, error } = await db.auth.signUp({ email: $("cemail").value.trim(), password: $("csenha").value, options: { data: { nome: $("cnome").value.trim(), aceitou_termos_em: new Date().toISOString() }, emailRedirectTo: volta } });
+  if (error) return aviso(erro(error));
+  $("csenha").value = $("csenha2").value = "";
+  aviso(data.session ? "Conta criada! Você já está dentro." : "Pronto! Confira seu e-mail para confirmar a conta.");
 };
-$("esqueci").onclick = async () => {
-  if (!$("email").reportValidity() || !$("email").value) return aviso("Digite seu e-mail primeiro.");
-  const { error } = await db.auth.resetPasswordForEmail($("email").value, { redirectTo: volta });
-  aviso(error ? "Não consegui enviar agora." : "Se a conta existir, você receberá um e-mail.");
+$("recuperar").onsubmit = async e => {
+  e.preventDefault(); aviso("Enviando...");
+  const { error } = await db.auth.resetPasswordForEmail($("remail").value.trim(), { redirectTo: volta });
+  aviso(error ? erro(error) : "Se a conta existir, você receberá um e-mail com o link.");
 };
 $("nova").onsubmit = async e => {
   e.preventDefault();
@@ -111,6 +140,15 @@ $("nova").onsubmit = async e => {
   recuperando = false; aviso("Senha trocada."); pintar();
 };
 $("sair").onclick = async () => { await db.auth.signOut(); aviso(""); };
+$("csv").onclick = () => {
+  if (!ultimoHist.length) return aviso("Ainda não há simulações para baixar.");
+  const t = v => { let x = String(v ?? ""); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
+  const n = v => String(+v).replace(".", ",");
+  const linhas = [["Data", "Banco", "Produto", "% do CDI", "Valor inicial", "Aporte mensal", "Meses", "CDI ao ano", "Total líquido"].map(t).join(";"),
+    ...ultimoHist.map(h => [new Date(h.criado_em).toLocaleDateString("pt-BR"), h.banco, h.produto, n(h.pct), n(h.inicial), n(h.mensal), h.meses, n(h.cdi), n(h.total)].map(t).join(";"))];
+  const a = el("a", { href: URL.createObjectURL(new Blob(["\ufeff" + linhas.join("\r\n")], { type: "text/csv;charset=utf-8" })), download: "historico-rendix.csv" });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
 $("salvarnome").onclick = async () => {
   const { error } = await db.from("perfis").update({ nome: $("meunome").value.trim() }).eq("id", eu.id);
   if (error) return aviso("Não consegui salvar o nome.");
