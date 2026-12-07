@@ -6,8 +6,9 @@ const pronto = /^https:\/\//.test(cfg.url || "") && !!window.supabase;
 const db = pronto ? window.supabase.createClient(cfg.url, cfg.key, { auth: { flowType: "pkce" } }) : null;
 // Portão: com o login configurado, só quem tem conta vê o site. Sem login configurado (prévia), fica aberto.
 const LIVRES = ["conta", "criar-conta", "recuperar", "privacidade", "termos", "cookies", "leis"];
-let portaoAtivo = !!db;
-if (db) document.body.classList.add("portao");
+const EXIGIR_CONTA = false;   // true = só quem tem conta vê o site; false = site aberto (conta só para salvar e assinar)
+let portaoAtivo = EXIGIR_CONTA && !!db;
+if (portaoAtivo) document.body.classList.add("portao");
 function guarda() {
   if (!portaoAtivo) return;
   if (!LIVRES.includes(location.hash.slice(1))) location.replace("#conta");
@@ -22,7 +23,7 @@ function foto(p) {
 }
 
 function pintar() {
-  const antes = portaoAtivo; portaoAtivo = !!db && !eu;
+  const antes = portaoAtivo; portaoAtivo = EXIGIR_CONTA && !!db && !eu;
   document.body.classList.toggle("portao", portaoAtivo);
   const pm = $("portao-msg"); if (pm) pm.hidden = !portaoAtivo;
   if (antes && !portaoAtivo && !recuperando && ["#conta", "#criar-conta"].includes(location.hash)) location.hash = "inicio";
