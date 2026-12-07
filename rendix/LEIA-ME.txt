@@ -1,23 +1,20 @@
-RENDIX - COMO LIGAR A IA
+RENDIX - COMO PUBLICAR
 
-1. Crie uma chave de API em https://console.anthropic.com (o uso da API e pago).
-2. Defina um limite de gastos na conta.
-3. Envie o conteudo desta pasta para um repositorio no GitHub.
-4. Em https://vercel.com, importe o repositorio.
-5. Em Settings > Environment Variables, crie ANTHROPIC_API_KEY com a sua chave.
-   (Opcional: AI_MODEL para trocar o modelo.)
-6. Faca o deploy (ou redeploy) e teste a aba Rendix IA.
+O site e estatico: envie esta pasta para o GitHub e importe na Vercel.
+Nao precisa de chave de IA nem de variaveis de ambiente.
 
-SEGURANCA
-- Nunca coloque a chave no index.html nem no GitHub.
-- O endereco /api/chat fica publico. Antes de divulgar o site, ative um limite
-  de requisicoes (por exemplo, no firewall da Vercel).
+DUVIDAS (chat com respostas prontas)
+- duvidas.js tem as 100 perguntas e respostas. Para editar ou adicionar, mexa na lista Q:
+  cada linha e [categoria, pergunta, resposta, palavras-chave, link opcional].
+- A pessoa escolhe um tema, toca numa pergunta ou escreve; o chat procura pelas palavras-chave.
+- Nao usa IA nem API, entao nao tem custo.
+
+FERRAMENTAS (aba com 7 calculadoras)
+- ferramentas.js: no topo, MOSTRAR_SELO_VIP liga/desliga o selo e VIP lista as ferramentas marcadas.
+  Por enquanto tudo esta liberado; o selo e so previa do plano pago.
 
 TAXAS
-- Os dados sao de 05/12/2026. Atualize no index.html e no texto REGRAS em api/chat.js.
-
-Abrindo o index.html direto no computador, o site funciona, mas a IA nao.
-
+- Os dados sao de 05/12/2026. Atualize no index.html (CDI, Selic, taxas dos bancos).
 
 LOGIN, HISTORICO, FOTO E ADMIN (Supabase)
 1. Crie um projeto em https://supabase.com
@@ -37,3 +34,57 @@ TESTE ANTES DE DIVULGAR
 - Crie uma segunda conta comum: ela nao pode ver o Admin nem o historico alheio.
 - Voce guarda dados pessoais: publique uma politica de privacidade (LGPD)
   e atenda pedidos de exclusao (Authentication > Users).
+
+ASSINATURA (Rendix Full, R$ 5,99/mes)
+1. Rode supabase/assinatura.sql UMA vez no SQL Editor do Supabase (depois do banco.sql).
+   Sem isso, ninguem (exceto admin) consegue salvar historico nem acessar as abas pagas.
+2. Em pagamento.js, no topo, troque: PIX_COPIA_E_COLA, IMAGEM_QR (envie a imagem junto no GitHub) e COMO_CONFIRMAR (seu e-mail ou WhatsApp).
+   Enquanto estiverem vazios, a tela mostra um QR de exemplo com aviso "nao faca Pix".
+3. Fluxo: a pessoa paga o Pix e manda o comprovante + e-mail da conta; voce entra em Admin e clica
+   "Liberar 30 dias" (pede confirmacao). Vale 30 dias; para renovar, paga de novo.
+   Tambem ha "Dar cortesia" (acesso gratis) e "Tirar assinatura".
+4. O que e pago: abas Melhor banco e Investimentos (PAGAS em pagamento.js), ferramentas da lista VIP
+   (ferramentas.js), salvar historico e baixar CSV.
+   Salvar historico e protegido no servidor. As telas pagas sao bloqueadas no navegador
+   (uma pessoa tecnica pode contornar). Quando crescer, use cobranca automatica (Mercado Pago, Stripe).
+
+VISUAL (campos, cofrinho e grafico)
+- ui.js e novo: campos de numero com - e +, lista suspensa propria, caixas de selecao em cartao.
+  Envie junto com os outros arquivos. O cofrinho da meta e o grafico interativo estao no index.html.
+
+ATUALIZACAO (painel admin, ranking, ferramentas)
+- Painel admin: resumo (usuarios, assinantes, receita estimada), busca, filtros e lista em CSV.
+- Ranking de bancos com logos, medalhas e detalhes ao tocar numa linha.
+- Fundo sem corte no degrade (ui.js). Suba: index.html, ui.js, conta.js, ferramentas.js.
+
+PLANOS (tela Assinar redesenhada)
+- Suba pagamento.js e ferramentas.js. O texto do que e Gratis/Full vem sozinho da lista VIP do ferramentas.js.
+- Em pagamento.js, confira no topo: PIX_COPIA_E_COLA, IMAGEM_QR e COMO_CONFIRMAR (seu numero/e-mail).
+
+==================== SELIC AUTOMÁTICA E ABA MERCADO ====================
+- api/mercado.js (Vercel) busca Selic, CDI e IPCA no Banco Central e manchetes de Agência Brasil e InfoMoney. Não precisa de chave.
+- A Vercel guarda a resposta por 1 hora, então o Banco Central é consultado no máximo 1 vez por hora, não importa quantas pessoas entrem.
+- mercado.js (no navegador) atualiza sozinho o letreiro, a página inicial, o CDI do simulador, Investimentos e a aba Mercado.
+  Cada visitante guarda o resultado por 6 horas no próprio aparelho. Se a API falhar, o site mostra os últimos números fixos.
+- Se a pessoa mudar o CDI no simulador, ele não é mais sobrescrito.
+- Para subir: index.html, ui.js, duvidas.js, conta.js, mercado.js (novo) e a pasta api/ (mercado.js). Não precisa rodar SQL.
+- Teste depois de publicar: abra seu-site/api/mercado e veja o JSON.
+
+==================== CONTA OBRIGATÓRIA E PREÇO ====================
+- Preço do Rendix Full: R$ 5,99/mês (constante PRECO em pagamento.js; o painel admin e os textos legais também usam esse valor).
+- Com o login configurado (config.js), quem não tem conta vê só a tela de Entrar / Criar conta (e as políticas legais). Depois de entrar, o site abre normalmente.
+- Sem o login configurado (como na prévia), o site fica aberto.
+
+==================== CONVERSOR DE MOEDAS ====================
+- Nova ferramenta grátis "Conversor de moedas" (ferramentas.js) com todas as moedas do mundo (cerca de 160, inclusive kwanza).
+- api/moedas.js (Vercel) busca as cotações em open.er-api.com (grátis, sem chave), guarda 1 hora; o navegador guarda 6 horas.
+- Se a busca falhar, usa uma tabela aproximada embutida e avisa na tela.
+- Teste: abra seu-site/api/moedas e veja o JSON com "rates".
+
+==================== CELULAR, APP E EXTRAS ====================
+- Barra de menu em uma linha com rolagem lateral no celular; botões maiores para o dedo; aviso de cookies compacto.
+- Seção "Como funciona" na página inicial e botão "Compartilhar" no resultado da simulação.
+- Instalar como app: manifest.webmanifest, sw.js, icon-192.png, icon-512.png, icon-maskable.png (todos na raiz, ao lado do index.html).
+  No Android/Chrome aparece o cartão "Leve o Rendix no celular". No iPhone, o cartão explica Compartilhar > Adicionar à Tela de Início.
+- sw.js sempre tenta a internet primeiro, então cada atualização do site aparece na hora. Nunca guarda /api.
+- app.js é novo e já está ligado no index.html.

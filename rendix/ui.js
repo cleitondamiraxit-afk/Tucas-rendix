@@ -191,6 +191,31 @@ body.portao .view:not(#v-conta):not(.legal),body.portao .tick,body.portao nav a:
 .iv-st li::after{content:"";position:absolute;left:16px;top:36px;bottom:2px;width:2px;background:#2c2c2c}.iv-st li:last-child::after{display:none}
 .iv-st b{display:block;color:#fff}
 @media(max-width:760px){.iv-two{grid-template-columns:1fr}.iv-ctl{grid-template-columns:1fr}.iv-r{grid-template-columns:1fr auto}.iv-b{grid-column:1/-1;grid-row:2}.iv-v{grid-row:1;grid-column:2}}
+/* celular e polimento */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}a,button,[role=button],label,select,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.como{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.como>div{padding:18px;border-radius:18px;background:#151515;border:1.5px solid #2c2c2c;display:grid;gap:6px;align-content:start}
+.como i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,20,120,.18);border:1.5px solid rgba(255,20,120,.6);color:#ff8cbc;font:700 15px "Space Grotesk",sans-serif;font-style:normal}.como b{font:700 16px "Space Grotesk",sans-serif;color:#fff}.como span{color:#cfcfcf;font-size:14px;line-height:1.45}
+.app-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,rgba(255,229,0,.12),rgba(255,20,120,.1));border:1.5px solid rgba(255,229,0,.35)}
+.app-card>div{flex:1;min-width:200px}.app-card b{display:block;font:700 17px "Space Grotesk",sans-serif}.app-card span{color:#d6d6d6;font-size:14px}.app-card button{padding:11px 20px}
+.compart{margin-left:8px}
+body>small{display:block;max-width:1200px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));color:#9a9a9a;line-height:1.55}
+@media(pointer:coarse),(max-width:760px){.num .st button{width:40px;height:40px}.num input{padding-right:100px!important}button[aria-pressed],.fchips button,.iv-per button,.dv .chips button{min-height:42px}button.mini{min-height:42px}.h-a button{min-height:42px}}
+@media(max-width:760px){
+nav{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px!important;padding:8px 0!important;scroll-snap-type:x proximity}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;flex:none;scroll-snap-align:start}
+nav a.logo{position:sticky;left:0;z-index:2;margin-right:6px!important;background:#101010;padding:0 10px 0 0!important}
+nav #nav-conta,nav #nav-criar{order:1}nav a:not(.logo):not(#nav-conta):not(#nav-criar){order:2}
+nav a:not(.logo){padding:9px 14px!important;font-size:14px!important}
+nav.rolou{border-radius:0!important;padding:8px 0!important}
+.cookie{left:8px!important;right:8px!important;padding:10px 12px!important;font-size:13px;gap:8px!important;border-radius:14px!important}.cookie span{min-width:0!important}.cookie button{padding:9px 16px!important}
+.como{grid-template-columns:1fr}.como>div{grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.como i{grid-row:1/3}
+h2{font-size:19px}.hero h1{font-size:clamp(34px,11vw,48px)}
+.tri{grid-template-columns:1fr!important}.tri .yc{padding:14px 16px}
+.compart{margin:8px 0 0;display:inline-block}
+}
+@media(max-width:380px){body{font-size:14.5px}.iv-hero,.mc-top{padding:16px}.mk-n b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.onda,.zzz,.pigw.ok .fag,.moeda.cai{animation:none}#pjl{transition:none}}
 `;
 document.head.append(Object.assign(document.createElement("style"), { textContent: css }));
