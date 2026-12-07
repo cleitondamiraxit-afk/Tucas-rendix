@@ -158,6 +158,8 @@ body.portao .view:not(#v-conta):not(.legal),body.portao .tick,body.portao nav a:
 /* mercado */
 .mk{display:grid;gap:18px}.mk-news{display:grid;gap:10px}
 .mk-n{display:grid;gap:4px;padding:14px 16px;border-radius:16px;background:#151515;border:1.5px solid #2c2c2c;color:#eee;text-decoration:none;transition:border-color .15s,transform .15s}
+.mk-n>div{display:grid;gap:4px;min-width:0}.mk-n.com-foto{grid-template-columns:104px 1fr;gap:14px;align-items:center}.mk-n img{width:104px;height:78px;object-fit:cover;border-radius:12px;background:#222}
+@media(max-width:480px){.mk-n.com-foto{grid-template-columns:84px 1fr;gap:12px}.mk-n img{width:84px;height:68px}}
 .mk-n:hover{border-color:var(--y);transform:translateY(-2px)}.mk-n b{font:600 16px/1.35 Inter,system-ui,sans-serif;color:#fff}.mk-n small{color:var(--mut)}.mk-n small i{font-style:normal;color:var(--y);font-weight:700}
 [data-live].flash{animation:fl 1s}@keyframes fl{from{color:#fff;text-shadow:0 0 12px var(--y)}}
 /* investimentos */

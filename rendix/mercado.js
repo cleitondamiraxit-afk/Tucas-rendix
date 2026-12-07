@@ -60,7 +60,13 @@ function noticias(l) {
     const b = document.createElement("b"); b.textContent = n.titulo;
     const s = document.createElement("small"), f = document.createElement("i"); f.textContent = n.fonte;
     s.append(f, n.data ? " · " + new Date(n.data).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }) : "");
-    a.append(b, s); return a;
+    const txt = document.createElement("div"); txt.append(b, s);
+    if (typeof n.imagem === "string" && n.imagem.startsWith("https://")) {
+      const im = document.createElement("img"); im.src = n.imagem; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer";
+      im.onerror = () => { im.remove(); a.classList.remove("com-foto"); };
+      a.classList.add("com-foto"); a.append(im);
+    }
+    a.append(txt); return a;
   }));
 }
 
