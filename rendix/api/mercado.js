@@ -26,12 +26,24 @@ const limpar = t => (t || "")
   .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
   .trim();
 
+// Procura a foto da notícia: enclosure, media:content, media:thumbnail ou a primeira <img> do texto.
+const imagem = item => {
+  const bruto = item.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+  const achados = [
+    ...bruto.matchAll(/<enclosure[^>]+>/gi), ...bruto.matchAll(/<media:(?:content|thumbnail)[^>]+>/gi)
+  ].map(m => m[0]).filter(t => !/type=["']?(?!image)[a-z]+\//i.test(t) || /type=["']?image/i.test(t))
+    .map(t => (t.match(/url=["']([^"']+)["']/i) || [])[1]);
+  const img = (bruto.match(/<img[^>]+src=["']([^"']+)["']/i) || [])[1];
+  const url = [...achados, img].find(u => u && /^https:\/\//i.test(u) && !/\.(mp3|mp4|pdf)(\?|$)/i.test(u));
+  return url || null;
+};
+
 async function noticias([fonte, url]) {
   const xml = await (await buscar(url)).text();
   return (xml.match(/<item[\s>][\s\S]*?<\/item>/g) || []).slice(0, 10).map(item => {
     const campo = n => limpar((item.match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)</${n}>`)) || [])[1]);
     const data = new Date(campo("pubDate"));
-    return { fonte, titulo: campo("title"), link: campo("link"), data: isNaN(data) ? null : data.toISOString() };
+    return { fonte, titulo: campo("title"), link: campo("link"), data: isNaN(data) ? null : data.toISOString(), imagem: imagem(item) };
   }).filter(n => n.titulo && n.link.startsWith("https://"));
 }
 
