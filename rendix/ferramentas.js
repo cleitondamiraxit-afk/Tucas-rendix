@@ -103,7 +103,8 @@ const FERRAMENTAS = [
       ["Guardando isso por 1 ano", BRL(liquido(0, r * .2, 12, 100, cdiAno()).liquido)]];
     if (v.necess + v.desejos > 0) linhas.push(["Seus gastos informados", BRL(v.necess + v.desejos)], ["Sobra por mês", BRL(r - v.necess - v.desejos)]);
     return { destaque: BRL(r * .2) + " por mês", sub: "para guardar, pela regra 50/30/20", linhas, nota: "Necessidades: moradia, comida, transporte, saúde. Desejos: lazer e compras. O ano de poupança usa 100% do CDI. " + nota() };
-  } }
+  } },
+{ id: "moedas", titulo: "Conversor de moedas", desc: "Dólar, euro, kwanza e todas as outras moedas do mundo.", custom: true }
 ];
 
 document.head.append(el("style", { textContent: ".fcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}.fcard{display:grid;gap:6px;text-align:left;background:#1b1b1b;color:#fff;border:1px solid #383838;border-radius:16px;padding:18px;font-weight:600}.fcard:hover{background:#222;color:#fff;border-color:var(--y);transform:translateY(-3px)}.fcard b{font:700 18px 'Space Grotesk',sans-serif;color:var(--y)}.fcard span{font:400 14px Inter,sans-serif;color:#bdbdbd}.vip{justify-self:start;background:var(--p);color:#fff;border-radius:99px;padding:2px 10px;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.06em}.fvoltar{padding:8px 16px;font-size:14px;margin-bottom:12px}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}.fres{margin-top:20px;padding:18px;border-radius:16px;background:#101010;border:1px solid #333}.fres .big{font-size:clamp(26px,5vw,38px)}.fres dl{margin-top:14px}@media(max-width:760px){nav,nav.rolou{position:static}}" }));
@@ -114,6 +115,7 @@ const IC = {
   lci: '<path d="M7 4v16M17 4v16M3 8l4-4 4 4M13 16l4 4 4-4"/>',
   parcelado: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15h4"/>',
   inflacao: '<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
+  moedas: '<circle cx="12" cy="12" r="9"/><path d="M14.6 9.4c-.5-.9-1.4-1.4-2.6-1.4-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.2 0-2.1-.5-2.6-1.4M12 6.5V8m0 8v1.5"/>',
   orcamento: '<path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.5"/>'
 };
 const icone = id => { const e = el("span", { className: "fic" }); e.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[id] || IC.metas) + "</svg>"; return e; };
@@ -132,6 +134,18 @@ document.head.append(el("style", { textContent: `
 .fbadge.f{background:var(--p);color:#fff}.fcad svg{width:12px;height:12px;display:block}
 .fcard .fgo{margin-top:4px;font:700 13px "Space Grotesk",sans-serif!important;color:var(--y)!important}
 .fcard .fgo i{display:inline-block;font-style:normal;transition:transform .18s}.fcard:hover .fgo i{transform:translateX(4px)}
+.fgrid{align-items:end;row-gap:6px}.fgrid>div{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;margin-bottom:8px}.fgrid>div>label{margin:0;line-height:1.25}
+.mo{display:grid;gap:16px}.mo-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end}
+.mo-row>div{display:flex;flex-direction:column;gap:6px;position:relative}.mo-row label{margin:0}
+.mo-troca{width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;background:#222;color:var(--y);border:1.5px solid #3a3a3a;font-size:20px}.mo-troca:hover{transform:rotate(180deg);background:#2c2c2c}
+.mo-cb input{width:100%}.mo-lista{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:50;margin:0;padding:6px;list-style:none;background:#1b1b1b;border:1.5px solid #3a3a3a;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.6);max-height:300px;overflow:auto}
+.mo-lista li{display:flex;gap:10px;align-items:baseline;padding:9px 12px;border-radius:10px;cursor:pointer;color:#ddd}.mo-lista li b{color:var(--y);min-width:42px}.mo-lista li small{color:#999;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mo-lista li:hover,.mo-lista li.on{background:#2a2a2a}.mo-lista .vazio{cursor:default;color:#999}
+.mo-res{padding:22px;border-radius:20px;background:linear-gradient(150deg,rgba(255,229,0,.1),#121212 55%);border:1.5px solid rgba(255,229,0,.35);display:grid;gap:6px}
+.mo-res .big{font:700 clamp(28px,6vw,44px)/1.1 "Space Grotesk",sans-serif;color:var(--y);overflow-wrap:anywhere}.mo-res .de{color:#cfcfcf}
+.mo-pop{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mo-pop button{display:flex;justify-content:space-between;gap:10px;align-items:baseline;text-align:left;padding:11px 14px;border-radius:14px;background:#151515;color:#eee;border:1.5px solid #2c2c2c;font:600 14px Inter,system-ui,sans-serif}.mo-pop button:hover{transform:none;border-color:var(--y);background:#1c1c1c}.mo-pop button b{color:var(--y);font-weight:700}
+@media(max-width:700px){.mo-row{grid-template-columns:1fr}.mo-troca{justify-self:center;transform:rotate(90deg)}.mo-troca:hover{transform:rotate(270deg)}}
 .fchips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
 .fchips button{padding:8px 16px;border-radius:99px;font:600 13px Inter,system-ui,sans-serif;background:#1d1d1d;color:#ddd;border:1.5px solid #3a3a3a}
 .fchips button:hover{transform:none;background:#262626;color:#fff;border-color:#666}.fchips button.on{background:var(--y);color:#101010;border-color:var(--y)}
@@ -162,11 +176,75 @@ function copiar(t, r) {
   };
   return b;
 }
+
+// ===== Conversor de moedas =====
+// Cotações aproximadas (por 1 dólar) usadas só se a busca online falhar. O site busca as reais em /api/moedas.
+const FALLBACK = {AED:3.6725,AFN:68,ALL:83,AMD:385,ANG:1.79,AOA:912,ARS:1450,AUD:1.52,AWG:1.79,AZN:1.7,BAM:1.7,BBD:2,BDT:122,BGN:1.7,BHD:.376,BIF:2950,BMD:1,BND:1.3,BOB:6.91,BRL:5.4,BSD:1,BTN:88,BWP:13.5,BYN:3.3,BZD:2,CAD:1.38,CDF:2250,CHF:.8,CLP:940,CNY:7.1,COP:3900,CRC:505,CUP:24,CVE:96,CZK:21,DJF:177.7,DKK:6.4,DOP:63,DZD:130,EGP:48,ERN:15,ETB:150,EUR:.86,FJD:2.25,FKP:.75,GBP:.75,GEL:2.7,GHS:11,GIP:.75,GMD:72,GNF:8700,GTQ:7.65,GYD:209,HKD:7.78,HNL:26.3,HTG:131,HUF:335,IDR:16600,ILS:3.2,INR:89,IQD:1310,IRR:42000,ISK:127,JMD:160,JOD:.709,JPY:155,KES:129,KGS:87.5,KHR:4020,KMF:428,KPW:900,KRW:1470,KWD:.307,KYD:.83,KZT:520,LAK:21700,LBP:89500,LKR:305,LRD:183,LSL:17.2,LYD:5.4,MAD:9.2,MDL:17,MGA:4500,MKD:53,MMK:2100,MNT:3600,MOP:8,MRU:40,MUR:46,MVR:15.4,MWK:1750,MXN:18.3,MYR:4.15,MZN:63.9,NAD:17.2,NGN:1450,NIO:36.8,NOK:10.1,NPR:141,NZD:1.73,OMR:.385,PAB:1,PEN:3.37,PGK:4.2,PHP:59,PKR:280,PLN:3.65,PYG:7000,QAR:3.64,RON:4.4,RSD:101,RUB:79,RWF:1450,SAR:3.75,SBD:8.3,SCR:14.5,SDG:600,SEK:9.4,SGD:1.3,SHP:.75,SLE:23,SOS:571,SRD:38,SSP:4600,STN:21.3,SVC:8.75,SYP:13000,SZL:17.2,THB:32.5,TJS:9.3,TMT:3.5,TND:2.95,TOP:2.4,TRY:42.5,TTD:6.78,TWD:31.5,TZS:2450,UAH:42,UGX:3600,USD:1,UYU:40,UZS:12000,VND:26300,VUV:120,WST:2.8,XAF:570,XCD:2.7,XOF:570,XPF:104,YER:250,ZAR:17.2,ZMW:22};
+const POPULARES = ["USD", "EUR", "GBP", "AOA", "ARS", "JPY", "CAD", "CHF", "CNY", "MXN", "PYG", "UYU"];
+const CH_M = "rendix-moedas-v1";
+let cotacao = { rates: FALLBACK, quando: "", ao_vivo: false }, carregou = false;
+let nomesM = null;
+const nomeMoeda = c => { try { nomesM = nomesM || new Intl.DisplayNames(["pt-BR"], { type: "currency" }); const n = nomesM.of(c); return n && n !== c ? n.charAt(0).toUpperCase() + n.slice(1) : c; } catch { return c; } };
+const semAcento = x => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+async function carregarCotacao() {
+  if (carregou) return; carregou = true;
+  try { const c = JSON.parse(localStorage.getItem(CH_M)); if (c && c.d && c.d.rates && Date.now() - c.t < 6 * 3600e3) { cotacao = { rates: c.d.rates, quando: c.d.atualizado || "", ao_vivo: true }; return; } } catch {}
+  try {
+    const r = await fetch("/api/moedas"); if (!r.ok) throw 0;
+    const d = await r.json(); if (!d.rates || !d.rates.BRL) throw 0;
+    cotacao = { rates: d.rates, quando: d.atualizado || "", ao_vivo: true };
+    try { localStorage.setItem(CH_M, JSON.stringify({ t: Date.now(), d })); } catch {}
+  } catch { carregou = false; }
+}
+const fmtM = v => !isFinite(v) ? "-" : v.toLocaleString("pt-BR", { maximumFractionDigits: Math.abs(v) >= 1 ? 2 : Math.abs(v) >= .01 ? 4 : 8, minimumFractionDigits: Math.abs(v) >= 1 ? 2 : 0 });
+function combo(rotulo, id, inicial, aoMudar) {
+  let cod = inicial;
+  const inp = el("input", { id, type: "text", autocomplete: "off", role: "combobox", "aria-autocomplete": "list" }), ul = el("ul", { className: "mo-lista", hidden: true, role: "listbox" });
+  const texto = c => c + " · " + nomeMoeda(c);
+  const lista = filtro => {
+    const f = semAcento(filtro || ""), cs = Object.keys(cotacao.rates).filter(c => !f || semAcento(c + " " + nomeMoeda(c)).includes(f)).sort((a, b) => (POPULARES.indexOf(a) + 1 || 999) - (POPULARES.indexOf(b) + 1 || 999) || a.localeCompare(b));
+    ul.replaceChildren(...(cs.length ? cs.map(c => { const li = el("li", { role: "option" }, el("b", { textContent: c }), el("small", { textContent: nomeMoeda(c) })); li.onmousedown = e => { e.preventDefault(); escolher(c); }; return li; }) : [el("li", { className: "vazio", textContent: "Nenhuma moeda encontrada." })]));
+  };
+  const escolher = c => { cod = c; inp.value = texto(c); ul.hidden = true; aoMudar(); };
+  inp.onfocus = () => { inp.select(); lista(""); ul.hidden = false; };
+  inp.oninput = () => { lista(inp.value); ul.hidden = false; };
+  inp.onblur = () => { ul.hidden = true; inp.value = texto(cod); };
+  inp.onkeydown = e => { if (e.key === "Enter") { const p = ul.querySelector("li:not(.vazio)"); if (p) { e.preventDefault(); escolher(p.firstChild.textContent); inp.blur(); } } if (e.key === "Escape") inp.blur(); };
+  inp.value = texto(cod); inp.dataset.ui = "1";
+  const box = el("div", { className: "mo-cb" }, el("label", { htmlFor: id, textContent: rotulo }), inp, ul);
+  return { box, get: () => cod, set: c => { cod = c; inp.value = texto(c); } };
+}
+function conversor() {
+  const quant = el("input", { id: "mo-v", type: "number", inputMode: "decimal", min: 0, step: "any", value: 100 });
+  const de = combo("De", "mo-de", "USD", calc), para = combo("Para", "mo-para", "BRL", calc);
+  const troca = el("button", { type: "button", className: "mo-troca", "aria-label": "Inverter moedas", textContent: "⇄", onclick: () => { const a = de.get(); de.set(para.get()); para.set(a); calc(); } });
+  const res = el("div", { className: "mo-res", "aria-live": "polite" }), pop = el("div", { className: "mo-pop" }), fonte = el("small", { className: "m" });
+  quant.addEventListener("input", calc);
+  function calc() {
+    const r = cotacao.rates, a = de.get(), b = para.get(), v = Math.max(0, +quant.value || 0);
+    if (!r[a] || !r[b]) return;
+    const f = (x, y, q) => q / r[x] * r[y];
+    res.replaceChildren(el("div", { className: "de", textContent: fmtM(v) + " " + nomeMoeda(a) }), el("div", { className: "big", textContent: fmtM(f(a, b, v)) + " " + b }),
+      el("small", { className: "m", textContent: "1 " + a + " = " + fmtM(f(a, b, 1)) + " " + b + "  ·  1 " + b + " = " + fmtM(f(b, a, 1)) + " " + a }));
+    pop.replaceChildren(...POPULARES.filter(c => c !== a && r[c]).map(c => { const bt = el("button", { type: "button" }, el("span", { textContent: nomeMoeda(c).split(" ").slice(0, 3).join(" ") }), el("b", { textContent: fmtM(f(a, c, v)) + " " + c })); bt.onclick = () => { para.set(c); calc(); }; return bt; }));
+    fonte.textContent = cotacao.ao_vivo ? "Cotação de referência" + (cotacao.quando ? " de " + new Date(cotacao.quando).toLocaleDateString("pt-BR") : "") + ", atualizada todo dia. Bancos e casas de câmbio cobram taxas e spread, então o valor final costuma ser diferente."
+      : "Valores aproximados, sem conexão com a cotação do dia. Quando o site estiver online, as cotações são atualizadas todo dia. Bancos e casas de câmbio cobram taxas e spread.";
+  }
+  carregarCotacao().then(calc); calc();
+  return el("div", { className: "mo" }, el("div", {}, el("label", { htmlFor: "mo-v", textContent: "Valor" }), quant),
+    el("div", { className: "mo-row" }, de.box, troca, para.box), res, el("h3", { textContent: "Mesmo valor em outras moedas" }), pop, fonte);
+}
 function abrirHub() { hub.hidden = false; painel.hidden = true; }
 function abrir(t) {
   if (VIP.includes(t.id) && window.rendixTravado && window.rendixTravado()) {
     hub.hidden = true; painel.hidden = false;
     painel.replaceChildren(el("button", { type: "button", className: "fvoltar", textContent: "← Todas as ferramentas", onclick: abrirHub }), el("div", { className: "ftrava" }, window.rendixTrava(t.titulo)));
+    scrollTo(0, 0); return;
+  }
+  if (t.custom) {
+    hub.hidden = true; painel.hidden = false;
+    painel.replaceChildren(el("button", { type: "button", className: "fvoltar", textContent: "← Todas as ferramentas", onclick: abrirHub }),
+      el("div", { className: "fhead" }, icone(t.id), el("div", {}, el("h2", { textContent: t.titulo }), el("p", { className: "m", textContent: t.desc }))), conversor());
     scrollTo(0, 0); return;
   }
   const saida = el("div"), entradas = {};
