@@ -1,64 +1,92 @@
-// Taxas do Banco Central (SGS) e manchetes por RSS. Não precisa de chave.
-const SERIES = { selic: 432, cdi: 4389, ipca: 13522 };
-const FEEDS = [
-  ["Agência Brasil", "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml"],
-  ["InfoMoney", "https://www.infomoney.com.br/feed/"]
-];
+// Taxas (Selic, CDI, IPCA) e notícias: busca /api/mercado, guarda no aparelho por 6 horas.
+// Sem a API (ou offline) o site continua com os números que já estão na página.
+(() => {
+const $ = i => document.getElementById(i);
+const CH = "rendix-mercado-v1", VALIDADE = 6 * 3600e3;
+const pct = (v, c = 2) => Number(v).toFixed(c).replace(".", ",") + "%";
+const guardar = d => { try { localStorage.setItem(CH, JSON.stringify({ t: Date.now(), d })); } catch (e) {} };
+const ler = () => { try { return JSON.parse(localStorage.getItem(CH)); } catch (e) { return null; } };
 
-const buscar = async url => {
-  const r = await fetch(url, { headers: { "user-agent": "Rendix/1.0" }, signal: AbortSignal.timeout(8000) });
-  if (!r.ok) throw new Error(url + " " + r.status);
-  return r;
-};
+// link "Mercado" na barra
+const nav = document.querySelector("nav"), viewM = $("v-mercado");
+const dv = nav && nav.querySelector('a[href="#duvidas"]');
+let link = null;
+if (dv) { link = document.createElement("a"); link.href = "#mercado"; link.textContent = "Mercado"; dv.before(link); }
 
-async function taxa(codigo) {
-  const r = await buscar(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${codigo}/dados/ultimos/1?formato=json`);
-  const [d] = await r.json();
-  const valor = Number(d.valor);
-  if (!Number.isFinite(valor)) throw new Error("valor invalido " + codigo);
-  return { valor, data: d.data };
+function rota() {
+  if (location.hash !== "#mercado") { viewM.hidden = true; if (link) link.removeAttribute("aria-current"); return; }
+  document.querySelectorAll(".view").forEach(v => v.hidden = v !== viewM);
+  document.querySelectorAll("nav a[aria-current]").forEach(a => a.removeAttribute("aria-current"));
+  if (link) link.setAttribute("aria-current", "page");
+  scrollTo(0, 0);
 }
 
-const limpar = t => (t || "")
-  .replace(/<!\[CDATA\[|\]\]>/g, "")
-  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
-  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-  .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
-  .trim();
-
-// Procura a foto da notícia: enclosure, media:content, media:thumbnail ou a primeira <img> do texto.
-const imagem = item => {
-  const bruto = item.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
-  const achados = [
-    ...bruto.matchAll(/<enclosure[^>]+>/gi), ...bruto.matchAll(/<media:(?:content|thumbnail)[^>]+>/gi)
-  ].map(m => m[0]).filter(t => !/type=["']?(?!image)[a-z]+\//i.test(t) || /type=["']?image/i.test(t))
-    .map(t => (t.match(/url=["']([^"']+)["']/i) || [])[1]);
-  const img = (bruto.match(/<img[^>]+src=["']([^"']+)["']/i) || [])[1];
-  const url = [...achados, img].find(u => u && /^https:\/\//i.test(u) && !/\.(mp3|mp4|pdf)(\?|$)/i.test(u));
-  return url || null;
-};
-
-async function noticias([fonte, url]) {
-  const xml = await (await buscar(url)).text();
-  return (xml.match(/<item[\s>][\s\S]*?<\/item>/g) || []).slice(0, 10).map(item => {
-    const campo = n => limpar((item.match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)</${n}>`)) || [])[1]);
-    const data = new Date(campo("pubDate"));
-    return { fonte, titulo: campo("title"), link: campo("link"), data: isNaN(data) ? null : data.toISOString(), imagem: imagem(item) };
-  }).filter(n => n.titulo && n.link.startsWith("https://"));
+function aplicar(d) {
+  const t = d.taxas || {}, ok = k => t[k] && Number.isFinite(+t[k].valor) && +t[k].valor > 0 && +t[k].valor < 100;
+  const set = (k, txt) => document.querySelectorAll(`[data-live="${k}"]`).forEach(e => { if (e.textContent !== txt) { e.textContent = txt; e.classList.remove("flash"); void e.offsetWidth; e.classList.add("flash"); } });
+  if (ok("selic")) set("selic", pct(t.selic.valor));
+  if (ok("cdi")) set("cdi", pct(t.cdi.valor));
+  if (ok("ipca")) set("ipca", pct(t.ipca.valor));
+  const data = (t.cdi || t.selic || t.ipca || {}).data;
+  if (data) set("quando", "Dados de " + data + ".");
+  // ticker
+  const tick = document.querySelector(".tick > div");
+  if (tick) tick.querySelectorAll("span").forEach(s => {
+    const x = s.textContent;
+    if (ok("cdi") && /^CDI /.test(x)) s.textContent = "CDI " + pct(t.cdi.valor) + " a.a.";
+    else if (ok("selic") && /^SELIC /.test(x)) s.textContent = "SELIC " + pct(t.selic.valor) + " a.a.";
+    else if (ok("ipca") && /^IPCA/.test(x)) s.textContent = "IPCA " + pct(t.ipca.valor) + " em 12 meses";
+    else if (data && /^Dados de/.test(x)) s.textContent = "Dados de " + data;
+  });
+  // início e simulador
+  setTimeout(() => document.querySelectorAll("[data-n]").forEach(e => {
+    const k = e.closest("div").querySelector("span"), n = k && /Selic/.test(k.textContent) ? "selic" : k && /CDI/.test(k.textContent) ? "cdi" : "";
+    if (n && ok(n)) { const c = e.cloneNode(false); c.dataset.n = (+t[n].valor).toFixed(2); c.textContent = pct(t[n].valor); e.replaceWith(c); }
+  }), 300);
+  const cdi = $("cdi");
+  if (cdi && ok("cdi") && !cdi.dataset.mexeu) {
+    cdi.value = (+t.cdi.valor).toFixed(2);
+    cdi.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  if (typeof window.rendixStudy === "function") window.rendixStudy();
+  noticias(d.noticias || []);
 }
 
-// Cache de 1 hora na borda da Vercel: os índices são diários, então o BCB é consultado no máximo 1x por hora.
-module.exports = async (req, res) => {
-  const nomes = Object.keys(SERIES);
-  const [taxas, feeds] = await Promise.all([
-    Promise.allSettled(nomes.map(n => taxa(SERIES[n]))),
-    Promise.allSettled(FEEDS.map(noticias))
-  ]);
-  const saida = { taxas: {}, noticias: [], atualizado: new Date().toISOString() };
-  taxas.forEach((r, i) => { if (r.status === "fulfilled") saida.taxas[nomes[i]] = r.value; else console.error(r.reason); });
-  feeds.forEach(r => { if (r.status === "fulfilled") saida.noticias.push(...r.value); else console.error(r.reason); });
-  saida.noticias.sort((a, b) => String(b.data).localeCompare(String(a.data)));
-  const completo = taxas.every(r => r.status === "fulfilled") && saida.noticias.length;
-  res.setHeader("Cache-Control", completo ? "s-maxage=3600, stale-while-revalidate=86400" : "no-store");
-  return res.status(200).json(saida);
-};
+function noticias(l) {
+  const box = $("mk-news"); if (!box) return;
+  if (!l.length) return;
+  box.replaceChildren(...l.slice(0, 14).map(n => {
+    const a = document.createElement("a"); a.className = "mk-n"; a.href = n.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+    const b = document.createElement("b"); b.textContent = n.titulo;
+    const s = document.createElement("small"), f = document.createElement("i"); f.textContent = n.fonte;
+    s.append(f, n.data ? " · " + new Date(n.data).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }) : "");
+    const txt = document.createElement("div"); txt.append(b, s);
+    if (typeof n.imagem === "string" && n.imagem.startsWith("https://")) {
+      const im = document.createElement("img"); im.src = n.imagem; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer";
+      im.onerror = () => { im.remove(); a.classList.remove("com-foto"); };
+      a.classList.add("com-foto"); a.append(im);
+    }
+    a.append(txt); return a;
+  }));
+}
+
+async function carregar() {
+  const c = ler();
+  if (c && c.d) { aplicar(c.d); if (Date.now() - c.t < VALIDADE) return; }
+  try {
+    const r = await fetch("/api/mercado", { cache: "no-cache" });
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    if (d && d.taxas && Object.keys(d.taxas).length) { guardar(d); aplicar(d); }
+    else if (d && d.noticias) noticias(d.noticias);
+  } catch (e) {
+    const box = $("mk-news");
+    if (box && box.querySelector("p")) box.querySelector("p").textContent = "Não consegui carregar as notícias agora. Tente de novo em alguns minutos.";
+  }
+}
+
+// se a pessoa mexer no CDI do simulador, não sobrescrevemos mais
+const cdi = $("cdi"); if (cdi) cdi.addEventListener("input", e => { if (e.isTrusted) cdi.dataset.mexeu = "1"; });
+addEventListener("hashchange", rota); rota();
+carregar();
+})();
