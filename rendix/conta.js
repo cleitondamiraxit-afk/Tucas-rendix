@@ -4,6 +4,14 @@ const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.cr
 const cfg = window.RENDIX || {};
 const pronto = /^https:\/\//.test(cfg.url || "") && !!window.supabase;
 const db = pronto ? window.supabase.createClient(cfg.url, cfg.key, { auth: { flowType: "pkce" } }) : null;
+// Portão: com o login configurado, só quem tem conta vê o site. Sem login configurado (prévia), fica aberto.
+const LIVRES = ["conta", "criar-conta", "recuperar", "privacidade", "termos", "cookies", "leis"];
+let portaoAtivo = !!db;
+if (db) document.body.classList.add("portao");
+function guarda() {
+  if (!portaoAtivo) return;
+  if (!LIVRES.includes(location.hash.slice(1))) location.replace("#conta");
+}
 let eu = null, recuperando = false, ultimoHist = [];
 const aviso = (t, id = "aviso") => $(id).textContent = t;
 const botao = (t, f) => el("button", { type: "button", className: "mini", textContent: t, onclick: f });
@@ -14,6 +22,11 @@ function foto(p) {
 }
 
 function pintar() {
+  const antes = portaoAtivo; portaoAtivo = !!db && !eu;
+  document.body.classList.toggle("portao", portaoAtivo);
+  const pm = $("portao-msg"); if (pm) pm.hidden = !portaoAtivo;
+  if (antes && !portaoAtivo && !recuperando && ["#conta", "#criar-conta"].includes(location.hash)) location.hash = "inicio";
+  guarda();
   $("deslogado").hidden = !!eu || recuperando;
   $("logado").hidden = !eu || recuperando;
   $("nova").hidden = !recuperando;
@@ -115,7 +128,7 @@ function pintarAdmin() {
   const ativos = u.filter(p => ["full", "vencendo"].includes(estado(p))).length;
   const kpi = (n, t, d) => el("div", { className: "kpi" + (d ? " d" : "") }, el("b", { textContent: n }), el("span", { textContent: t }));
   $("kpis").replaceChildren(kpi(u.length, "usuários"), kpi(ativos, "assinantes pagos"),
-    kpi(R(ativos * 2.99), "receita mensal estimada", true), kpi(u.filter(p => p.gratis).length, "cortesias"),
+    kpi(R(ativos * 5.99), "receita mensal estimada", true), kpi(u.filter(p => p.gratis).length, "cortesias"),
     kpi(u.filter(p => p.criado_em && agora - new Date(p.criado_em) < 7 * DIA).length, "novos em 7 dias"), kpi(h.length, "simulações salvas"));
   $("adm-f").replaceChildren(...FILTROS.map(([k, t]) => {
     const b = el("button", { type: "button", textContent: `${t} (${u.filter(p => noFiltro(p, k)).length})`, className: k === admFiltro ? "on" : "" });
@@ -189,6 +202,7 @@ if (!db) {
   $("salvar").onclick = () => aviso("O login ainda não foi configurado.", "salvo");
   return;
 }
+guarda();
 const volta = location.origin + location.pathname;
 $("entrar").onsubmit = async e => {
   e.preventDefault(); aviso("Entrando...");
@@ -252,7 +266,7 @@ $("salvar").onclick = async () => {
   aviso(error ? "Não consegui salvar. Salvar o histórico é do plano Full." : "Salvo no seu histórico.", "salvo");
   if (!error) { historico(); if (eu.admin) painel(); }
 };
-addEventListener("hashchange", () => { aviso("", "salvo"); if (eu && location.hash === "#admin" && eu.admin) painel(); });
+addEventListener("hashchange", () => { guarda(); aviso("", "salvo"); if (eu && location.hash === "#admin" && eu.admin) painel(); });
 // setTimeout evita chamar o Supabase de dentro do proprio aviso de login
 db.auth.onAuthStateChange((evento, sessao) => {
   if (evento === "PASSWORD_RECOVERY") { recuperando = true; location.hash = "conta"; }

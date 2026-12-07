@@ -214,7 +214,7 @@ function pintarHub() {
   }));
 }
 hub.append(el("h2", { textContent: "Ferramentas" }), el("p", { className: "m", textContent: "Calculadoras para planejar suas finanças. Escolha uma." }),
-  ...(MOSTRAR_SELO_VIP ? [el("p", {}, el("small", { textContent: "Ferramentas com o selo FULL são para assinantes do Rendix Full (R$ 2,99 por mês)." }))] : []), chipsF, grade);
+  ...(MOSTRAR_SELO_VIP ? [el("p", {}, el("small", { textContent: "Ferramentas com o selo FULL são para assinantes do Rendix Full (R$ 5,99 por mês)." }))] : []), chipsF, grade);
 pintarHub(); addEventListener("rendix-acesso", pintarHub);
 
 link.onclick = abrirHub;
