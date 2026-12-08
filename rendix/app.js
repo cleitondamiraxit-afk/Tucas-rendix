@@ -38,7 +38,21 @@ if (salvar) {
   };
 }
 
-// 3. App instalável e funcionamento sem internet (só em site https)
+// 3. Menu "sanduíche" no celular (os botões ficam escondidos até tocar nas 3 barrinhas)
+const nav = document.querySelector("nav");
+if (nav) {
+  const bt = el("button", { type: "button", className: "menu-btn", ariaExpanded: "false", ariaLabel: "Abrir menu" });
+  bt.append(el("i"), el("i"), el("i")); nav.append(bt);
+  const fechar = () => { nav.classList.remove("aberto"); bt.setAttribute("aria-expanded", "false"); bt.setAttribute("aria-label", "Abrir menu"); };
+  bt.onclick = () => { const a = nav.classList.toggle("aberto"); bt.setAttribute("aria-expanded", a); bt.setAttribute("aria-label", a ? "Fechar menu" : "Abrir menu"); };
+  nav.addEventListener("click", e => { if (e.target.closest("a")) fechar(); });
+  addEventListener("hashchange", fechar);
+  addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+  document.addEventListener("click", e => { if (!nav.contains(e.target)) fechar(); });
+  matchMedia("(min-width: 761px)").addEventListener("change", fechar);
+}
+
+// 4. App instalável e funcionamento sem internet (só em site https)
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
