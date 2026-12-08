@@ -99,7 +99,7 @@ section{border-width:1px;border-color:#2b2b2b;background:#161616}
 <section><h2>Escolha seu banco</h2><div class="banks" id="banks"></div></section></div>
 <div class="view" id="v-banco" hidden><div class="yc"><a class="btn" href="#inicio">← Voltar</a><div class="big" id="bn"></div></div><div class="two">
 <section><h2>Seu plano</h2>
-<label for="prod">Onde vai guardar</label><select id="prod"></select><small id="note"></small>
+<label for="prod">Onde vai guardar</label><select id="prod"></select><small id="note"></small><p class="hoje" id="hoje"></p>
 <label for="pct">Rendimento (% do CDI)</label><input id="pct" type="number" min="0" max="200">
 <label for="ini">Valor inicial (R$)</label><input id="ini" type="number" min="0" value="1000">
 <label for="apo">Guardar por mês (R$)</label><input id="apo" type="number" min="0" value="200">
@@ -193,11 +193,12 @@ section{border-width:1px;border-color:#2b2b2b;background:#161616}
 <div class="mc-card"><h3>Seus dados</h3><label for="meunome">Nome</label><input id="meunome" maxlength="60"><button class="mini principal" type="button" id="salvarnome">Salvar nome</button><small class="m">A foto troca ao tocar no círculo. Até 2 MB.</small></div></div>
 <div class="mc-card"><div class="mc-hh"><h3>Meu histórico</h3><button class="mini" type="button" id="csv">Baixar CSV</button></div><div class="mc-stats" id="mc-stats"></div><div id="lista"></div></div></div></div></div></section></div>
 <div class="view" id="v-admin" hidden><section><div class="adm-top"><h2>Painel do administrador</h2><button type="button" class="mini" id="adm-csv">Baixar lista (CSV)</button></div><div class="kpis" id="kpis"></div><p id="aviso-admin" role="status"></p><div class="adm-bar"><input id="adm-q" type="search" placeholder="Buscar por nome ou e-mail" aria-label="Buscar usuário" autocomplete="off"><div class="adm-f" id="adm-f"></div></div><div id="usuarios"></div><p id="resumo" class="m"></p></section></div>
-<small>Simulador independente, sem ligação com os bancos. Nomes e logos pertencem aos respectivos donos e servem apenas para identificar cada instituição. Taxas pesquisadas em 05/12/2026: CDI 13,65% ao ano; poupança estimada em 0,64% ao mês. Santander, Bradesco, Caixa, C6 e PagBank usam valores de exemplo: confira a taxa no app. A simulação supõe taxas constantes, mês de 21 dias úteis, aporte no fim de cada mês e, nas opções turbinadas, que você cumpre as condições. Não considera IOF (resgates antes de 30 dias). Não é recomendação de investimento.</small>
+<small>Simulador independente, sem ligação com os bancos. Nomes e logos pertencem aos respectivos donos e servem apenas para identificar cada instituição. Taxas pesquisadas em 05/12/2026: CDI 13,65% ao ano; poupança estimada em 0,64% ao mês. As taxas dos bancos foram conferidas em fontes públicas e podem mudar: confirme no app antes de aplicar. A simulação supõe taxas constantes, mês de 21 dias úteis, aporte no fim de cada mês e, nas opções turbinadas, que você cumpre as condições. Não considera IOF (resgates antes de 30 dias). Não é recomendação de investimento.</small>
 </div>
+<script src="taxas.js"></script>
 <script>
 const P=["Poupança",0,0,"Isenta de IR."];
-const B={"Nubank":[["Caixinha",100],["Caixinha Turbo",115,5000,"Exige movimentar R$ 900 por ciclo; turbo até R$ 5 mil."],["Turbo Nubank+ / Ultravioleta",120,10000,"Turbo até R$ 10 mil. Mensalidades não incluídas."]],
+const B0={"Nubank":[["Caixinha",100],["Caixinha Turbo",115,5000,"Exige movimentar R$ 900 por ciclo; turbo até R$ 5 mil."],["Turbo Nubank+ / Ultravioleta",120,10000,"Turbo até R$ 10 mil. Mensalidades não incluídas."]],
 "Mercado Pago":[["Cofrinho",100],["Cofrinho com depósito mensal",115,5000,"Exige R$ 1.000 por mês; até R$ 5 mil."],["Cofrinho Meli+",120,10000,"Até R$ 10 mil. Assinatura não incluída."]],
 "Caixa":[P,["CDB (exemplo)",90,0,"Percentual de exemplo."]],
 "Inter":[["Porquinho por Objetivo",100,0,"Até 100% do CDI."],["Porquinho Dia a Dia",80],P],
@@ -208,6 +209,7 @@ const B={"Nubank":[["Caixinha",100],["Caixinha Turbo",115,5000,"Exige movimentar
 "Banco do Brasil":[["Cofrinho BB (fundo)",96,0,"Fundo sem FGC. 96% é o realizado em 12 meses até out/2026, sem garantia."],P],
 "C6 Bank":[["CDB (exemplo)",100,0,"Percentual de exemplo, confira no app."],P],
 "PagBank":[["CDB (exemplo)",100,0,"Percentual de exemplo. O Cofrinho Turbinado tem regras próprias por prazo."],P]};
+const T=window.RENDIX_TAXAS,B=T?Object.fromEntries(Object.entries(T.bancos).map(([k,v])=>[k,v.map(p=>p==="POUP"?P:p)])):B0;
 const $=i=>document.getElementById(i),R=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),n=i=>Math.max(0,+$(i).value||0);
 let bank="Nubank",S;
 function sim(p,pct,ini,apo,m,cdi){
@@ -262,8 +264,9 @@ function foco(i,fix){
  $("hv").textContent=`Mês ${i}: saldo bruto ${R(e[0])}, você colocou ${R(e[1])}, rendimento ${R(e[0]-e[1])}.`;
 }
 const gidx=e=>{const r=$("g").getBoundingClientRect(),m=S.h.length-1;return Math.round(((e.clientX-r.left)/r.width*G.W-G.L)/(G.R-G.L)*m)};addEventListener("resize",()=>{if(S&&S.h&&!$("v-banco").hidden)grafico()});
+function hoje(){const p=B[bank][$("prod").value],c=n("cdi"),pc=p===P?0:n("pct"),d=Math.pow(1+c/100,1/252)-1,t=window.RENDIX_TAXAS;$("hoje").textContent=p===P?"Hoje a poupança rende cerca de 0,64% ao mês."+(t?" Taxas conferidas em "+t.verificado+".":""):"Hoje, com CDI de "+c.toFixed(2).replace(".",",")+"%, rende cerca de "+(d*pc/100).toLocaleString("pt-BR",{style:"percent",minimumFractionDigits:3,maximumFractionDigits:3})+" ao dia e "+(Math.pow(1+d*pc/100,21)-1).toLocaleString("pt-BR",{style:"percent",minimumFractionDigits:2,maximumFractionDigits:2})+" ao mês (antes do IR)."+(t?" Taxas conferidas em "+t.verificado+".":"")}
 function draw(){
- const p=B[bank][$("prod").value],a=[n("ini"),n("apo")],m=+$("mes").value,c=n("cdi");S=sim(p,n("pct"),...a,m,c);
+ hoje(); const p=B[bank][$("prod").value],a=[n("ini"),n("apo")],m=+$("mes").value,c=n("cdi");S=sim(p,n("pct"),...a,m,c);
  $("mtx").textContent=tm(m);$("fin").textContent=R(S.net);
  $("dl").innerHTML=[["Rende no 1º mês (bruto)",R(S.first)],["Ganho médio líquido por mês",R((S.net-S.inv)/m)],["Você colocou",R(S.inv)],["Rendimento bruto",R(S.bal-S.inv)],["Imposto de Renda","− "+R(S.ir)],["Lucro líquido",R(S.net-S.inv)]].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("");
  const g=n("meta");let q=null;if(g>0)for(let k=0;k<=600;k++){if(sim(p,n("pct"),...a,k,c).net>=g){q=k;break}}
@@ -460,8 +463,11 @@ for (const [id, texto] of [["mes", "mtx"], ["qm", "qt"]]) {
 <script src="ferramentas.js"></script>
 <script src="duvidas.js"></script>
 <script src="pix.js"></script>
+<script src="perfil.js"></script>
 <script src="pagamento.js"></script>
 <script src="mercado.js"></script>
+<script src="comparar.js"></script>
+<script src="sobre.js"></script>
 <script src="app.js"></script>
 <script src="legal.js"></script>
 <script src="config.js"></script>

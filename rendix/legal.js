@@ -1,7 +1,8 @@
 (() => {
 // PREENCHA antes de divulgar o site:
-const RESPONSAVEL = "[SEU NOME COMPLETO OU EMPRESA]";
-const CONTATO = "[SEU E-MAIL DE CONTATO]";
+const SOBRE = window.RENDIX_SOBRE || {};
+const RESPONSAVEL = SOBRE.nome || "[SEU NOME COMPLETO OU EMPRESA]";
+const CONTATO = SOBRE.email || "[SEU E-MAIL DE CONTATO]";
 const DATA = "05/12/2026";
 
 const PAGINAS = {

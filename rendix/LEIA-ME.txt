@@ -96,3 +96,12 @@ PLANOS (tela Assinar redesenhada)
 - O plano pago agora se chama "Rendix Ouro" (antes Full).
 - A página Assinar mostra os planos e a tabela Grátis x Ouro. O QR Code e o Pix só aparecem depois que a pessoa clica em "Quero o Ouro".
 - Seus dados de Pix ficam no arquivo pix.js (imagemQR, copiaECola, contato). Ao atualizar o site, não suba um pix.js por cima do seu.
+
+- Menu sanduíche (3 barrinhas) no celular: ui.js (estilo) e app.js (botão). No computador a barra continua aberta como antes.
+
+==================== TAXAS, COMPARAR E SOBRE ====================
+- taxas.js: único lugar com as taxas (% do CDI) de cada banco. Quando conferir nos apps/sites dos bancos, edite aqui e mude a data em "verificado".
+  O site mostra "Hoje rende X% ao dia e Y% ao mês" usando o CDI do dia (que se atualiza sozinho).
+- comparar.js: nova página "Comparar" (dois bancos lado a lado, com gráfico).
+- sobre.js: nova página "Sobre e contato" (link no rodapé). Seus dados ficam em perfil.js (nome, e-mail, WhatsApp, Instagram). Preencha antes de divulgar.
+- perfil.js também preenche RESPONSAVEL e CONTATO dos textos legais automaticamente.

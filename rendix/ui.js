@@ -151,7 +151,7 @@ body{min-height:100vh;background:radial-gradient(900px 500px at 75% 12%,rgba(255
 #v-conta>section:has(#logado:not([hidden])){max-width:860px}
 @media(max-width:700px){.mc-grid{grid-template-columns:1fr}.mc-stats{grid-template-columns:1fr 1fr}.mc-stats div:last-child{grid-column:1/-1}}
 .iv-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 16%,#101010);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}.iv-ic svg{width:22px;height:22px}
-@media(min-width:861px) and (max-width:1120px){nav>a:not(.logo){padding-left:9px;padding-right:9px;font-size:14px}}
+@media(min-width:861px) and (max-width:1320px){nav>a:not(.logo){padding-left:8px!important;padding-right:8px!important;font-size:13.5px!important}nav{gap:2px!important}}
 /* portão: só com conta */
 body.portao .view:not(#v-conta):not(.legal),body.portao .tick,body.portao nav a:not(.logo):not(#nav-conta):not(#nav-criar){display:none!important}body.portao .menu-btn{display:none!important}
 .portao-msg{margin:0 0 14px;padding:14px 16px;border-radius:14px;background:rgba(255,229,0,.1);border:1px solid rgba(255,229,0,.35);color:#f3eeb5;line-height:1.45}.portao-msg b{color:var(--y)}
