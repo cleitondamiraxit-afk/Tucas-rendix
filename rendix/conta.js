@@ -43,13 +43,13 @@ function pintar() {
   $("email-mc").textContent = eu.email || "";
   const dias = ate ? Math.max(0, Math.ceil((new Date(eu.pago_ate) - new Date()) / 864e5)) : 0;
   const full = eu.admin || eu.gratis || !!ate;
-  $("plano").textContent = eu.admin ? "Plano: admin (acesso total)" : eu.gratis ? "Plano: Full (cortesia)" : ate ? "Plano: Full até " + ate : "Plano: grátis";
-  $("pl-t").textContent = eu.admin ? "Admin" : full ? "Rendix Full" : "Grátis";
-  $("pl-s").textContent = eu.admin ? "Acesso total ao site." : eu.gratis ? "Acesso Full por cortesia." : ate ? "Ativo até " + ate + " (" + dias + " dias restantes)" : "Simulador completo. Desbloqueie ferramentas e o melhor banco no Full.";
+  $("plano").textContent = eu.admin ? "Plano: admin (acesso total)" : eu.gratis ? "Plano: Ouro (cortesia)" : ate ? "Plano: Ouro até " + ate : "Plano: grátis";
+  $("pl-t").textContent = eu.admin ? "Admin" : full ? "Rendix Ouro" : "Grátis";
+  $("pl-s").textContent = eu.admin ? "Acesso total ao site." : eu.gratis ? "Acesso Ouro por cortesia." : ate ? "Ativo até " + ate + " (" + dias + " dias restantes)" : "Simulador completo. Desbloqueie ferramentas e o melhor banco no Ouro.";
   $("pl-bar").hidden = !(ate && !eu.admin && !eu.gratis);
   if (ate) $("pl-bar").firstChild.style.width = Math.min(100, dias / 30 * 100) + "%";
   $("pl-cta").hidden = eu.admin || eu.gratis;
-  $("pl-cta").textContent = ate ? "Renovar o Full" : "Ver o Rendix Full";
+  $("pl-cta").textContent = ate ? "Renovar o Ouro" : "Ver o Rendix Ouro";
   if (eu.bloqueado) aviso("Sua conta está bloqueada. Fale com o administrador.");
 }
 
@@ -118,7 +118,7 @@ function confirmar(b, texto, fn) {
 const cel = v => { v = String(v ?? ""); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
 function baixarUsuarios() {
   if (!admDados) return;
-  const nomes = { admin: "Admin", bloqueado: "Bloqueado", cortesia: "Cortesia", full: "Full", vencendo: "Full (vencendo)", vencido: "Vencido", gratis: "Grátis" };
+  const nomes = { admin: "Admin", bloqueado: "Bloqueado", cortesia: "Cortesia", full: "Ouro", vencendo: "Ouro (vencendo)", vencido: "Vencido", gratis: "Grátis" };
   const linhas = [["Nome", "E-mail", "Plano", "Pago até", "Cadastro", "Simulações salvas"]].concat(admDados.u.map(p =>
     [p.nome || "", p.email, nomes[estado(p)], p.pago_ate ? dtbr(p.pago_ate) : "", p.criado_em ? dtbr(p.criado_em) : "", admDados.h.filter(x => x.usuario === p.id).length]));
   const blob = new Blob(["﻿" + linhas.map(l => l.map(cel).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
@@ -141,7 +141,7 @@ function pintarAdmin() {
   const rotulos = { admin: ["adm", "Admin"], bloqueado: ["bloq", "Bloqueado"], cortesia: ["cort", "Cortesia"], gratis: ["", "Grátis"] };
   $("usuarios").replaceChildren(...(lista.length ? lista.map(p => {
     const dele = h.filter(x => x.usuario === p.id), st = estado(p), ate = p.pago_ate ? new Date(p.pago_ate) : null;
-    const [cls, txt] = rotulos[st] || (st === "full" ? ["full", "Full até " + dtbr(ate)] : st === "vencendo" ? ["venc", "Vence em " + Math.max(0, Math.ceil((ate - agora) / DIA)) + " d"] : ["", "Venceu em " + dtbr(ate)]);
+    const [cls, txt] = rotulos[st] || (st === "full" ? ["full", "Ouro até " + dtbr(ate)] : st === "vencendo" ? ["venc", "Vence em " + Math.max(0, Math.ceil((ate - agora) / DIA)) + " d"] : ["", "Venceu em " + dtbr(ate)]);
     const card = el("div", { className: "u" }, foto(p), el("div", { className: "u-i" },
       el("div", { className: "u-n" }, el("b", { textContent: p.nome || "Sem nome" }), el("span", { className: "pill " + cls, textContent: txt })),
       el("span", { className: "u-e", textContent: p.email }),
@@ -264,7 +264,7 @@ $("salvar").onclick = async () => {
   $("salvar").disabled = true;
   const { error } = await db.from("historico").insert({ banco: bank, produto: B[bank][$("prod").value][0], pct: n("pct"), inicial: n("ini"), mensal: n("apo"), meses: +$("mes").value, cdi: n("cdi"), total: Math.round(S.net * 100) / 100 });
   $("salvar").disabled = false;
-  aviso(error ? "Não consegui salvar. Salvar o histórico é do plano Full." : "Salvo no seu histórico.", "salvo");
+  aviso(error ? "Não consegui salvar. Salvar o histórico é do plano Ouro." : "Salvo no seu histórico.", "salvo");
   if (!error) { historico(); if (eu.admin) painel(); }
 };
 addEventListener("hashchange", () => { guarda(); aviso("", "salvo"); if (eu && location.hash === "#admin" && eu.admin) painel(); });

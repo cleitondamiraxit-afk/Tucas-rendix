@@ -1,7 +1,7 @@
 (() => {
 // ===== AJUSTE AQUI =====
-const MOSTRAR_SELO_VIP = true;   // false esconde os selos FULL e o aviso
-const VIP = ["independencia", "lci", "parcelado", "reserva"];   // ferramentas exclusivas do plano pago (Rendix Full)
+const MOSTRAR_SELO_VIP = true;   // false esconde os selos OURO e o aviso
+const VIP = ["independencia", "lci", "parcelado", "reserva"];   // ferramentas exclusivas do plano pago (Rendix Ouro)
 // =======================
 const el = (t, p = {}, ...f) => { const e = Object.assign(document.createElement(t), p); e.append(...f); return e; };
 const BRL = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -278,13 +278,13 @@ const grade = el("div", { className: "fcards" }), chipsF = el("div", { className
 const ehFull = t => MOSTRAR_SELO_VIP && VIP.includes(t.id);
 function pintarHub() {
   const travado = !!(window.rendixTravado && window.rendixTravado());
-  chipsF.replaceChildren(...[["todas", "Todas"], ["gratis", "Grátis"], ["full", "Full"]].map(([k, tx]) => {
+  chipsF.replaceChildren(...[["todas", "Todas"], ["gratis", "Grátis"], ["full", "Ouro"]].map(([k, tx]) => {
     const b = el("button", { type: "button", textContent: tx, className: k === filtroF ? "on" : "" }); b.setAttribute("aria-pressed", k === filtroF);
     b.onclick = () => { filtroF = k; pintarHub(); }; return b;
   }));
   grade.replaceChildren(...FERRAMENTAS.filter(t => filtroF === "todas" || (filtroF === "full") === ehFull(t)).map(t => {
     const f = ehFull(t), card = el("button", { type: "button", className: "fcard" + (f ? " full" : ""), onclick: () => abrir(t) });
-    const sel = el("span", { className: "fbadge" + (f ? " f" : ""), textContent: f ? "FULL" : "GRÁTIS" });
+    const sel = el("span", { className: "fbadge" + (f ? " f" : ""), textContent: f ? "OURO" : "GRÁTIS" });
     if (f && travado) sel.prepend(cadeado());
     card.append(el("div", { className: "ftop" }, icone(t.id), sel), el("b", { textContent: t.titulo }), el("span", { textContent: t.desc }),
       el("span", { className: "fgo" }, "Abrir ", el("i", { textContent: "→" })));
@@ -292,7 +292,7 @@ function pintarHub() {
   }));
 }
 hub.append(el("h2", { textContent: "Ferramentas" }), el("p", { className: "m", textContent: "Calculadoras para planejar suas finanças. Escolha uma." }),
-  ...(MOSTRAR_SELO_VIP ? [el("p", {}, el("small", { textContent: "Ferramentas com o selo FULL são para assinantes do Rendix Full (R$ 5,99 por mês)." }))] : []), chipsF, grade);
+  ...(MOSTRAR_SELO_VIP ? [el("p", {}, el("small", { textContent: "Ferramentas com o selo OURO são para assinantes do Rendix Ouro (R$ 5,99 por mês)." }))] : []), chipsF, grade);
 pintarHub(); addEventListener("rendix-acesso", pintarHub);
 
 link.onclick = abrirHub;

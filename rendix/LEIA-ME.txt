@@ -35,7 +35,7 @@ TESTE ANTES DE DIVULGAR
 - Voce guarda dados pessoais: publique uma politica de privacidade (LGPD)
   e atenda pedidos de exclusao (Authentication > Users).
 
-ASSINATURA (Rendix Full, R$ 5,99/mes)
+ASSINATURA (Rendix Ouro, R$ 5,99/mes)
 1. Rode supabase/assinatura.sql UMA vez no SQL Editor do Supabase (depois do banco.sql).
    Sem isso, ninguem (exceto admin) consegue salvar historico nem acessar as abas pagas.
 2. Em pagamento.js, no topo, troque: PIX_COPIA_E_COLA, IMAGEM_QR (envie a imagem junto no GitHub) e COMO_CONFIRMAR (seu e-mail ou WhatsApp).
@@ -58,7 +58,7 @@ ATUALIZACAO (painel admin, ranking, ferramentas)
 - Fundo sem corte no degrade (ui.js). Suba: index.html, ui.js, conta.js, ferramentas.js.
 
 PLANOS (tela Assinar redesenhada)
-- Suba pagamento.js e ferramentas.js. O texto do que e Gratis/Full vem sozinho da lista VIP do ferramentas.js.
+- Suba pagamento.js e ferramentas.js. O texto do que e Gratis/Ouro vem sozinho da lista VIP do ferramentas.js.
 - Em pagamento.js, confira no topo: PIX_COPIA_E_COLA, IMAGEM_QR e COMO_CONFIRMAR (seu numero/e-mail).
 
 ==================== SELIC AUTOMÁTICA E ABA MERCADO ====================
@@ -71,7 +71,7 @@ PLANOS (tela Assinar redesenhada)
 - Teste depois de publicar: abra seu-site/api/mercado e veja o JSON.
 
 ==================== CONTA OBRIGATÓRIA E PREÇO ====================
-- Preço do Rendix Full: R$ 5,99/mês (constante PRECO em pagamento.js; o painel admin e os textos legais também usam esse valor).
+- Preço do Rendix Ouro: R$ 5,99/mês (constante PRECO em pagamento.js; o painel admin e os textos legais também usam esse valor).
 - Com o login configurado (config.js), quem não tem conta vê só a tela de Entrar / Criar conta (e as políticas legais). Depois de entrar, o site abre normalmente.
 - Sem o login configurado (como na prévia), o site fica aberto.
 
@@ -88,3 +88,11 @@ PLANOS (tela Assinar redesenhada)
   No Android/Chrome aparece o cartão "Leve o Rendix no celular". No iPhone, o cartão explica Compartilhar > Adicionar à Tela de Início.
 - sw.js sempre tenta a internet primeiro, então cada atualização do site aparece na hora. Nunca guarda /api.
 - app.js é novo e já está ligado no index.html.
+- Notícias do Mercado agora mostram a foto (api/mercado.js lê a imagem do feed; se a foto falhar, a notícia aparece só com texto).
+
+- Conta obrigatória DESLIGADA (conta.js: const EXIGIR_CONTA = false). Para exigir conta de novo, troque para true.
+
+==================== PLANO OURO E PIX ====================
+- O plano pago agora se chama "Rendix Ouro" (antes Full).
+- A página Assinar mostra os planos e a tabela Grátis x Ouro. O QR Code e o Pix só aparecem depois que a pessoa clica em "Quero o Ouro".
+- Seus dados de Pix ficam no arquivo pix.js (imagemQR, copiaECola, contato). Ao atualizar o site, não suba um pix.js por cima do seu.
