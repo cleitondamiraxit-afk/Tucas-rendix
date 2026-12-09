@@ -280,8 +280,12 @@ function best(){
  const top=l[0],w=l.filter(x=>top.v-x.v<.005),inv=q+qa*m,ex=x=>/exemplo/.test(x.p[0]);
  const real=w.filter(x=>!ex(x)),LG=b=>typeof LOGOS!=="undefined"&&LOGOS[b];
  const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
- $("win").innerHTML=`<h3>★ ${real.length>1?"Empate entre":"Melhor escolha:"}</h3><div class="wb"><div class="wl"></div><div class="big">${real.map(x=>x.b).join(", ")}</div></div><p>${real.length>1?"":top.p[0]+". "}Você terminaria com <b>${R(top.v)}</b>, lucro líquido de <b>${R(top.v-inv)}</b>.</p>`;
- real.slice(0,3).forEach(x=>{if(LG(x.b)){const i=mk("img");i.src=LOGOS[x.b];i.alt=x.b;$("win").querySelector(".wl").append(i)}});
+ const tie=real.length>1,W=$("win"),res=`Você terminaria com <b>${R(top.v)}</b>, lucro líquido de <b>${R(top.v-inv)}</b>.`;
+ if(!tie){W.innerHTML=`<h3>★ Melhor escolha</h3><div class="wb"><div class="wl"></div><div class="big">${real[0].b}</div></div><p>${top.p[0]}. ${res}</p>`;
+  if(LG(real[0].b)){const i=mk("img");i.src=LOGOS[real[0].b];i.alt=real[0].b;W.querySelector(".wl").append(i)}}
+ else{W.replaceChildren(mk("h3",null,"★ Empate no 1º lugar"),mk("div","big",real.length+" bancos rendem igual"));
+  const ch=mk("div","wch");real.forEach(x=>{const c=mk("span","wc");if(LG(x.b)){const i=mk("img");i.src=LOGOS[x.b];i.alt="";c.append(i)}c.append(x.b);ch.append(c)});W.append(ch);
+  const p1=mk("p");p1.innerHTML=`Neste cenário todos pagam ${top.p[1]}% do CDI. ${res}`;W.append(p1,mk("p","wdica","Quer render mais? Marque as opções turbinadas acima, se você cumpre as condições. Entre os empatados, o que decide é a conveniência: o app que você já usa, os limites e a facilidade de resgatar."))}
  const topL=top.v-inv;
  $("cmp").replaceChildren(...l.map((x,i)=>{
   const lucro=x.v-inv,pct=topL>0?Math.max(4,lucro/topL*100):x.v/(top.v||1)*100,on=top.v-x.v<.005;
@@ -290,7 +294,7 @@ function best(){
   const nm=mk("div","rk-n"),b=mk("b",null,x.b);if(ex(x))b.append(mk("span","rk-ex","exemplo"));nm.append(b,mk("small",null,x.p[0]));
   const bar=mk("div","rk-b"),fill=mk("i");fill.style.width=pct+"%";bar.append(fill);
   const val=mk("div","rk-v");val.append(mk("b",null,R(x.v)),mk("small",null,"+"+R(lucro)));
-  h.append(mk("span","rk-pos",i+1),lg,nm,bar,val);
+  h.append(mk("span","rk-pos",1+l.filter(y=>y.v-x.v>.005).length),lg,nm,bar,val);
   const d=mk("div","rk-d");d.hidden=true;
   const dl=mk("dl");[["Rendimento bruto",R(x.s.bal-x.s.inv)],["Imposto de Renda","− "+R(x.s.ir)],["Lucro líquido",R(lucro)],["Diferença para o 1º",on?"Melhor resultado":"− "+R(top.v-x.v)],["Rende (% do CDI)",x.p[1]+"%"]].forEach(([k,t])=>dl.append(mk("dt",null,k),mk("dd",null,t)));
   const a=mk("a",null,"Simular no "+x.b+" →");a.href="#"+slug(x.b);d.append(dl,a);if(ex(x))d.append(mk("p","rk-dica","Taxa de exemplo, não confirmada. Confira no app do banco."));
